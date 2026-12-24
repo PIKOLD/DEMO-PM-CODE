@@ -893,9 +893,11 @@
   // Только счётчики, когда их включила студия. Сайт не передаёт в них URL,
   // произвольные метки, контакты, фото или идентификаторы посетителя.
   function track(event){
-    if(cfg.events!==true || !cfg.endpoint || !navigator.onLine)return;
+    const target=cfg.endpoint || cfg.eventEndpoint;
+    if(cfg.events!==true || !target || !navigator.onLine || cfg.testDelivery)return;
+    if(!cfg.endpoint && location.origin!=='https://pikold.github.io')return;
     try {
-      const url=new URL('events',new URL(cfg.endpoint,location.href));
+      const url=new URL('events',new URL(target,location.href));
       if(url.protocol!=='https:' && !(url.hostname==='127.0.0.1'&&location.hostname===url.hostname))return;
       const raw=new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
       const source=!raw?'direct':['maps','qr','profile','reels','vk','site'].includes(raw)?raw:'other';
@@ -967,6 +969,7 @@
        (b.tagName==='A' && (!b.getAttribute('href')?.startsWith('#') || b.hash==='#calc')))skipWelcome();
     if(b.tagName==='A'){
       const host=b.hostname;
+      if(b.protocol==='tel:')track('phone');
       if(/\.yclients\.com$/.test(host) && b.href!==cfg.about)track('booking');
       if(b.id==='work-ask')track('work_ask');
       if(host==='wa.me'||host==='vk.me'||host==='t.me'){

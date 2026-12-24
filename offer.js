@@ -119,8 +119,9 @@
   const draft = find('#po-draft');
   const handoff = find('#po-handoff');
   const demoNext = find('#po-demo-next');
+  const testDelivery = window.PM_CONFIG?.testDelivery === true;
   const preview = window.PM_CONFIG?.previewOffer === true && !window.PM_CONFIG?.endpoint;
-  const originalButtonText = preview ? 'Выбрать мессенджер' : 'Получить карту';
+  const originalButtonText = testDelivery ? 'Отправить пример' : preview ? 'Выбрать мессенджер' : 'Получить карту';
   const terms = find('#po-privacy');
   const termsToggle = find('#po-show-terms');
   function explain(show) {
@@ -129,6 +130,28 @@
     termsToggle.textContent = show ? 'Скрыть' : 'Условия';
   }
   termsToggle.onclick = () => explain(terms.hidden);
+  if (testDelivery) {
+    const test = {name:'Тест Тестов',phone:'+1 202 555 0130',email:'tester@example.invalid'};
+    form.autocomplete='off';
+    for (const [key,value] of Object.entries(test)) {
+      fields[key].defaultValue=value;
+      fields[key].value=value;
+      fields[key].readOnly=true;
+      fields[key].autocomplete='off';
+    }
+    find('form h3').textContent='Проверка бота';
+    find('.po-intro').textContent='Пример с вымышленными данными получит только владелец тестового чата PM CODE.';
+    find('.po-consent').insertAdjacentHTML('beforebegin',`
+      <label class="po-field"><span>Код из бота</span>
+        <input name="testCode" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="8 цифр из команды /test" required>
+      </label>`);
+    find('label[for="po-agree"]').textContent='Подтверждаю отправку тестового примера.';
+    find('.po-live-terms').hidden=true;
+    find('#po-demo-terms').hidden=false;
+    find('#po-demo-terms').textContent='Код выдаёт бот PM CODE командой /test на 10 минут. Изменить контакты в этом режиме нельзя. Пример не попадёт в рабочие отчёты студии.';
+    submit.textContent=originalButtonText;
+    dialog.addEventListener('close',()=>{if(!sending)fields.testCode.value='';});
+  }
   if (preview) {
     form.autocomplete='off';
     for (const key of ['name','phone','email'])fields[key].autocomplete='off';
@@ -237,7 +260,7 @@
     form.hidden = true;
     unavailable.hidden = true;
     checking.hidden = false;
-    const timeout = setTimeout(() => controller.abort(), 6000);
+    const timeout = setTimeout(() => controller.abort(), testDelivery ? 14000 : 7000);
     let ready = false;
 
     try {
@@ -377,6 +400,11 @@
       return;
     }
     if (code === 'conflict') attempt = null;
+    if (testDelivery && (code === 'test_code' || code === 'test_used')) {
+      notice.textContent = 'Нужен новый код. В личном чате бота отправьте /test и введите восемь цифр.';
+      fields.testCode.focus();
+      return;
+    }
     if (code === 'offline') notice.textContent = 'Нет интернета. Проверьте соединение и повторите отправку.';
     else if (code === 'rate_limit') notice.textContent = 'Слишком много попыток. Попробуйте через 15 минут.';
     else if (code === 'uncertain' || code === 'pending') {
@@ -448,6 +476,10 @@
       find('#po-help').hidden = false;
     }
     find('#po-handoff .po-studio').hidden = !find('#po-whatsapp').hidden;
+    if (testDelivery) {
+      heading.textContent=duplicate?'Пример уже в Telegram':'Пример доставлен в Telegram';
+      find('#po-next').textContent='Проверьте чат PM CODE и команду /report 7. Ниже показан следующий шаг клиента. Писать в студию не нужно.';
+    }
     if (dialog.open) {
       dialog.scrollTop = 0;
       heading.focus({ preventScroll: true });
@@ -482,6 +514,10 @@
       ...context
     };
     if (!validate(data)) return;
+    if (testDelivery) {
+      data.testCode=fields.testCode.value.trim();
+      if (!/^[0-9]{8}$/.test(data.testCode)) return failure('test_code');
+    }
     if (!navigator.onLine) return failure('offline');
     if (preview) {
       // Даже технически тестовые данные не доходят до запроса к серверу.
