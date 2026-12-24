@@ -221,7 +221,7 @@ html:has(#pm-offer[open]) {
 
 #pm-offer .po-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.98fr);gap:clamp(30px,4vw,54px);align-items:center}
 #pm-offer .po-visual{min-width:0}
-#pm-offer-title img{height:auto;width:100%;border-radius:5%/8.4%;box-shadow:0 16px 30px -16px #2b18134d}
+#pm-offer-title img{height:auto;width:100%;border-radius:3.57%/6%;box-shadow:0 16px 30px -16px #2b18134d}
 #pm-offer #pm-offer-terms{padding:0;margin:20px 0 0;max-width:46ch;color:var(--ink-2);font:500 14px/1.5 var(--sans);text-wrap:pretty}
 #pm-offer h3{margin-bottom:16px;letter-spacing:-.01em}
 #pm-offer h3 em{font-weight:500;color:var(--rose)}

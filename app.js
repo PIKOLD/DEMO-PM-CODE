@@ -283,7 +283,7 @@
     if(works.length)content+=`<button class="related-works" data-works="${cat}" data-origin="${id}" data-who="${m}">
       <span>${works.map(x=>`<img src="${thumbnail(x.src)}" width="50" height="50" alt="">`).join('')}</span>
       ${cat==='liner'?'Работы на веках':'Примеры работ'} ${icon()}</button>`;
-    if(['pm','brow','other'].includes(s.group))content+=`<button class="deposit-link" data-offer="${html(source)}"><img src="beauty.svg?v=pm24" alt="" width="54" height="32">
+    if(['pm','brow','other'].includes(s.group))content+=`<button class="deposit-link" data-offer="${html(source)}"><img src="img/preview/beauty-mini.webp" alt="" width="54" height="32">
       <span>BEAUTY депозит 5&nbsp;000&nbsp;₽<span class="sub">Для новых клиентов · до 50% стоимости</span></span>${icon()}</button>`;
     if(s.online) content+=link('data-go="enquire"','Задать вопрос об услуге');
     show(s.title,content,replace);
@@ -430,6 +430,15 @@
     const host=document.createElement('div');
     host.append(fragment);
     show('Как добраться',host.innerHTML);
+  }
+  function taxi(){
+    if(!panel.open)track('route');
+    show('На такси в студию',
+      '<p class="visit-address"><strong>'+html(cfg.address)+'</strong></p>'+
+      '<p>Скопируйте адрес и вставьте его в поле «Куда» в приложении такси.</p>'+
+      '<button class="option" data-copy>Скопировать адрес '+icon('copy','row-arrow')+'</button>'+
+      ext('https://taxi.yandex.ru/order/','Открыть Яндекс Go')+
+      ext(cfg.route,'Посмотреть маршрут','link'));
   }
   async function copyAddress(b) {
     try {
@@ -614,22 +623,31 @@
     window.pmOffer.open({...ctx,source});
   }
   const actions={
-    route,quiz,repeat,browPrices,lidPrices,
+    route,taxi,quiz,repeat,browPrices,lidPrices,
     arrow:()=>{selected={service:'Перманент век · стрелка',master:'',source:'works'};contact(false,true);},
     photo:()=>contact(true),ask:()=>contact(),enquire:()=>contact(false,true),
     calc:()=>jump('calc'),calcAsk:()=>{selected=calcChoice;contact(false,true);}
   };
   function map(){
+    const holder=$('.studio-map'),toggle=$('[data-map-toggle]');
+    const live=holder.classList.toggle('is-live');
+    toggle.setAttribute('aria-pressed',String(live));
+    toggle.querySelector('span').textContent=live?'Вернуть схему':'Открыть карту';
+    if(!live){
+      holder.querySelector('iframe')?.remove();
+      return;
+    }
     const el=document.createElement('iframe');
     el.title='PM CODE на Яндекс Картах';
     el.referrerPolicy='no-referrer';
     el.allowFullscreen=true;
     el.src='https://yandex.ru/map-widget/v1/?ll=30.31271819%2C59.9006364&z=17&pt=30.31271819%2C59.9006364%2Cpm2rdm';
-    $('.map img').replaceWith(el);
-    $('[data-map]').remove();
+    holder.append(el);
+    el.focus({preventScroll:true});
   }
   offer?.querySelector('form')?.addEventListener('input',()=>track('form_start'),{once:true});
   document.addEventListener('click',event=>{
+    if(event.target.matches?.('.studio-map:not(.is-live) > img'))return map();
     const b=event.target.closest('a,button');
     if(!b)return;
     const d=b.dataset;
@@ -645,7 +663,7 @@
     if(b.closest('#pm-offer'))return;
     if(d.close!==undefined)return dismiss();
     if(d.copy!==undefined)return copyAddress(b);
-    if(d.map!==undefined)return map();
+    if(d.map!==undefined||d.mapToggle!==undefined)return map();
     if(d.go){event.preventDefault();return actions[d.go]?.();}
     if(d.offer){event.preventDefault();return deposit(d.offer);}
     if(d.specialist!==undefined){

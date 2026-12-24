@@ -18,7 +18,7 @@
       </div>
       <div class="po-body">
         <div class="po-visual">
-          <h2 id="pm-offer-title"><img src="beauty.svg?v=pm24" alt="BEAUTY депозит 5 000 ₽" width="840" height="500"></h2>
+          <h2 id="pm-offer-title"><img src="img/preview/beauty.webp" srcset="img/preview/beauty.webp 884w, img/beauty.webp 1625w" sizes="(min-width:760px) 370px, (min-width:540px) 438px, 90vw" alt="BEAUTY депозит 5 000 ₽" width="1625" height="968"></h2>
           <p id="pm-offer-terms">Для новых клиентов. Депозитом можно оплатить до 50% стоимости услуги.</p>
           <p id="po-context" hidden></p>
         </div>

@@ -26,13 +26,13 @@ for(const event of ['pointerdown','keydown','wheel','touchstart','click']){
   addEventListener(event,()=>document.documentElement.setAttribute('data-touched',''),{passive:true,capture:true,once:true});
 }
 </script>
-<link rel="preload" as="style" href="style.css?v=pm24b">
+<link rel="preload" as="style" href="style.css?v=pm24d">
 <link rel="icon" type="image/svg+xml" href="pm.svg">
 <script src="studio.js?v=pm24" defer fetchpriority="high"></script>
 <script src="catalog.js?v=pm24" defer fetchpriority="high"></script>
 <script src="specials.js?v=pm24" defer fetchpriority="high"></script>
-<script src="offer.js?v=pm24" defer fetchpriority="high"></script>
-<script src="app.js?v=pm24b" defer fetchpriority="high"></script>
+<script src="offer.js?v=pm24d" defer fetchpriority="high"></script>
+<script src="app.js?v=pm24d" defer fetchpriority="high"></script>
 <link rel="preload" href="fonts/pm-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pm-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/pm.css?v=pm24b">
@@ -338,26 +338,9 @@ section{padding:clamp(72px,10vw,128px) 0}
 .rent b{font-weight:700}
 .rent span{color:var(--muted);font-size:14px}
 
-/* contacts */
-.ct{display:grid;gap:28px}
-@media (min-width:960px){.ct{grid-template-columns:.9fr 1.1fr;gap:48px;align-items:stretch}}
-.cinfo{display:grid;gap:22px;align-content:start}
-.ci small{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.ci p,.ci a{margin:0;font-size:18px;font-weight:500;text-decoration:none}
-.ci a.big{font:600 34px/1.1 var(--serif)}
-.socials{display:flex;gap:10px;flex-wrap:wrap}
-.socials a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:10px 16px;font-size:14px;font-weight:600;text-decoration:none;transition:background .25s,color .25s}
-.socials a:hover{background:var(--ink);color:#fff}
-.map{border-radius:var(--r-lg);overflow:hidden;min-height:380px;background:var(--stone);border:1px solid var(--line)}
-.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
-
-/* final */
-.final{text-align:center;background:radial-gradient(120% 90% at 50% 0%,#F1E2DB 0%,var(--milk) 60%)}
-.final h2{font-size:clamp(40px,7vw,84px);max-width:14ch;margin:18px auto}
-.final .ctas{justify-content:center;margin-top:30px}
-footer{padding:36px 0 120px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
-@media (min-width:960px){footer{padding-bottom:40px}}
+/* Карта проезда */
+.map{overflow:hidden;border:1px solid var(--line)}
+.map iframe{border:0;display:block}
 
 /* mobile action bar */
 .mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:8px;background:rgba(30,27,26,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:22px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
@@ -376,8 +359,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   .brow path{stroke-dashoffset:0}
 }
 </style>
-<link rel="stylesheet" href="style.css?v=pm24b">
-<link rel="stylesheet" href="offer.css?v=pm24" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=pm24d">
+<link rel="stylesheet" href="offer.css?v=pm24d" media="print" onload="this.media='all'">
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="sprites">
@@ -426,6 +409,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <a href="#calc">Калькулятор</a>
     <a href="#team">Мастера</a>
     <a href="#praise">Отзывы</a>
+    <a href="#faq">Вопросы перед визитом</a>
     <a href="#contacts">Адрес и контакты</a>
     <a href="./care/">Уход после процедуры</a>
   </nav>
@@ -442,6 +426,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <button class="option" data-copy>Скопировать адрес <svg class="ico row-arrow" aria-hidden="true"><use href="#copy"/></svg></button>
   <a class="btn rose" data-route href="https://yandex.ru/maps/?rtext=~59.9006364%2C30.31271819&amp;rtt=auto" target="_blank" rel="noopener noreferrer">На машине в Яндекс Картах <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
   <a class="link" data-walk href="https://yandex.ru/maps/?rtext=~59.9006364%2C30.31271819&amp;rtt=pd" target="_blank" rel="noopener noreferrer">Пешком в Яндекс Картах <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+  <a class="link" href="https://taxi.yandex.ru/order/" data-go="taxi" target="_blank" rel="noopener noreferrer">Доехать на такси <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></a>
   <a class="link" data-phone href="https://n727890.yclients.com/company/686324/about" target="_blank" rel="noopener noreferrer">Телефон студии в YCLIENTS <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
 </template>
 <script>
@@ -644,7 +629,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
       <div class="first-visit rv">
         <figure class="beauty-card">
           <button data-offer="specials" aria-label="Открыть BEAUTY депозит 5 000 ₽">
-            <img src="beauty.svg?v=pm24" alt="BEAUTY депозит 5 000 ₽" width="840" height="500" loading="lazy">
+            <img src="img/preview/beauty.webp" srcset="img/preview/beauty.webp 884w, img/beauty.webp 1625w" sizes="(min-width:960px) 527px, (min-width:600px) 86vw, 94vw" alt="BEAUTY депозит 5 000 ₽" width="1625" height="968" loading="lazy">
           </button>
           <figcaption>Для новых клиентов. Депозитом можно оплатить до 50% стоимости услуги.</figcaption>
         </figure>
@@ -765,56 +750,118 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   </div>
 </section>
 
-<!-- CONTACTS -->
-<section id="contacts" style="padding-top:0">
+<!-- QUESTIONS & STUDIO -->
+<section id="faq" class="visit-faq">
   <div class="wrap">
-    <div class="head"><div><span class="eyebrow rv">Контакты</span><h2 class="rv d1" style="margin-top:14px">Как <em>добраться</em></h2></div></div>
-    <div class="ct">
-      <div class="cinfo rv">
-        <div class="ci"><small>Адрес</small><p>Санкт-Петербург, Парфёновская&nbsp;ул., 14&nbsp;к1, 2&nbsp;этаж</p>
-          <button class="link" data-copy><svg class="ico" aria-hidden="true"><use href="#copy"/></svg> Скопировать адрес</button></div>
-        <div class="ci"><small>Часы работы</small><p>Ежедневно, 10:00–20:00</p></div>
-        <div class="ci"><small>Телефон</small><a class="link" data-phone href="https://n727890.yclients.com/company/686324/about" target="_blank" rel="noopener">Телефон студии в YCLIENTS <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a></div>
-        <div class="ci"><small>Мессенджеры и соцсети</small>
-          <div class="socials">
-            <a href="https://wa.me/79119941205" target="_blank" rel="noopener">WhatsApp</a>
-            <a href="https://t.me/pm_code" target="_blank" rel="noopener">Канал в Telegram</a>
-            <a href="https://vk.me/pmcodespb" target="_blank" rel="noopener">ВКонтакте</a>
-            <a href="https://n727890.yclients.com" target="_blank" rel="noopener">Онлайн-запись</a>
-          </div>
-        </div>
-        <div class="ctas">
-          <a class="btn rose" data-route href="https://yandex.ru/maps/?rtext=~59.9006364%2C30.31271819&amp;rtt=auto" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#route-icon"/></svg>На машине</a>
-          <a class="btn ghost" data-walk href="https://yandex.ru/maps/?rtext=~59.9006364%2C30.31271819&amp;rtt=pd" target="_blank" rel="noopener">Пешком</a>
-        </div>
-      </div>
-      <div class="map rv d1">
-        <img src="img/preview/room.webp" width="540" height="406" alt="Кабинет PM CODE" loading="lazy">
-        <button class="btn" data-map><svg class="ico" aria-hidden="true"><use href="#pin"/></svg>Открыть карту</button>
-        <a class="map-external" href="https://yandex.ru/maps/org/143456674502/" target="_blank" rel="noopener">Яндекс Карты <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
-      </div>
+    <div class="visit-intro">
+      <h2>Перед <em>визитом</em></h2>
+      <p>Есть вопрос о своей процедуре? Обсудите его с&nbsp;мастером.</p>
+      <button class="btn ghost" data-go="ask">Задать вопрос <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
     </div>
-  </div>
-</section>
-
-<!-- FINAL -->
-<section class="final">
-  <div class="wrap">
-    <h2 class="rv d1">Начните <em>с консультации</em></h2>
-    <p class="lead rv d2" style="margin:0 auto">Расскажите мастеру, какой результат хотите получить. Вместе выберете форму, технику и&nbsp;оттенок.</p>
-    <div class="ctas rv d3">
-      <a class="btn rose" id="consult-book" href="https://n727890.yclients.com/" target="_blank" rel="noopener">Записаться онлайн</a>
-      <button class="btn ghost" data-go="ask">Задать вопрос</button>
+    <div class="visit-list">
+      <details name="visit-questions">
+        <summary>Как понять, какой результат мне подойдёт?</summary>
+        <div><p>Начните с примеров. Посмотрите на&nbsp;форму, плотность и&nbsp;оттенок. Сохраните понравившееся фото и&nbsp;покажите на&nbsp;консультации. Мастер обсудит с&nbsp;вами, как получить естественный результат.</p>
+        <a href="#natural" class="link">Посмотреть брови через год <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></a></div>
+      </details>
+      <details name="visit-questions">
+        <summary>Что делать, если уже есть старый перманент?</summary>
+        <div><p>Покажите мастеру фото при дневном свете без&nbsp;макияжа и&nbsp;фильтров. Напишите, когда делали процедуру и&nbsp;что хотите изменить. Мастер подскажет, можно ли скорректировать форму и&nbsp;оттенок или стоит обсудить удаление.</p>
+        <button class="link" data-go="photo">Отправить фото мастеру <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button></div>
+      </details>
+      <details name="visit-questions">
+        <summary>Как выбрать мастера и узнать цену?</summary>
+        <div><p>В прайсе выберите имя мастера или откройте «Все мастера». В&nbsp;строке услуги есть стоимость и&nbsp;длительность визита. Если время нужно согласовать, подскажем, кому написать.</p>
+        <a href="#services" class="link">Сравнить цены <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></a></div>
+      </details>
+      <details name="visit-questions">
+        <summary>Как работает BEAUTY депозит?</summary>
+        <div><p>Для новых клиентов. Депозитом можно оплатить до 50% стоимости услуги.</p>
+        <p>Номинал карты 5&nbsp;000&nbsp;₽. Уточните в&nbsp;студии, какую сумму можно использовать для выбранной процедуры.</p>
+        <button class="link" data-offer="specials">Посмотреть карту <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button></div>
+      </details>
+      <details name="visit-questions">
+        <summary>Можно сделать несколько зон за&nbsp;один визит?</summary>
+        <div><p>У Яны есть комплекс из трёх зон. В&nbsp;него входят пудровые брови, межресничка и&nbsp;губы. Сравните стоимость с&nbsp;отдельными процедурами, затем согласуйте время со&nbsp;студией.</p>
+        <a class="link" href="#calc">Посчитать стоимость <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></a></div>
+      </details>
+      <details name="visit-questions">
+        <summary>Я уже была в PM CODE. Как записаться снова?</summary>
+        <div><p>Выберите коррекцию или обновление цвета. Если сомневаетесь, подскажите мастеру дату прошлой процедуры и&nbsp;зону. Рекомендации по&nbsp;уходу можно открыть в&nbsp;памятке по&nbsp;дате визита.</p>
+        <div class="visit-pair"><button class="link" data-go="repeat">Повторный визит <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button><a class="link" href="./care/">Памятка по уходу <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></a></div></div>
+      </details>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
+<footer id="contacts" class="last">
   <div class="wrap">
-    <span>© PM CODE · Студия перманентного макияжа в&nbsp;Санкт-Петербурге</span>
-    <a href="./care/">Уход после процедуры</a>
-    <span>Демоверсия</span>
+    <div class="studio-links">
+      <div class="studio-address">
+        <a class="logo" href="#top" aria-label="PM CODE, в начало страницы"><b>PM<span>·</span>CODE</b></a>
+        <p class="studio-city">Санкт-Петербург</p>
+        <h2>Парфёновская ул., 14&nbsp;к1</h2>
+        <p>2 этаж · Ежедневно с 10:00 до 20:00</p>
+        <button class="link studio-copy" data-copy><svg class="ico" aria-hidden="true"><use href="#copy"/></svg> Скопировать адрес</button>
+        <a class="link studio-tel" data-phone href="https://n727890.yclients.com/company/686324/about" target="_blank" rel="noopener">Телефон студии в YCLIENTS <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+        <a class="btn rose" id="consult-book" href="https://n727890.yclients.com/" target="_blank" rel="noopener">Записаться на консультацию <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+      </div>
+      <nav class="studio-nav" aria-label="Навигация в конце страницы">
+        <a href="#services">Услуги и цены</a>
+        <a href="#offers">Акции и комплексы</a>
+        <a href="#works">Работы студии</a>
+        <a href="#team">Мастера</a>
+        <a href="#praise">Отзывы</a>
+        <a href="#faq">Перед визитом</a>
+        <button data-go="repeat">Повторный визит</button>
+        <a href="./care/">Уход после процедуры</a>
+      </nav>
+      <div class="studio-social">
+        <div class="print-set" role="group" aria-label="Галереи работ по зонам">
+          <button class="print lashes" data-works="lam" aria-label="Работы студии, ламинирование ресниц">
+            <img src="img/preview/lam-2.webp" width="360" height="360" alt="" loading="lazy">
+            <span>Ресницы <svg class="ico" aria-hidden="true"><use href="#up"/></svg></span>
+          </button>
+          <button class="print lip" data-works="lips" aria-label="Работы студии, губы">
+            <img src="img/preview/lips-8.webp" width="360" height="360" alt="" loading="lazy">
+            <span>Губы <svg class="ico" aria-hidden="true"><use href="#up"/></svg></span>
+          </button>
+          <button class="print print-brows" data-works="brows" aria-label="Работы студии, брови">
+            <img src="img/preview/brows-7.webp" width="360" height="360" alt="" loading="lazy">
+            <span>Брови <svg class="ico" aria-hidden="true"><use href="#up"/></svg></span>
+          </button>
+        </div>
+        <div class="studio-networks" aria-label="Мессенджеры и соцсети">
+          <a href="https://wa.me/79119941205" target="_blank" rel="noopener noreferrer">WhatsApp <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+          <a href="https://t.me/pm_code" aria-label="Канал PM CODE в Telegram" target="_blank" rel="noopener noreferrer">Telegram <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+          <a href="https://vk.me/pmcodespb" target="_blank" rel="noopener noreferrer">ВКонтакте <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+        </div>
+      </div>
+      <div class="location-block">
+        <div class="trip-options">
+          <h3>Как <em>добраться</em></h3>
+          <div class="ways-out">
+            <a data-walk href="https://yandex.ru/maps/?rtext=~59.9006364%2C30.31271819&amp;rtt=pd" target="_blank" rel="noopener noreferrer">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m8 22 4-6 4 2 1 4M5 13l2-4 5-2 4 5h4M13 8l-2 7"/></svg>Пешком</a>
+            <a data-route href="https://yandex.ru/maps/?rtext=~59.9006364%2C30.31271819&amp;rtt=auto" target="_blank" rel="noopener noreferrer">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 11 2-6h12l2 6M4 11h16l1 2v4H3v-4l1-2ZM5 17v2m14-2v2M5 14h2m10 0h2M2 9h2m16 0h2"/></svg>На машине</a>
+            <a data-go="taxi" href="https://taxi.yandex.ru/order/" target="_blank" rel="noopener noreferrer">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17 6 6h12l3 11M2 18h20"/><path d="M8 9h3v3H8zm6 0h3v3h-3zm-3 3h3v3h-3z" fill="currentColor" stroke="none"/></svg>На такси</a>
+          </div>
+        </div>
+        <div class="map studio-map" id="studio-map">
+          <img src="img/area.svg" alt="Расположение PM CODE на Парфёновской улице между Измайловским бульваром и Московским проспектом" width="1300" height="580" loading="lazy">
+          <button class="map-mark" data-map aria-label="Открыть интерактивную карту Яндекса"><strong>PM<span>·</span>CODE</strong><span>14 к1 · 2 этаж</span></button>
+          <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+          </div>
+        <div class="map-links">
+          <button class="link" data-map-toggle aria-controls="studio-map" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#pin"/></svg><span>Открыть карту</span></button>
+          <a class="link" href="https://yandex.ru/maps/org/143456674502/" target="_blank" rel="noopener noreferrer">В Яндекс Карты <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="baseband"><span>© PM CODE · Санкт-Петербург</span><span>Демоверсия</span><a href="#top">Наверх <svg class="ico" aria-hidden="true"><use href="#down"/></svg></a></div>
   </div>
 </footer>
 
