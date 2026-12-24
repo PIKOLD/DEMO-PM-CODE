@@ -95,6 +95,7 @@ h2{font-size:30px;margin-bottom:14px}
 
 .quote{margin:14px 0;padding:24px 22px;border-radius:var(--r-lg);background:linear-gradient(160deg,#EFE2DB,#F8F1EC)}
 .quote p{margin:0;font:500 italic 26px/1.2 var(--serif)}
+.quote a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 .quote span{display:block;margin-top:10px;font-size:13px;color:var(--muted)}
 
 details{border-top:1px solid var(--line);padding:14px 0}
@@ -170,21 +171,22 @@ footer a{color:var(--ink-2)}
     <h2>Коррекция</h2>
     <div class="corr">
       <div class="when" id="corrWhen">через 4–6 недель</div>
-      <div class="meta">Закрепляет цвет и форму. Коррекция одной зоны — 8&nbsp;000&nbsp;₽</div>
+      <div class="meta">Закрепляет цвет и форму. Коррекция одной зоны — <span id="corrPrice">8&nbsp;000&nbsp;₽</span></div>
     </div>
     <div class="row-btns">
-      <a class="btn rose" href="https://n727890.yclients.com" target="_blank" rel="noopener">Записаться на коррекцию</a>
+      <a id="corrBook" class="btn rose" href="https://n727890.yclients.com" target="_blank" rel="noopener noreferrer">Записаться на коррекцию</a>
       <button class="btn ghost" type="button" id="icsBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Напомнить</button>
     </div>
     <div class="cal-alt" id="calAlt" hidden>Нет кнопки календаря? <a id="gcal" href="#" target="_blank" rel="noopener">Добавить в Google Календарь</a></div>
     <div class="split">
       <div><b id="refreshWhen">через 12–16 мес.</b><span>Рефреш, если перманент делали в студии</span></div>
-      <div><b>12&nbsp;000&nbsp;₽</b><span>Обновление цвета</span></div>
+      <div><b id="refreshPrice">12&nbsp;000&nbsp;₽</b><span>Обновление цвета</span></div>
     </div>
   </section>
 
   <section class="quote" id="quote">
-    <p>Наши брови через год мягко светлеют и&nbsp;сохраняют чистый оттенок.</p>
+    <p>Как выглядят брови через год?</p>
+    <a href="../#natural">Посмотреть результат клиентки PM CODE</a>
     <span>Pm Code — перманент с натуральным эффектом</span>
   </section>
 
@@ -217,9 +219,10 @@ footer a{color:var(--ink-2)}
 
 <nav class="mbar" aria-label="Быстрые действия">
   <a id="waBar" href="https://wa.me/79119941205" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>Вопрос мастеру</a>
-  <a class="main" href="https://n727890.yclients.com" target="_blank" rel="noopener">Записаться</a>
+  <a id="careBook" class="main" href="https://n727890.yclients.com" target="_blank" rel="noopener">Записаться</a>
 </nav>
 
+<script src="../catalog.js?v=pm24" defer></script>
 <script>
 (() => {
   // Сроки — черновик, правит мастер. Дни считаются от дня процедуры (день 1).
@@ -306,8 +309,23 @@ footer a{color:var(--ink-2)}
   const $ = id => document.getElementById(id);
   const toDate = s => { const [y, m, dd] = s.split('-').map(Number); return new Date(y, m - 1, dd); };
   const addDays = (dt, n) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n);
-  const addMonths = (dt, n) => new Date(dt.getFullYear(), dt.getMonth() + n, dt.getDate());
+  const addMonths = (dt, n) => {
+    const last = new Date(dt.getFullYear(), dt.getMonth()+n+1, 0);
+    return new Date(last.getFullYear(),last.getMonth(),Math.min(dt.getDate(),last.getDate()));
+  };
+  // Дату и персональную ссылку не передаём в сервис записи.
+  const tariff = id => window.PM_CATALOG?.services.find(s=>s.id===id);
+  const correction = () => tariff({brows:'fix-brows',lips:'fix-lips',liner:'fix-eyes'}[z]);
+  const linkTo = s => s?.online && s.links.yana || YCL;
+  const setPrice = (field, s) => {
+    if(s?.prices.yana != null) $(field).textContent=s.prices.yana.toLocaleString('ru-RU')+'\u00a0₽';
+  };
   const fmt = (dt, o = { day: 'numeric', month: 'long' }) => dt.toLocaleDateString('ru-RU', o);
+  const reminderDate = dt => {
+    const today=new Date();
+    const start=addDays(dt,CORR[0]-1);
+    return new Date(Math.max(+start,+new Date(today.getFullYear(),today.getMonth(),today.getDate())));
+  };
   const ymd = dt => `${dt.getFullYear()}${String(dt.getMonth() + 1).padStart(2, '0')}${String(dt.getDate()).padStart(2, '0')}`;
   const plural = (n, f) => f[(n % 10 === 1 && n % 100 !== 11) ? 0 : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 1 : 2];
 
@@ -326,6 +344,13 @@ footer a{color:var(--ink-2)}
     const D = d ? toDate(d) : null;
     const day = D ? Math.round((t0 - D) / 864e5) + 1 : null;
     const rf = !!D && day >= 1 && t0 >= addMonths(D, REFRESH[0]);   // пришло время рефреша
+    const validRefresh = rf && t0 <= addMonths(D, REFRESH[1]);
+    const fix = correction(), refresh = tariff('refresh');
+    setPrice('corrPrice',fix);
+    setPrice('refreshPrice',refresh);
+    $('corrBook').href = linkTo(fix);
+    $('nowBtn').href = !rf ? linkTo(fix) : validRefresh ? linkTo(refresh) : '../#repeat';
+    $('careBook').href = YCL;
     $('nowBtn').hidden = true;
     $('barL').innerHTML = '<span>процедура</span><span>коррекция</span>';
 
@@ -355,7 +380,12 @@ footer a{color:var(--ink-2)}
       $('nowText').textContent = rf ? Zd.refresh : st[3];
       const inCorr = !rf && day >= CORR[0] && day <= CORR[1];
       $('nowBtn').hidden = !(rf || inCorr);
-      $('nowBtn').textContent = rf ? 'Записаться на рефреш' : 'Записаться на коррекцию';
+      $('nowBtn').textContent = !rf ? 'Записаться на коррекцию' : validRefresh ? 'Записаться на рефреш' : 'Уточнить условия обновления';
+      if(rf && !validRefresh) {
+        $('nowTitle').textContent = 'Обновить цвет';
+        $('nowText').textContent = 'Прошло больше 16 месяцев. Перед записью обсудите с мастером, какая процедура подойдёт.';
+      }
+      if(inCorr || validRefresh)$('careBook').href=$('nowBtn').href;
       // шкала: до коррекции, потом — от коррекции до рефреша
       let w, labels;
       if (day <= CORR[1]) { w = day / CORR[1]; labels = ['процедура', 'коррекция']; }
@@ -383,8 +413,9 @@ footer a{color:var(--ink-2)}
       const my = dt => fmt(dt, { month: 'long', year: 'numeric' }).replace(/\s*г\.$/, '');
       $('refreshWhen').textContent = `${my(addMonths(D, REFRESH[0]))} – ${my(addMonths(D, REFRESH[1]))}`;
       const text = `Коррекция перманента (${Zd.name}) · Pm Code`;
-      const details = `Окно коррекции до ${fmt(b)}. Запись: ${YCL}`;
-      $('gcal').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(text)}&dates=${ymd(a)}/${ymd(addDays(a, 1))}&details=${encodeURIComponent(details)}`;
+      const date = reminderDate(D);
+      const details = `Окно коррекции до ${fmt(b)}. Запись: ${linkTo(correction())}`;
+      $('gcal').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(text)}&dates=${ymd(date)}/${ymd(addDays(date, 1))}&details=${encodeURIComponent(details)}`;
     } else {
       $('corrWhen').textContent = 'через 4–6 недель';
       $('refreshWhen').textContent = 'через 12–16 мес.';
@@ -399,12 +430,12 @@ footer a{color:var(--ink-2)}
   // напоминание в календарь (.ics)
   $('icsBtn').addEventListener('click', () => {
     if (!d) return;
-    const D = toDate(d), a = addDays(D, CORR[0] - 1), b = addDays(D, CORR[1] - 1);
+    const D = toDate(d), a = reminderDate(D), b = addDays(D, CORR[1] - 1);
     const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pm Code//care//RU', 'BEGIN:VEVENT',
       `UID:pmcode-${z}-${d}@pikold.github.io`, `DTSTAMP:${ymd(new Date())}T000000Z`,
       `DTSTART;VALUE=DATE:${ymd(a)}`, `DTEND;VALUE=DATE:${ymd(addDays(a, 1))}`,
       `SUMMARY:Коррекция перманента (${Z[z].name}) · Pm Code`,
-      `DESCRIPTION:Окно коррекции до ${fmt(b)}. Запись: ${YCL}`, `URL:${YCL}`,
+      `DESCRIPTION:Окно коррекции до ${fmt(b)}. Запись: ${linkTo(correction())}`, `URL:${linkTo(correction())}`,
       'BEGIN:VALARM', 'TRIGGER:PT10H', 'ACTION:DISPLAY', 'DESCRIPTION:Пора записаться на коррекцию', 'END:VALARM',
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
@@ -419,6 +450,7 @@ footer a{color:var(--ink-2)}
   if (zq.length === 1) zl = null;   // одна зона на брелоке — переключатель остаётся полным
   if (qs.get('z') || qs.get('d')) save();
   render();
+  document.addEventListener('DOMContentLoaded',render,{once:true});
 })();
 </script>
 </body>

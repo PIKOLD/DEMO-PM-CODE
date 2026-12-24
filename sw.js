@@ -1,6 +1,6 @@
 // Only a public address card is stored. Never cache a request, contact, price or API result.
 const prefix = 'pm-code-visit:' + self.registration.scope + ':';
-const version = prefix + '1';
+const version = prefix + '2';
 const card = new URL('offline.html', self.registration.scope).href;
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(version);

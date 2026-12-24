@@ -1,40 +1,386 @@
 <!doctype html>
-<html lang="ru" data-type="place" data-buttons="solid" data-motion>
+<html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PM CODE — студия перманентного макияжа в Санкт-Петербурге</title>
-<meta name="description" content="Перманент бровей, губ и век, исправление старого татуажа. Работы мастеров PM CODE, цены, комплексы и запись на Парфёновской улице в Санкт-Петербурге.">
-<meta name="page-type" content="place">
-<meta name="site-kind" content="other">
-<meta name="page-kind" content="place">
-<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#faf6ef">
+<title>PM CODE — перманентный макияж с натуральным эффектом, Санкт-Петербург</title>
+<meta name="description" content="Перманентный макияж бровей, губ и межреснички с натуральным эффектом, исправление и лазерное удаление старого татуажа. Парфёновская ул., 14 к1. Ежедневно 10:00–20:00.">
+<meta name="theme-color" content="#F6F3F0">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="PM CODE · Перманентный макияж в Петербурге">
-<meta property="og:description" content="Выберите услугу и мастера, посмотрите результат через год и запишитесь в студию на Парфёновской.">
-<meta property="og:url" content="https://pikold.github.io/DEMO-PM-CODE/">
-<meta property="og:image" content="https://pikold.github.io/DEMO-PM-CODE/img/hero-natural.jpg">
-<link rel="icon" href="pm.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/cormorant-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/local.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="offer.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script defer src="studio.js"></script>
-<script defer src="catalog.js"></script>
-<script defer src="specials.js"></script>
-<script defer src="offer.js"></script>
-<script defer src="app.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/moments/moments.js"></script>
+<meta property="og:site_name" content="PM CODE">
+<meta property="og:title" content="PM CODE · Перманент с натуральным эффектом">
+<meta property="og:description" content="Санкт-Петербург, Парфёновская, 14 к1. Посмотрите, как выглядят брови через год, сравните цены мастеров и выберите время визита.">
+<meta property="og:image" content="https://pikold.github.io/DEMO-PM-CODE/img/pm-code-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Работа студии PM CODE в Санкт-Петербурге">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<script>
+if('serviceWorker' in navigator && (location.pathname.startsWith('/DEMO-PM-CODE/') || (location.hostname==='127.0.0.1' && location.port!=='8875'))){
+  navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+}
+for(const event of ['pointerdown','keydown','wheel','touchstart','click']){
+  addEventListener(event,()=>document.documentElement.setAttribute('data-touched',''),{passive:true,capture:true,once:true});
+}
+</script>
+<link rel="preload" as="style" href="style.css?v=pm24">
+<link rel="icon" type="image/svg+xml" href="pm.svg">
+<script src="studio.js?v=pm24" defer fetchpriority="high"></script>
+<script src="catalog.js?v=pm24" defer fetchpriority="high"></script>
+<script src="specials.js?v=pm24" defer fetchpriority="high"></script>
+<script src="offer.js?v=pm24" defer fetchpriority="high"></script>
+<script src="app.js?v=pm24" defer fetchpriority="high"></script>
+<link rel="preload" href="fonts/cormorant-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-italic-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/local.css?v=pm24">
+<link rel="stylesheet" href="fonts/static.css?v=pm24">
+<style>
+:root{
+  --milk:#F6F3F0; --paper:#FFFFFF; --stone:#ECE6E1; --nude:#E4CBC0; --rose:#B0705F; --rose-d:#94594A;
+  --ink:#1E1B1A; --ink-2:#3A3431; --muted:#756C68; --line:rgba(30,27,26,.12);
+  --r-lg:28px; --r-md:18px; --r-sm:12px;
+  --shadow:0 20px 50px -24px rgba(60,35,25,.35);
+  --serif:"Cormorant Garamond", Georgia, serif; --sans:"Manrope Static","Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wrap:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--milk);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{width:min(100% - 32px, var(--wrap));margin-inline:auto}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--rose-d)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(36px,6vw,64px)}
+h2 em,h1 em{font-style:italic;font-weight:500;color:var(--rose)}
+.lead{font-size:clamp(16px,1.6vw,18px);color:var(--ink-2);max-width:52ch}
+section{padding:clamp(72px,10vw,128px) 0}
+
+/* demo bar */
+.demo{background:var(--ink);color:#EDE6E2;font-size:12.5px;line-height:1.4;padding:9px 0}
+.demo .wrap{display:flex;gap:10px;align-items:center;justify-content:center;text-align:center}
+.demo b{color:#fff;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px 8px;white-space:nowrap}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:40;background:rgba(246,243,240,.88);background:color-mix(in srgb,var(--milk) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hdr.scrolled{border-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.logo b{font:700 20px/1 var(--sans);letter-spacing:.22em}
+.logo b span{color:var(--rose)}
+.logo small{font:500 11px/1 var(--sans);color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.nav{display:none;gap:28px}
+.nav a{text-decoration:none;font-weight:500;font-size:14.5px;color:var(--ink-2);position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--rose);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.nav a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .25s, background .25s, color .25s, border-color .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.rose{background:var(--rose);border-color:var(--rose)}
+.btn.rose:hover{background:var(--rose-d);border-color:var(--rose-d)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.sm{min-height:42px;padding:0 18px;font-size:14px}
+.hdr .btn{display:none}
+.burger{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer}
+.burger span{display:block;width:18px;height:1.5px;background:var(--ink);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:var(--ink);transition:transform .3s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.menu-open .burger span{background:transparent}
+.menu-open .burger span::before{transform:translateY(6px) rotate(45deg)}
+.menu-open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:35;background:var(--milk);padding:100px 24px 40px;display:flex;flex-direction:column;gap:4px;opacity:0;pointer-events:none;transition:opacity .3s;overflow-y:auto}
+.mnav a{font:600 30px/1.25 var(--serif);text-decoration:none;padding:6px 0;border-bottom:1px solid var(--line)}
+.menu-open .mnav{opacity:1;pointer-events:auto}
+@media (min-width:960px){.nav{display:flex}.hdr .btn{display:inline-flex}.burger,.mnav{display:none}}
+
+/* hero */
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(56px,8vw,96px);position:relative}
+.hero .wrap{display:grid;gap:44px;align-items:center}
+@media (min-width:960px){.hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px}}
+.status{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:8px 14px 8px 12px;font-size:13.5px;font-weight:600}
+.status i{width:9px;height:9px;border-radius:50%;background:#3BA55C;box-shadow:0 0 0 0 rgba(59,165,92,.5);animation:pulse 2s infinite}
+.status.closed i{background:#C2554B;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(59,165,92,0)}100%{box-shadow:0 0 0 0 rgba(59,165,92,0)}}
+.hero h1{font-size:clamp(40px,5.4vw,80px);margin:22px 0 22px}
+.hero .lead{margin:0 0 22px}
+.proof{display:inline-flex;align-items:center;gap:12px;margin:0 0 26px;padding:7px 16px 7px 7px;border-radius:99px;background:var(--paper);border:1px solid var(--line);text-decoration:none;font-size:13.5px;line-height:1.35;font-weight:500;color:var(--ink-2);max-width:100%;transition:border-color .25s}
+.proof:hover{border-color:var(--rose)}
+.proof i{flex:none;font:italic 500 15px/1 var(--serif);background:var(--nude);color:var(--rose-d);border-radius:99px;padding:9px 11px;white-space:nowrap}
+.proof svg{width:16px;height:16px;flex:none;color:var(--rose)}
+
+/* natural effect */
+.nat{background:linear-gradient(180deg,var(--paper) 0%,#F8F1EC 100%)}
+.nt{display:grid;gap:40px}
+@media (min-width:960px){.nt{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:80px;align-items:center}}
+.nt-photo{position:relative;margin:0 auto;width:100%;max-width:460px;aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;background:var(--stone);box-shadow:var(--shadow)}
+.nt-photo img{width:100%;height:100%;object-fit:cover}
+.nt-photo figcaption{position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.88);font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px}
+.nt-quote{margin:26px 0;padding:4px 0 4px 22px;border-left:2px solid var(--rose);font:italic 500 clamp(24px,3vw,32px)/1.25 var(--serif);color:var(--ink)}
+.nt-points{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:10px}
+@media (min-width:600px){.nt-points{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.nt-points li{background:var(--milk);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px}
+.nt-points b{display:block;font-weight:600;font-size:15px;line-height:1.3;margin-bottom:6px}
+.nt-points span{color:var(--muted);font-size:14px;line-height:1.5}
+.place{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14.5px;margin-bottom:28px}
+.place svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--rose)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.ctas .btn{flex:1 1 150px}
+@media (min-width:560px){.ctas .btn{flex:0 0 auto}}
+.ratings{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.rate{display:flex;align-items:center;gap:12px}
+.rate strong{font:600 40px/1 var(--serif)}
+.rate span{font-size:13px;line-height:1.35;color:var(--muted)}
+.rate span b{color:var(--ink);font-weight:600;display:block}
+.stars{color:#D89B3C;letter-spacing:2px;font-size:12px}
+
+.visual{position:relative;max-width:520px;margin-inline:auto;width:100%}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px var(--r-lg) var(--r-lg);overflow:hidden;box-shadow:var(--shadow);background:var(--stone)}
+.arch img{width:100%;height:118%;object-fit:cover;object-position:50% 38%;will-change:transform}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,243,240,0) 55%,rgba(30,27,26,.28))}
+.brow{position:absolute;left:-6%;top:12%;width:62%;z-index:3;color:var(--rose);pointer-events:none}
+.brow path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s .4s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.chip{position:absolute;z-index:4;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);border-radius:var(--r-md);padding:12px 16px;box-shadow:var(--shadow);font-size:13px;line-height:1.35;animation:float 6s ease-in-out infinite}
+.chip b{display:block;font:600 22px/1.1 var(--serif);margin-top:2px}
+.chip.c1{right:-4%;top:46%}
+.chip.c2{left:-4%;bottom:7%;animation-delay:-3s}
+@media (max-width:959px){.chip.c1{top:7%}.chip.c2{bottom:-5%}}
+@media (max-width:520px){.chip.c1{right:2%}.chip.c2{left:2%}}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);background:var(--paper);overflow:hidden;padding:18px 0}
+.track{display:flex;width:max-content;animation:run 38s linear infinite}
+.track span{font:italic 500 clamp(22px,3vw,32px)/1 var(--serif);padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.track span::after{content:"✦";font-style:normal;font-size:14px;color:var(--rose)}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* services */
+.head{display:grid;gap:18px;margin-bottom:44px}
+@media (min-width:960px){.head{grid-template-columns:1fr auto;align-items:end}}
+.head p{margin:0;color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:30px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:11px 18px;font-weight:600;font-size:14px;cursor:pointer;transition:all .25s}
+.tab[aria-selected="true"],.tab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.svc{display:grid;gap:32px}
+@media (min-width:960px){.svc{grid-template-columns:1.25fr .75fr;gap:56px;align-items:start}}
+.panel{display:none}
+.panel.on{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.row{display:flex;align-items:baseline;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row:first-child{border-top:1px solid var(--line)}
+.row .n{flex:1 1 auto;min-width:0}
+.row .n b{display:block;font-weight:600;font-size:16px}
+.row .n small{color:var(--muted);font-size:13.5px}
+.row .p{font:600 24px/1 var(--serif);white-space:nowrap}
+.row.hot .n b::after,.row.present .n b::after{content:"акция месяца";margin-left:8px;font:700 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--nude);color:var(--rose-d);padding:4px 7px;border-radius:99px;vertical-align:2px;white-space:nowrap}
+.row.present .n b::after{content:"в подарок"}
+.svc-photo{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;background:var(--stone);display:none}
+@media (min-width:960px){.svc-photo{display:block;position:sticky;top:96px}}
+.svc-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s, transform 1.2s}
+.svc-photo img.on{opacity:1;transform:none}
+.note{margin-top:22px;font-size:13px;color:var(--muted)}
+
+/* removal (dark) */
+.dark{background:var(--ink);color:#EFE8E4}
+.dark .eyebrow{color:var(--nude)}
+.dark h2 em{color:var(--nude)}
+.dark .lead{color:#CFC5C0}
+.rm{display:grid;gap:48px}
+@media (min-width:960px){.rm{grid-template-columns:1fr 1fr;gap:72px;align-items:center}}
+.prices2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0}
+.pcard{border:1px solid rgba(255,255,255,.16);border-radius:var(--r-md);padding:20px}
+.pcard small{color:#BDB2AD;font-size:13px}
+.pcard b{display:block;font:600 38px/1.1 var(--serif);color:#fff;margin-top:6px}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:22px;border-radius:var(--r-md);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.step::before{counter-increment:s;content:"0" counter(s);font:600 28px/1 var(--serif);color:var(--nude)}
+.step b{display:block;font-size:16px;margin-bottom:4px;color:#fff}
+.step p{margin:0;color:#BDB2AD;font-size:14.5px}
+.pig{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:#2A2523}
+.pig img{width:100%;height:100%;object-fit:cover;opacity:.92}
+.gift{display:flex;gap:16px;align-items:flex-start;margin:-8px 0 30px;padding:18px 20px;border-radius:var(--r-md);background:linear-gradient(120deg,rgba(228,203,192,.18),rgba(228,203,192,.04));border:1px solid rgba(228,203,192,.4)}
+.gift-ic{width:50px;height:50px;border-radius:14px;background:var(--nude);color:var(--ink);display:grid;place-items:center;flex:none}
+.gift-ic svg{width:26px;height:26px}
+.gift small{display:inline-block;font:700 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--nude);margin-bottom:6px}
+.gift b{display:block;font:600 24px/1.15 var(--serif);color:#fff}
+.gift div span{display:block;font-size:14px;line-height:1.5;color:#CFC5C0;margin-top:6px}
+
+/* fix (correction of old PM) */
+.fix{background:linear-gradient(180deg,#EFE2DB 0%,var(--milk) 100%)}
+.fx{display:grid;gap:40px}
+@media (min-width:960px){.fx{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:center}}
+.fx-photo{position:relative;margin:0 auto;width:100%;max-width:520px;border-radius:999px 999px var(--r-lg) var(--r-lg);overflow:hidden;aspect-ratio:1;background:var(--stone);box-shadow:var(--shadow)}
+@media (max-width:959px){.fx-photo{border-radius:var(--r-lg);aspect-ratio:4/3}}
+.fx-photo img{width:100%;height:100%;object-fit:cover}
+.fx-photo figcaption{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(255,255,255,.88);font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.fx-list{list-style:none;margin:26px 0;padding:0;counter-reset:f}
+.fx-list li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.fx-list li:first-child{border-top:1px solid var(--line)}
+.fx-list li::before{counter-increment:f;content:counter(f,upper-roman);grid-row:span 2;font:italic 500 26px/1 var(--serif);color:var(--rose)}
+.fx-list b{font-weight:600}
+.fx-list span{color:var(--muted);font-size:14.5px}
+.fx-price{display:flex;justify-content:space-between;align-items:baseline;gap:8px 14px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 20px;margin-bottom:22px}
+.fx-price span{font-size:14.5px;color:var(--ink-2)}
+.fx-price b{font:600 30px/1 var(--serif);white-space:nowrap}
+
+.pig figcaption{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(30,27,26,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 14px;border-radius:12px;font-size:13px;color:#EFE8E4}
+
+/* calculator */
+.calc{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(18px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr);gap:36px;box-shadow:var(--shadow)}
+@media (min-width:960px){.calc{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px}}
+.zones{display:grid;gap:12px;margin-top:26px}
+.zone{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;padding:16px;border:1px solid var(--line);border-radius:var(--r-md);cursor:pointer;transition:border-color .25s, background .25s}
+.zone input{position:absolute;opacity:0;pointer-events:none}
+.zone .ic{width:48px;height:48px;border-radius:14px;background:var(--milk);display:grid;place-items:center;flex:none;color:var(--rose);transition:background .25s,color .25s}
+.zone .ic svg{width:28px;height:28px}
+.zone .t{flex:1;min-width:0}
+.segrow{flex-basis:100%;padding-left:62px}
+@media (max-width:420px){.zone .ic{width:40px;height:40px}.segrow{padding-left:54px}.zone .pr{font-size:19px}}
+.zone .t b{display:block;font-weight:600}
+.zone .t small{color:var(--muted);font-size:13px}
+.zone .pr{font:600 22px/1 var(--serif);white-space:nowrap}
+.zone .box{width:24px;height:24px;border-radius:8px;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;transition:all .2s}
+.zone .box::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.zone:has(input:checked){border-color:var(--rose);background:#FBF6F3}
+.zone:has(input:checked) .ic{background:var(--rose);color:#fff}
+.zone:has(input:checked) .box{background:var(--rose);border-color:var(--rose)}
+.zone:has(input:checked) .box::after{opacity:1}
+.zone:has(input:focus-visible){outline:2px solid var(--rose);outline-offset:2px}
+.seg{display:inline-flex;background:var(--milk);border-radius:99px;padding:4px}
+.seg button{border:0;background:transparent;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.sum{background:var(--milk);border-radius:var(--r-md);padding:28px;display:flex;flex-direction:column;gap:14px}
+.sum .lbl{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.sum .total{font:600 clamp(48px,7vw,72px)/1 var(--serif)}
+.sum ul{list-style:none;margin:0;padding:0;font-size:14.5px;display:grid;gap:8px}
+.sum li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.combo{display:none;background:var(--ink);color:#fff;border-radius:var(--r-md);padding:18px;font-size:14.5px}
+.combo.on{display:block;animation:fade .4s}
+.combo b{font:600 26px/1.1 var(--serif);display:block;margin-top:4px;color:var(--nude)}
+.combo .save{display:block;font-size:13px;color:#BDB2AD;margin-top:2px}
+.extra{font-size:13.5px;color:var(--muted);display:grid;gap:4px}
+
+/* gallery */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:14px}}
+.gi{position:relative;border-radius:var(--r-md);overflow:hidden;aspect-ratio:1;background:var(--stone);cursor:zoom-in;border:0;padding:0;transition:opacity .4s, transform .4s}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gi:hover img{transform:scale(1.08)}
+.gi span{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.88);font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px}
+.gi.wide{grid-column:span 2;aspect-ratio:2/1}
+.gi.hide{display:none}
+.grid{grid-auto-flow:dense}
+.grid.filtered .gi.wide{grid-column:auto;aspect-ratio:1}
+.more-wrap{display:flex;justify-content:center;margin-top:28px}
+@media (max-width:759px){.filters{gap:6px}.filters .tab{padding:9px 13px;font-size:13.5px}}
+.more-wrap .btn[hidden]{display:none}
+
+/* team */
+.team{display:grid;gap:14px}
+@media (min-width:760px){.team{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.mcard{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.mph{position:relative;flex:none;width:118px;background:linear-gradient(160deg,var(--nude),#F3E7E1 75%);display:grid;place-items:center}
+.mph span{font:italic 500 46px/1 var(--serif);color:var(--rose)}
+.mph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mtx{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.mtx small{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+.mtx h3{font-size:26px}
+.mtx p{margin:0 0 6px;color:var(--ink-2);font-size:14.5px}
+.mtx .btn{margin-top:auto;align-self:flex-start}
+.mcard.empty{background:transparent;border-style:dashed;border-color:rgba(176,112,95,.45)}
+.mcard.empty .mph{background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(176,112,95,.07) 14px 15px)}
+.mcard.empty .mph span{font:300 44px/1 var(--sans);color:rgba(176,112,95,.6)}
+.mcard.empty h3{color:var(--muted)}
+@media (min-width:760px){
+  .mcard{flex-direction:column}
+  .mph{width:auto;aspect-ratio:4/5}
+  .mph span{font-size:clamp(72px,8vw,110px)}
+  .mcard.empty .mph span{font-size:72px}
+  .mtx{padding:22px 24px 26px}
+  .mtx h3{font-size:30px}
+}
+.lb{border:0;padding:0;background:transparent;max-width:min(92vw,1000px);max-height:90vh}
+.lb::backdrop{background:rgba(20,17,16,.86)}
+.lb img{max-height:84vh;width:auto;margin:auto;border-radius:16px}
+.lb button{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+
+/* praise */
+.praise{display:grid;gap:16px}
+@media (min-width:860px){.praise{grid-template-columns:repeat(3,1fr)}}
+.pr-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;position:relative;overflow:hidden}
+.pr-card .num{font:italic 500 76px/1 var(--serif);color:var(--nude);position:absolute;right:20px;top:8px}
+.pr-card h3{font-size:30px;margin:46px 0 12px;position:relative}
+.pr-card p{margin:0;color:var(--ink-2);position:relative}
+.score{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.score a{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 20px;text-decoration:none;flex:1 1 240px}
+.score strong{font:600 44px/1 var(--serif)}
+.score span{font-size:13.5px;color:var(--muted)}
+.score span b{color:var(--ink);display:block}
+
+/* studio */
+.studio{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:900px){.studio{grid-template-columns:1.4fr 1fr 1fr}}
+.studio figure{margin:0;border-radius:var(--r-lg);overflow:hidden;background:var(--stone);aspect-ratio:1}
+.studio figure:first-child{grid-column:span 2;aspect-ratio:16/10}
+@media (min-width:900px){.studio figure:first-child{grid-column:auto;grid-row:span 2;aspect-ratio:auto}}
+.studio img{width:100%;height:100%;object-fit:cover}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.fact{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:10px 16px;font-size:14px;font-weight:500}
+.fact svg{width:16px;height:16px;color:var(--rose)}
+.rent{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border:1px dashed var(--rose);border-radius:var(--r-md);padding:20px 22px;background:#FBF6F3}
+.rent b{font-weight:700}
+.rent span{color:var(--muted);font-size:14px}
+
+/* contacts */
+.ct{display:grid;gap:28px}
+@media (min-width:960px){.ct{grid-template-columns:.9fr 1.1fr;gap:48px;align-items:stretch}}
+.cinfo{display:grid;gap:22px;align-content:start}
+.ci small{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ci p,.ci a{margin:0;font-size:18px;font-weight:500;text-decoration:none}
+.ci a.big{font:600 34px/1.1 var(--serif)}
+.socials{display:flex;gap:10px;flex-wrap:wrap}
+.socials a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:10px 16px;font-size:14px;font-weight:600;text-decoration:none;transition:background .25s,color .25s}
+.socials a:hover{background:var(--ink);color:#fff}
+.map{border-radius:var(--r-lg);overflow:hidden;min-height:380px;background:var(--stone);border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+
+/* final */
+.final{text-align:center;background:radial-gradient(120% 90% at 50% 0%,#F1E2DB 0%,var(--milk) 60%)}
+.final h2{font-size:clamp(40px,7vw,84px);max-width:14ch;margin:18px auto}
+.final .ctas{justify-content:center;margin-top:30px}
+footer{padding:36px 0 120px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media (min-width:960px){footer{padding-bottom:40px}}
+
+/* mobile action bar */
+.mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:8px;background:rgba(30,27,26,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:22px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.mbar.show{transform:none}
+.mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:15px;color:#fff;text-decoration:none;font-size:11.5px;font-weight:600}
+.mbar a svg{width:20px;height:20px}
+.mbar a.main{background:var(--rose);flex-direction:row;font-size:14px;gap:8px}
+@media (min-width:960px){.mbar{display:none}}
+
+/* reveal */
+.rv.d1{--delay:.1s}.rv.d2{--delay:.2s}.rv.d3{--delay:.3s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .brow path{stroke-dashoffset:0}
+}
+</style>
+<link rel="stylesheet" href="style.css?v=pm24">
+<link rel="stylesheet" href="offer.css?v=pm24" media="print" onload="this.media='all'">
 </head>
-<body>
-<a class="skip" href="#main">Перейти к содержанию</a>
+<body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="sprites">
  <symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
  <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -42,181 +388,448 @@
  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
  <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h.5"/></symbol>
- <symbol id="repeat" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.5 8.5 0 1 1 1 6M12 7v6l3 1.5"/></symbol>
+ <symbol id="return-icon" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.5 8.5 0 1 1 1 6M12 7v6l3 1.5"/></symbol>
  <symbol id="pic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="16" rx="3"/><path d="m7 5 2-3h6l2 3"/><circle cx="12" cy="13" r="4"/></symbol>
- <symbol id="route" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8z"/></symbol>
+ <symbol id="route-icon" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8z"/></symbol>
  <symbol id="prices" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></symbol>
 </svg>
-<header id="top">
- <div class="wrap header-row">
-  <a class="logo" href="#main" aria-label="PM CODE — в начало">PM<span>·</span>CODE</a>
-  <nav aria-label="Разделы сайта">
-   <a href="#services">Услуги и цены</a><a href="#offers">Акции</a><a href="#works">Работы</a><a href="#team">Мастера</a><a href="#praise">Отзывы</a><a href="#contacts">Контакты</a>
-  </nav>
-  <a class="btn dark book" href="https://n727890.yclients.com/" target="_blank" rel="noopener">Записаться онлайн <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
-  <a class="mobile-price" href="#offers">Акции</a>
-  <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><svg viewBox="0 0 28 22" aria-hidden="true"><path d="M1 5H27M1 16H27"/></svg></button>
- </div>
+<a href="#services" class="skip">Перейти к ценам</a>
+<div class="demo"><a class="wrap" href="#offers" data-offer="hero"><span>Первый визит</span><strong>BEAUTY депозит 5&nbsp;000&nbsp;₽</strong> <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></a></div>
+
+<header class="hdr" id="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Pm Code — наверх"><b>PM<span>·</span>CODE</b><small>studio</small></a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="#services">Услуги и цены</a>
+      <a href="#offers">Акции</a>
+      <a href="#fix">Исправление</a>
+      <a href="#removal">Удаление</a>
+      <a href="#works">Работы</a>
+      <a href="#team">Команда</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn sm rose" href="https://n727890.yclients.com" target="_blank" rel="noopener">Записаться онлайн</a>
+    <button class="burger" aria-label="Открыть меню" aria-controls="menu" aria-expanded="false"><span></span></button>
+  </div>
 </header>
-<main id="main">
- <section class="hero" data-enter aria-labelledby="title">
-  <div class="wrap">
-   <div class="intro">
-    <div class="intro-text">
-     <a class="location" href="#contacts" data-go="route"><svg class="ico" aria-hidden="true"><use href="#pin"/></svg> Санкт-Петербург <span>·</span> Парфёновская, 14 к1</a>
-     <h1 id="title">Перманент <em>с&nbsp;натуральным <br>эффектом</em></h1>
-     <p class="lead">Подберём форму бровей и&nbsp;оттенок губ, подчеркнём линию ресниц. Старый перманент оценим по&nbsp;фото.</p>
-     <div class="actions">
-      <a class="btn" href="#services">Услуги и цены <svg class="ico" aria-hidden="true"><use href="#down"/></svg></a>
-      <button class="link" data-go="quiz">Подобрать услугу <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
-     </div>
-    </div>
-    <div class="hero-image"><img srcset="img/preview/hero-natural.webp 540w, img/hero-natural.jpg 900w" sizes="(max-width:735px) 100vw, 46vw" src="img/hero-natural.jpg" fetchpriority="high" width="900" height="1199" alt="Натуральный оттенок бровей и губ после перманента в PM CODE"></div>
-   </div>
-   <nav class="shortcuts" aria-label="Быстрые действия">
-    <button data-go="repeat"><svg class="ico" aria-hidden="true"><use href="#repeat"/></svg> Повторный визит <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
-    <button data-go="photo"><svg class="ico" aria-hidden="true"><use href="#pic"/></svg> Оценка по фото <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
-    <a href="#contacts" data-go="route"><svg class="ico" aria-hidden="true"><use href="#route"/></svg> Как добраться <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></a>
-   </nav>
+
+<dialog class="mnav" id="menu" aria-label="Меню PM CODE">
+  <div class="menu-head"><a class="logo" href="#top"><b>PM<span>·</span>CODE</b><small>studio</small></a>
+    <button class="icon" data-close aria-label="Закрыть меню"><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button>
   </div>
- </section>
- <section class="approach section" id="natural">
-  <div class="wrap duo">
-   <div class="result-images">
-    <button class="portrait" data-image="year-1" aria-label="Увеличить фото бровей через год"><img srcset="img/preview/year-1.webp 540w, img/year-1.jpg 844w" sizes="(max-width:735px) 90vw, 36vw" src="img/year-1.jpg" alt="Брови клиентки PM CODE через год после процедуры" width="844" height="1056" loading="lazy"></button>
-    <button class="square" data-image="rm-5" aria-label="Увеличить фото до и после удаления"><img srcset="img/preview/rm-5.webp 480w, img/rm-5.jpg 800w" sizes="(max-width:735px) 90vw, 23vw" src="img/rm-5.jpg" alt="Брови до и после удаления старого перманента" width="800" height="800" loading="lazy"></button>
-   </div>
-   <div class="stories">
-    <div>
-     <h2>Брови <em>через год</em></h2>
-     <p data-moment="word-highlight">Спустя год брови нашей клиентки мягко посветлели и&nbsp;сохранили <strong>чистый оттенок.</strong> У&nbsp;каждого пигмент светлеет по-своему.</p>
-     <button class="link" data-works="brows">Смотреть работы <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
-    </div>
-    <div id="fix">
-     <h2>Исправление старого перманента</h2>
-     <p>Исправляем старый перманент по&nbsp;авторской методике студии. По фото при дневном свете мастер подскажет, можно ли перекрыть пигмент или стоит начать с&nbsp;удаления.</p>
-     <div class="actions"><button class="link" data-go="photo">Показать фото <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button><a id="removal" class="link" href="#services" data-group="removal">Цены на удаление</a></div>
-    </div>
-   </div>
-  </div>
- </section>
- <section class="section price" id="services" aria-label="Услуги и цены">
-  <div class="wrap">
-   <div class="section-head">
-    <h2>Услуги и&nbsp;цены</h2>
-    <button class="link" data-go="calc" id="calc">Рассчитать стоимость <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
-   </div>
-   <nav id="groups" class="filter" aria-label="Категории услуг"></nav>
-   <div class="choose">
-    <label>Мастер <select id="by-master" aria-label="Выбрать мастера"><option value="">Все мастера</option></select></label>
-    <button class="link" data-go="quiz">Помочь с выбором <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
-   </div>
-   <div id="price-list"><a class="link" href="https://n727890.yclients.com/">Открыть прайс в YCLIENTS <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a></div>
-   <div class="price-end"><p id="price-hint" aria-live="polite"></p><button class="link" data-go="ask">Задать вопрос <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button></div>
-  </div>
- </section>
- <section class="section promos" id="offers">
-  <div class="wrap">
-   <h2>Акции и&nbsp;спецпредложения</h2>
-   <div class="offer-pair">
-    <div class="beauty">
-     <button class="card-open" data-offer="card"><img src="beauty.svg" width="840" height="500" alt="BEAUTY депозит 5 000 ₽" loading="lazy"></button>
-     <p>Для новых клиентов. Депозитом можно оплатить <span style="white-space:nowrap">до 50%</span> стоимости услуги.</p>
-     <button class="btn" data-offer="specials">Получить депозит <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
-    </div>
-    <div class="promo-list">
-     <div id="bundles"><h3>Комплексы</h3><div id="combo-list"></div></div>
-     <div id="special-list"></div>
-    </div>
-   </div>
-  </div>
- </section>
- <section class="section gallery" id="works">
-  <div class="wrap">
-   <div class="section-head"><h2>Работы мастеров</h2><button class="link" id="gallery-price">Посмотреть цены <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button></div>
-   <nav id="work-filters" class="filter" aria-label="Категории работ"></nav>
-   <div class="gallery-grid" id="grid"></div>
-   <div class="more"><button class="link" id="more">Показать ещё <svg class="ico" aria-hidden="true"><use href="#down"/></svg></button></div>
-  </div>
- </section>
- <section class="section team" id="team">
-  <div class="wrap">
-   <div class="team-text">
-    <h2>Мастера PM CODE</h2>
-    <div id="people"></div>
-    <a class="link" href="./care/">Памятка по уходу после визита <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></a>
-   </div>
-   <figure data-moment="picture-develops"><img srcset="img/preview/room.webp 540w, img/room.jpg 1024w" sizes="(max-width:735px) 90vw, 44vw" src="img/room.jpg" width="1024" height="768" alt="Кабинет мастеров PM CODE" loading="lazy"></figure>
-  </div>
- </section>
- <section class="section reviews" id="praise">
-  <div class="wrap">
-   <div class="section-head"><h2>Отзывы клиентов</h2><a class="link" href="https://n727890.yclients.com/company/686324/about" target="_blank" rel="noopener">Все отзывы в YCLIENTS <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a></div>
-   <div class="quotes">
-    <blockquote><p>«В студию к Яне хожу на процедуры уже 6 лет! Яна владеет прекрасной техникой нанесения перманентного макияжа!!!»</p><cite>Наталья · 15 октября 2025</cite></blockquote>
-    <blockquote><p>«Отличная красивая, уютная и чистая студия! Сделала ламинирование ресниц и удалила лазером татуаж бровей (быстро и не больно).»</p><cite>Наталья · 10 июля 2025</cite></blockquote>
-    <blockquote><p>«очень понравилась атмосфера! и сотрудники чудесные☺️»</p><cite>Татьяна · 29 мая 2025</cite></blockquote>
-   </div>
-   <a class="link" href="https://2gis.ru/spb/firm/70000001060292491/tab/reviews" target="_blank" rel="noopener">Отзывы в 2ГИС <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
-  </div>
- </section>
- <section class="section visit" id="contacts">
-  <div class="wrap">
-   <div>
-    <h2>Как добраться</h2>
-    <div class="details">
-     <p>Санкт-Петербург<br><strong>Парфёновская ул., 14 к1</strong> <button class="icon" data-copy aria-label="Скопировать адрес"><svg class="ico" aria-hidden="true"><use href="#copy"/></svg></button><br>2 этаж, есть лифт</p>
-     <p>Ежедневно с 10:00 до 20:00</p>
-     <div class="actions">
-      <a class="btn" data-route href="https://yandex.ru/maps/?rtext=~59.9006364%2C30.31271819&amp;rtt=auto" target="_blank" rel="noopener">Маршрут <svg class="ico" aria-hidden="true"><use href="#route"/></svg></a>
-      <a class="link" data-phone href="https://n727890.yclients.com/company/686324/about" target="_blank" rel="noopener">Телефон студии <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
-     </div>
-     <div class="social">
-      <a href="https://vk.me/pmcodespb" target="_blank" rel="noopener">Написать ВКонтакте</a>
-      <a href="https://wa.me/79119941205" data-wa target="_blank" rel="noopener">WhatsApp</a>
-      <a href="https://t.me/pm_code" target="_blank" rel="noopener">Канал в Telegram</a>
-      <a href="https://yandex.ru/maps/org/143456674502/" target="_blank" rel="noopener">Студия на карте</a>
-     </div>
-    </div>
-   </div>
-   <div id="studio" class="studio-photos"><img loading="lazy" srcset="img/preview/hero.webp 360w, img/hero.jpg 900w" sizes="(max-width:735px) 36vw, (max-width:975px) 37vw, 19vw" src="img/hero.jpg" alt="Холл студии" width="900" height="1600"><img loading="lazy" srcset="img/preview/cabinet.webp 360w, img/cabinet.jpg 1024w" sizes="(max-width:735px) 55vw, 34vw" src="img/cabinet.jpg" alt="Кабинет у окна" width="1024" height="768"></div>
-  </div>
- </section>
-</main>
-<footer>
- <div class="wrap">
-  <div class="closing"><a class="logo" href="#main">PM<span>·</span>CODE</a>
-   <a href="./care/">Уход после процедуры</a><button data-go="ask">Связаться со студией</button>
-   <a class="btn book" href="https://n727890.yclients.com/" target="_blank" rel="noopener">Записаться онлайн <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
-  </div>
-  <p class="demo-note">Демо-версия сайта PM CODE · Онлайн-запись ведёт в YCLIENTS студии.</p>
- </div>
-</footer>
-<nav class="bar" aria-label="Быстрый доступ"><a href="#services"><svg class="ico" aria-hidden="true"><use href="#prices"/></svg> Прайс</a><a href="#contacts" data-go="route"><svg class="ico" aria-hidden="true"><use href="#route"/></svg> Маршрут</a><a href="https://n727890.yclients.com/" class="btn book" target="_blank" rel="noopener">Записаться <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a></nav>
-<aside class="teaser" hidden aria-label="Для новых клиентов">
- <button data-tease-open><b>BEAUTY депозит 5 000 ₽</b><span>Первый визит · до 50% стоимости услуги</span></button>
- <button class="icon" data-dismiss aria-label="Скрыть предложение"><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button>
-</aside>
-<dialog id="menu" class="dialog" aria-labelledby="menu-title">
- <div class="dlg-head"><strong id="menu-title">Меню PM CODE</strong><button class="icon" data-close aria-label="Закрыть меню"><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button></div>
- <nav aria-label="Мобильное меню">
-  <a href="#services">Услуги и цены</a><a href="#offers">Акции и спецпредложения</a>
-    <a href="#works">Работы мастеров</a><a href="#fix">Исправление перманента</a>
-  <a href="#team">Мастера</a><a href="#praise">Отзывы</a>
-  <button data-go="repeat">Повторный визит</button><a href="./care/">Уход после процедуры</a>
-  <a href="#contacts">Адрес и контакты</a>
- </nav>
- <a class="btn book" href="https://n727890.yclients.com/" target="_blank" rel="noopener">Записаться онлайн <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+  <nav aria-label="Мобильное меню">
+    <a href="#services">Услуги и цены</a>
+    <a href="#offers">Акции и спецпредложения</a>
+    <a href="#works">Работы студии</a>
+    <a href="#natural">Брови через год</a>
+    <a href="#fix">Исправление перманента</a>
+    <a href="#removal">Удаление татуажа</a>
+    <a href="#calc">Калькулятор</a>
+    <a href="#team">Мастера</a>
+    <a href="#praise">Отзывы</a>
+    <a href="#contacts">Адрес и контакты</a>
+    <a href="./care/">Уход после процедуры</a>
+  </nav>
+  <div class="ctas"><button data-go="repeat" class="btn ghost">Повторный визит</button><a class="btn rose" href="https://n727890.yclients.com/" target="_blank" rel="noopener">Записаться онлайн</a></div>
 </dialog>
+
 <dialog id="panel" class="dialog" aria-labelledby="dialog-title">
- <div class="dlg-head"><strong>PM · CODE</strong><button class="icon" data-close aria-label="Закрыть окно"><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button></div>
+ <div class="dlg-head"><button class="back" data-back hidden><svg class="ico" aria-hidden="true"><use href="#arr"/></svg>Назад</button><strong>PM · CODE</strong><button class="icon" data-close aria-label="Закрыть окно"><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button></div>
  <div id="panel-body"></div>
 </dialog>
+<template id="visit">
+  <p class="visit-address"><strong>Санкт-Петербург,
+Парфёновская ул., 14 к1, 2&nbsp;этаж</strong><br>Ежедневно с 10:00 до 20:00</p>
+  <button class="option" data-copy>Скопировать адрес <svg class="ico row-arrow" aria-hidden="true"><use href="#copy"/></svg></button>
+  <a class="btn rose" data-route href="https://yandex.ru/maps/?rtext=~59.9006364%2C30.31271819&amp;rtt=auto" target="_blank" rel="noopener noreferrer">На машине в Яндекс Картах <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+  <a class="link" data-walk href="https://yandex.ru/maps/?rtext=~59.9006364%2C30.31271819&amp;rtt=pd" target="_blank" rel="noopener noreferrer">Пешком в Яндекс Картах <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+  <a class="link" data-phone href="https://n727890.yclients.com/company/686324/about" target="_blank" rel="noopener noreferrer">Телефон студии в YCLIENTS <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+</template>
+<script>
+// Сначала открываем меню и маршрут, даже если каталог и фото ещё загружаются.
+(() => {
+  const $ = s => document.querySelector(s);
+  const menu=$('#menu'), button=$('.burger'), panel=$('#panel'), body=$('#panel-body');
+  const pending=()=>!document.documentElement.hasAttribute('data-ready');
+  const close=()=>{if(menu.open)menu.close();if(panel.open)panel.close();};
+  const route=()=>{
+    if(menu.open)menu.close();
+    body.innerHTML='<h2 id="dialog-title" tabindex="-1">Как добраться</h2>'+$('#visit').innerHTML;
+    if(!panel.open)panel.showModal();
+    $('#dialog-title').focus({preventScroll:true});
+  };
+  menu.addEventListener('close',()=>button.setAttribute('aria-expanded','false'));
+  button.onclick=()=>{menu.showModal();button.setAttribute('aria-expanded','true');};
+  if(location.hash==='#route')route();
+  function early(e){
+    if(!pending())return;
+    const b=e.target.closest('button,a');
+    if(!b)return;
+    if(b.hasAttribute('data-close')||b.closest('#menu')&&b.tagName==='A')return close();
+    if(b.hasAttribute('data-copy')){
+      const address=$('#visit').content.querySelector('strong').textContent.replace(/\s+/g,' ');
+      try{navigator.clipboard.writeText(address).then(()=>b.textContent='Адрес скопирован',()=>prompt('Скопируйте адрес студии',address));}
+      catch{prompt('Скопируйте адрес студии',address);}
+      return;
+    }
+    const action=b.dataset.go;
+    if(action==='route'){e.preventDefault();return route();}
+    if(['quiz','photo','repeat'].includes(action)||b.dataset.service||b.dataset.offer){
+      e.preventDefault();
+      if(menu.open)menu.close();
+      // Запомним последнее нажатие до загрузки данных прайса.
+      const id=b.dataset.service?'service-'+b.dataset.service:b.dataset.offer?'offer':action;
+      if(['quiz','photo','repeat','offer'].includes(id)||id.startsWith('service-')){
+        location.hash=id;
+        body.innerHTML='<h2 id="dialog-title">Загружаем…</h2><p>Можно сразу посмотреть свободное время в студии.</p><a class="btn rose" href="https://n727890.yclients.com/" target="_blank" rel="noopener">Открыть запись</a>';
+        if(!panel.open)panel.showModal();
+        panel.dataset.waiting=id;
+      }
+    }
+  }
+  document.addEventListener('click',early);
+  panel.addEventListener('close',()=>{
+    if(pending()&&((panel.dataset.waiting&&location.hash==='#'+panel.dataset.waiting)||location.hash==='#route'))
+      history.replaceState(null,'',location.pathname+location.search);
+    delete panel.dataset.waiting;
+  });
+  window.addEventListener('pm-ready',()=>document.removeEventListener('click',early),{once:true});
+})();
+</script>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="availability"><span class="status rv" id="status"><i></i><span>Ежедневно 10:00–20:00</span></span><button class="return-mobile link rv" data-go="repeat">Уже были у нас? <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button></div>
+      <h1 class="rv d1">Перманент с&nbsp;<em>натуральным эффектом</em></h1>
+      <p class="lead rv d2">Брови, губы и&nbsp;межресничка, которые выглядят как свои. <a href="#fix">Исправляем старый перманент</a> по&nbsp;авторской методике PM&nbsp;CODE.</p>
+      <a class="proof rv d2" href="#natural"><i aria-hidden="true">1&nbsp;год</i><span>Посмотреть, как изменились брови</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="place rv d2" data-go="route" href="#contacts"><svg class="ico" aria-hidden="true"><use href="#pin"/></svg><span><span class="city-long">Санкт-Петербург</span><span class="city-short">СПб</span> · Парфёновская, 14&nbsp;к1<span class="floor"> · 2&nbsp;этаж</span></span><span class="place-route">Маршрут</span></a>
+      <div class="ctas rv d3">
+        <a class="btn rose" href="#services">Услуги и цены <svg class="ico" aria-hidden="true"><use href="#down"/></svg></a>
+        <a class="btn ghost" data-go="quiz" href="#services">Подобрать услугу <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+      <div class="ratings ways rv d3">
+        <button data-go="repeat"><svg class="ico" aria-hidden="true"><use href="#return-icon"/></svg>Повторный визит</button>
+        <button data-go="photo"><svg class="ico" aria-hidden="true"><use href="#pic"/></svg>Оценка по фото</button>
+        <a data-go="route" href="#contacts"><svg class="ico" aria-hidden="true"><use href="#route-icon"/></svg>Маршрут</a>
+      </div>
+    </div>
+    <div class="visual rv d2">
+      <svg class="brow" viewBox="0 0 300 90" aria-hidden="true"><path d="M8 70 C 60 30, 130 10, 190 18 S 280 48, 292 62"/><path d="M30 64 C 80 34, 140 22, 196 28" opacity=".45"/></svg>
+      <div class="arch"><img id="heroImg" src="img/hero-natural.jpg" srcset="img/preview/hero-natural.webp 540w, img/hero-natural.jpg 900w" sizes="(max-width:550px) 94vw, 520px" alt="Натуральные брови и губы после перманентного макияжа — работа студии Pm Code" width="900" height="1199" fetchpriority="high"></div>
+      <button class="chip c1" data-service="powder" data-source="hero"><span class="chip-face">Брови · пудровое напыление<b data-amount="powder"></b></span></button>
+      <button class="chip c2" data-service="laser" data-source="hero"><span class="chip-face">Удаление старого ПМ лазером<b data-amount="laser"></b></span></button>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Натуральный эффект</span><span>Пудровые брови</span><span>Волосковая техника</span><span>Перманент губ</span><span>Межресничка</span><span>Исправление старого перманента</span><span>Удаление лазером</span><span>Ламинирование</span>
+  <span>Натуральный эффект</span><span>Пудровые брови</span><span>Волосковая техника</span><span>Перманент губ</span><span>Межресничка</span><span>Исправление старого перманента</span><span>Удаление лазером</span><span>Ламинирование</span>
+</div><button class="motion-key" aria-pressed="false" aria-label="Приостановить анимацию"><span></span></button></div>
+
+<!-- NATURAL -->
+<section id="natural" class="nat">
+  <div class="wrap nt">
+    <figure class="nt-photo rv">
+      <img src="img/year-1.jpg" srcset="img/preview/year-1.webp 540w, img/year-1.jpg 844w" sizes="(min-width:960px) 470px, 95vw" alt="Брови клиентки через год после перманента: мягкий светлый оттенок" loading="lazy" width="844" height="1056">
+    </figure>
+    <div>
+      <span class="eyebrow rv">Наш подход</span>
+      <h2 class="rv d1" style="margin:14px 0 20px">Как выглядят брови <em>через&nbsp;год</em></h2>
+      <p class="lead rv d2">На фото наша клиентка через год после процедуры. Посмотрите на&nbsp;начало брови и&nbsp;линию изгиба. Волоски видны, а&nbsp;под ними осталась лёгкая тень.</p>
+      <p class="nt-quote rv">Брови мягко посветлели и&nbsp;сохранили чистый оттенок.</p>
+      <ul class="nt-points">
+        <li class="rv"><b>Форма</b><span>Сохраняем естественный изгиб бровей.</span></li>
+        <li class="rv d1"><b>Цвет</b><span>Подбираем тон под цвет волос и&nbsp;кожи.</span></li>
+        <li class="rv d2"><b>Со временем</b><span>Оттенок и&nbsp;стойкость у&nbsp;каждого свои.</span></li>
+      </ul>
+      <div class="ctas rv"><button class="btn rose" data-works="brows">Другие работы</button><button class="link" data-service="powder" data-source="natural">Цены и запись <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="removal" class="dark">
+  <div class="wrap rm">
+    <div>
+      <span class="eyebrow rv">Если перманент уже есть</span>
+      <h2 class="rv d1" style="margin:14px 0 20px">Удаление <em>старого татуажа</em></h2>
+      <p class="lead rv d2">Не устраивает форма или изменился оттенок? Покажите брови мастеру. По&nbsp;фото подскажем, стоит ли начать с&nbsp;осветления или можно <a href="#fix">сразу исправить работу</a>.</p>
+      <div class="prices2 rv d2">
+        <button class="pcard" data-service="laser" data-source="removal"><small>Лазером <svg class="ico" aria-hidden="true"><use href="#up"/></svg></small><b data-amount="laser"></b></button>
+        <button class="pcard" data-service="remover" data-source="removal"><small>Ремувером <svg class="ico" aria-hidden="true"><use href="#up"/></svg></small><b data-amount="remover"></b></button>
+      </div>
+      <div class="gift rv d2" id="removal-gift" hidden>
+        <span class="gift-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg></span>
+        <div><small>Спецпредложение</small><b></b><span></span></div>
+      </div>
+      <div class="ctas rv d3"><button class="btn rose" data-go="photo"><svg class="ico" aria-hidden="true"><use href="#pic"/></svg>Оценить по фото</button><button class="link" data-group="removal">Цены и запись <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button></div>
+    </div>
+    <div class="cases rv">
+      <figure>
+        <button class="case-image" data-photo="rm-5" aria-label="Увеличить работу"><img src="img/preview/rm-5.webp" alt="Пример удаления перманента бровей в PM CODE" width="480" height="480" loading="lazy"></button>
+        <figcaption>
+          <span>Работы студии <i id="case-index" aria-live="polite">01 / 05</i></span>
+          <button data-case="-1" aria-label="Предыдущий пример"><svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
+          <button data-case="1" aria-label="Следующий пример"><svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
+        </figcaption>
+      </figure>
+      <details class="protocol"><summary>Как проходит удаление</summary>
+        <div class="steps">
+          <div class="step"><div><b>Консультация и фото «до»</b><p>Мастер оценит оттенок и&nbsp;плотность пигмента, уточнит, что хотите изменить.</p></div></div>
+          <div class="step"><div><b>Выбор метода</b><p>На консультации обсудим лазер и&nbsp;ремувер, подберём подходящий вариант.</p></div></div>
+          <div class="step"><div><b>Следующий шаг</b><p>После заживления мастер посмотрит, как посветлел пигмент, и&nbsp;обсудит с&nbsp;вами дальнейший план.</p></div></div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FIX -->
+<section id="fix" class="fix">
+  <div class="wrap fx">
+    <figure class="fx-photo rv">
+      <img src="img/fix.jpg" alt="Брови после перманентного макияжа в студии Pm Code" loading="lazy" width="1000" height="932">
+      <figcaption>Работа студии</figcaption>
+    </figure>
+    <div>
+      <span class="eyebrow rv">Авторская методика PM CODE</span>
+      <h2 class="rv d1" style="margin:14px 0 20px">Исправляем <em>старый перманент</em></h2>
+      <p class="lead rv d2">Что хочется изменить? Слишком тёмное начало брови, резкий изгиб или&nbsp;оттенок? Сначала разберём, что можно сохранить и&nbsp;где нужна коррекция.</p>
+      <ol class="fx-list">
+        <li class="rv"><b>Разбираем старую работу</b><span>Смотрим на цвет, форму и&nbsp;насыщенность пигмента.</span></li>
+        <li class="rv d1"><b>Составляем план</b><span>Мастер объяснит, что можно перекрыть, а&nbsp;что нужно сначала осветлить.</span></li>
+        <li class="rv d2"><b>Согласуем эскиз</b><span>Подберём оттенок и покажем, как ляжет новая форма.</span></li>
+      </ol>
+      <blockquote class="fix-story rv"><p>«Аккуратно удалили старый перманент бровей и&nbsp;сделали новый — цвет и&nbsp;форма идеально вписались в&nbsp;образ»</p><cite>Olga K. · <a href="https://pm-code.clients.site/#rating" target="_blank" rel="noopener">Отзыв на Яндекс Картах</a></cite></blockquote>
+      <button class="fx-price rv" data-service="repair" data-source="fix"><span>Исправление работы другого мастера</span><b data-amount="repair"></b><svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
+      <div class="ctas rv"><button class="btn rose" data-go="photo"><svg class="ico" aria-hidden="true"><use href="#pic"/></svg>Отправить фото мастеру</button><button class="link" data-service="consult" data-source="fix">Консультация <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">Прайс</span><h2 class="rv d1" style="margin-top:14px">Услуги <em>и цены</em></h2></div>
+      <div class="rv d2 price-tools"><button class="link" data-go="quiz">Помочь с выбором <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button><a class="link" href="#calc">Посчитать несколько зон <svg class="ico" aria-hidden="true"><use href="#down"/></svg></a></div>
+    </div>
+    <div class="price-masters rv" role="group" aria-label="Выбор мастера" id="by-master"></div>
+    <div class="tabs rv" role="group" aria-label="Категории услуг" id="groups"></div>
+    <div class="svc">
+      <div>
+        <div id="price-list" class="panel on">
+          <p>Все услуги, цены и свободное время есть и в <a href="https://n727890.yclients.com/" target="_blank" rel="noopener">онлайн-записи</a>.</p>
+        </div>
+        <div class="price-tail"><a class="btn rose" id="master-book" href="https://n727890.yclients.com/" target="_blank" rel="noopener">Записаться онлайн</a><button class="link" data-go="repeat">Уже были у нас? <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button></div>
+      </div>
+      <div class="svc-photo rv">
+        <img src="img/portrait.jpg" alt="Естественный образ из портфолио PM CODE" data-k="portrait" class="on" loading="lazy">
+        <button class="photo-nav" data-works="all">Работы студии <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="offers" class="promos">
+  <div class="wrap">
+    <div class="head"><div><h2 class="rv d1">Акции <em>и&nbsp;спецпредложения</em></h2></div>
+    </div>
+    <div class="promo-grid">
+      <div class="first-visit rv">
+        <figure class="beauty-card">
+          <button data-offer="specials" aria-label="Открыть BEAUTY депозит 5 000 ₽">
+            <img src="beauty.svg?v=pm24" alt="BEAUTY депозит 5 000 ₽" width="840" height="500" loading="lazy">
+          </button>
+          <figcaption>Для новых клиентов. Депозитом можно оплатить до 50% стоимости услуги.</figcaption>
+        </figure>
+        <button class="btn rose" data-offer="specials">Получить карту <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
+      </div>
+      <div class="specials rv d1">
+        <div id="bundles"><h3>Комплексы</h3><div id="combo-list"></div></div>
+        <div id="special-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calc">
+  <div class="wrap">
+    <div class="calc rv">
+      <div>
+        <span class="eyebrow">Калькулятор</span>
+        <h2 style="margin-top:14px;font-size:clamp(34px,5vw,54px)">Соберите <em>свой</em> перманент</h2>
+        <div class="zones">
+          <div class="zone">
+            <label class="zone-pick"><input type="checkbox" value="brows" name="zones" checked aria-label="Брови">
+            <span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20c6-7 14-9 24-6"/></svg></span>
+            <span class="t"><b>Брови</b><small id="browTech">Пудровое напыление</small></span>
+              <span class="pr" data-amount="powder"></span><span class="box"></span></label>
+            <div class="segrow"><div class="seg" role="group" aria-label="Техника бровей"><button type="button" aria-pressed="true" data-tech="powder">Пудровые</button><button type="button" aria-pressed="false" data-tech="hair">Волоски</button></div></div>
+          </div>
+          <label class="zone"><input type="checkbox" name="zones" value="lips" aria-label="Губы">
+            <span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 16c4-5 8-6 10-4 1 1 2 1 3 0 2-2 6-1 13 4-5 6-9 8-13 8S8 22 3 16z"/><path d="M3 16h26"/></svg></span>
+            <span class="t"><b>Губы</b><small>Яна Тихомирова</small></span>
+            <span class="pr" data-amount="lips"></span><span class="box"></span></label>
+          <label class="zone"><input type="checkbox" name="zones" value="eyes" aria-label="Межресничка">
+            <span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17c7-8 19-8 26 0-7 7-19 7-26 0z"/><circle cx="16" cy="17" r="3.5"/></svg></span>
+            <span class="t"><b>Межресничка</b><small>Яна Тихомирова</small></span>
+            <span class="pr" data-amount="eyes"></span><span class="box"></span></label>
+        </div>
+      </div>
+      <div class="sum" aria-live="polite">
+        <span class="lbl">Ориентировочно</span>
+        <div class="total" id="total"></div>
+        <ul id="lines"></ul>
+        <div class="combo" id="combo"></div>
+        <div class="extra" id="extra"></div>
+        <div id="calc-book"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 class="rv d1">Работы <em>студии</em></h2></div>
+      <p class="rv d2">Откройте фото, чтобы рассмотреть детали и&nbsp;узнать цену.</p>
+    </div>
+    <div class="filters rv" role="group" aria-label="Фильтр работ"></div>
+    <div class="grid" id="grid"></div>
+    <div class="works-actions"><button class="btn ghost" id="more">Ещё работы</button><button class="link" id="album-price">Услуги и цены <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button></div>
+  </div>
+</section>
+
+<!-- PRAISE -->
+<section id="praise" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">Отзывы</span><h2 class="rv d1" style="margin-top:14px">Что говорят <em>клиентки</em></h2></div>
+      <a class="link rv d2" href="https://n727890.yclients.com/company/686324/about" target="_blank" rel="noopener">Отзывы в YCLIENTS <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+    </div>
+    <div class="praise">
+      <article class="pr-card rv d1"><span class="num" aria-hidden="true">01</span><h3>Перманент у Яны</h3><p>«В студию к Яне хожу на процедуры уже 6 лет! Яна владеет прекрасной техникой нанесения перманентного макияжа!!!»</p><cite>Наталья · 15 октября 2025</cite></article>
+      <article class="pr-card rv d2"><span class="num" aria-hidden="true">02</span><h3>Две процедуры</h3><p>«Отличная красивая, уютная и чистая студия! Сделала ламинирование ресниц и удалила лазером татуаж бровей (быстро и не больно).»</p><cite>Наталья · 10 июля 2025</cite></article>
+      <article class="pr-card rv d3"><span class="num" aria-hidden="true">03</span><h3>Атмосфера студии</h3><p>«очень понравилась атмосфера! и сотрудники чудесные☺️»</p><cite>Татьяна · 29 мая 2025</cite></article>
+    </div>
+    <div class="score rv">
+      <a href="https://2gis.ru/spb/firm/70000001060292491/tab/reviews" target="_blank" rel="noopener"><strong>5,0</strong><span><b>2ГИС</b>82 оценки</span><svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+      <a href="https://yandex.ru/maps/org/143456674502/reviews/" target="_blank" rel="noopener"><strong>5,0</strong><span><b>Яндекс Карты</b>134 отзыва</span><svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 class="rv d1">Мастера <em>PM CODE</em></h2></div>
+      <p class="rv d2">Выберите мастера, чтобы посмотреть его прайс и&nbsp;свободное время.</p>
+    </div>
+    <div class="team" id="people"></div>
+  </div>
+</section>
+
+<!-- STUDIO -->
+<section id="studio">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 class="rv d1" style="margin-top:0">Внутри <em>студии</em></h2></div>
+    </div>
+    <div class="studio">
+      <figure class="rv"><img src="img/room.jpg" srcset="img/preview/room.webp 540w, img/room.jpg 1024w" sizes="(min-width:760px) 930px, 100vw" alt="Кабинет перманентного макияжа" loading="lazy"></figure>
+      <figure class="rv d1"><img src="img/lounge.jpg" alt="Зона ожидания" loading="lazy"></figure>
+      <figure class="rv d2"><img src="img/preview/cabinet.webp" alt="Процедурный кабинет у окна" loading="lazy"></figure>
+      <figure class="rv d1"><img src="img/preview/hero.webp" alt="Интерьер студии" loading="lazy"></figure>
+      <figure class="rv d2"><img src="img/preview/brows-4.webp" alt="Работа студии" loading="lazy"></figure>
+    </div>
+    <div class="facts rv">
+      <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 21V3h10v18M10 7h4M10 11h4"/></svg>2 этаж · широкий лифт</span>
+      <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg>Парковка</span>
+      <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>Wi-Fi</span>
+      <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>Подарочный сертификат</span>
+      <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Карта, наличные, перевод, QR</span>
+    </div>
+    <div class="rent rv">
+      <div><b>Аренда кабинета для мастеров</b><br><span>Расскажем об условиях и&nbsp;поможем подобрать время.</span></div>
+      <a class="btn sm ghost" href="https://wa.me/79119941205?text=Здравствуйте!%20Интересует%20аренда%20кабинета%20в%20PM%20CODE." target="_blank" rel="noopener">Уточнить условия</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><span class="eyebrow rv">Контакты</span><h2 class="rv d1" style="margin-top:14px">Как <em>добраться</em></h2></div></div>
+    <div class="ct">
+      <div class="cinfo rv">
+        <div class="ci"><small>Адрес</small><p>Санкт-Петербург, Парфёновская&nbsp;ул., 14&nbsp;к1, 2&nbsp;этаж</p>
+          <button class="link" data-copy><svg class="ico" aria-hidden="true"><use href="#copy"/></svg> Скопировать адрес</button></div>
+        <div class="ci"><small>Часы работы</small><p>Ежедневно, 10:00–20:00</p></div>
+        <div class="ci"><small>Телефон</small><a class="link" data-phone href="https://n727890.yclients.com/company/686324/about" target="_blank" rel="noopener">Телефон студии в YCLIENTS <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a></div>
+        <div class="ci"><small>Мессенджеры и соцсети</small>
+          <div class="socials">
+            <a href="https://wa.me/79119941205" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://t.me/pm_code" target="_blank" rel="noopener">Канал в Telegram</a>
+            <a href="https://vk.me/pmcodespb" target="_blank" rel="noopener">ВКонтакте</a>
+            <a href="https://n727890.yclients.com" target="_blank" rel="noopener">Онлайн-запись</a>
+          </div>
+        </div>
+        <div class="ctas">
+          <a class="btn rose" data-route href="https://yandex.ru/maps/?rtext=~59.9006364%2C30.31271819&amp;rtt=auto" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#route-icon"/></svg>На машине</a>
+          <a class="btn ghost" data-walk href="https://yandex.ru/maps/?rtext=~59.9006364%2C30.31271819&amp;rtt=pd" target="_blank" rel="noopener">Пешком</a>
+        </div>
+      </div>
+      <div class="map rv d1">
+        <img src="img/preview/room.webp" alt="Кабинет PM CODE" loading="lazy">
+        <button class="btn" data-map><svg class="ico" aria-hidden="true"><use href="#pin"/></svg>Открыть карту</button>
+        <a class="map-external" href="https://yandex.ru/maps/org/143456674502/" target="_blank" rel="noopener">Яндекс Карты <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <h2 class="rv d1">Начните <em>с консультации</em></h2>
+    <p class="lead rv d2" style="margin:0 auto">Расскажите мастеру, какой результат хотите получить. Вместе выберете форму, технику и&nbsp;оттенок.</p>
+    <div class="ctas rv d3">
+      <a class="btn rose" id="consult-book" href="https://n727890.yclients.com/" target="_blank" rel="noopener">Записаться онлайн</a>
+      <button class="btn ghost" data-go="ask">Задать вопрос</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© PM CODE · Студия перманентного макияжа в&nbsp;Санкт-Петербурге</span>
+    <a href="./care/">Уход после процедуры</a>
+    <span>Демоверсия</span>
+  </div>
+</footer>
+
+<nav class="mbar" id="mbar" aria-label="Быстрые действия">
+  <a href="#services"><svg class="ico" aria-hidden="true"><use href="#prices"/></svg>Цены</a>
+  <a href="#contacts" data-go="route"><svg class="ico" aria-hidden="true"><use href="#route-icon"/></svg>Маршрут</a>
+  <a class="main" href="https://n727890.yclients.com" target="_blank" rel="noopener">Записаться</a>
+</nav>
+
 <dialog id="viewer" aria-label="Просмотр работы">
  <button data-close class="icon" aria-label="Закрыть фотографию"><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button>
  <img alt="" id="large">
  <div class="viewer-nav"><button class="icon" data-step="-1" aria-label="Предыдущая работа"><svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button><span aria-live="polite"></span><button class="icon" data-step="1" aria-label="Следующая работа"><svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button></div>
- <button class="btn" id="viewer-price">Услуги и цены <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
+ <button class="btn rose" id="viewer-price">Услуги и цены <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
 </dialog>
 <div id="feedback" role="status"></div>
 </body>

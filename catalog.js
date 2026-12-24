@@ -64,16 +64,16 @@
 
     // Эти же строки используются в разделе спецпредложений.
     { id: 'combo3', group: 'combo', title: 'Брови, веки и губы',
-      prices: { yana: 33600 }, duration: '6 ч', note: 'Перманентный макияж трёх зон у Яны Тихомировой.' },
+      prices: { yana: 33600 }, duration: '6 ч', note: 'Пудровые брови, межресничка и губы у Яны Тихомировой. Для волосковой техники уточните условия в студии.' },
     { id: 'combo-lash', group: 'combo', title: 'Брови и ламинирование ресниц',
-      prices: { studio: 3800 }, duration: '2 ч 30 мин', note: 'Коррекция и окрашивание бровей хной или краской, ламинирование ресниц.' },
+      prices: { studio: null }, duration: '2 ч 30 мин', note: 'Коррекция и окрашивание бровей хной или краской, ламинирование ресниц. Стоимость комплекса на выбранную дату подскажет администратор.' },
 
     { id: 'peel', group: 'other', title: 'Карбоновый пилинг',
       prices: { yana: 2500, anna: 2500 }, duration: '30 мин', onlineId: 9730226 },
     { id: 'peel-course', group: 'other', title: 'Карбоновый пилинг · 5 процедур',
       prices: { yana: 10000, anna: 10000 }, duration: '', onlineId: 24636252, note: 'Абонемент.' },
     { id: 'tattoo', group: 'other', title: 'Мини-тату',
-      prices: { studio: 1500 }, duration: '2 ч' }
+      prices: { studio: null }, duration: '2 ч', note: 'Стоимость зависит от размера и сложности рисунка. Покажите эскиз администратору.' }
   ].map(service => {
     const ids = Object.keys(service.prices);
     const online = Boolean(service.onlineId);

@@ -9,69 +9,84 @@
   dialog.innerHTML = `
     <div class="po-panel">
       <div class="po-bar">
-        <span>PM CODE</span>
+        <span>Для новых клиентов</span>
         <button class="po-close" type="button" aria-label="Закрыть" autofocus>
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
             <path d="M5 5 19 19 M19 5 5 19" stroke="currentColor" stroke-width="1.5"/>
           </svg>
         </button>
       </div>
-      <h2 id="pm-offer-title">BEAUTY депозит <span>5&nbsp;000&nbsp;₽</span></h2>
-      <p id="pm-offer-terms">Для новых клиентов. Депозитом можно оплатить до 50% стоимости услуги.</p>
-      <p role="status" id="po-check" hidden>Проверяем доступность формы…</p>
-      <div id="po-unavailable" hidden>
-        <p>Заявки на сайте пока закрыты. Условия депозита можно уточнить в студии.</p>
-        <a class="po-action po-phone" hidden>Позвонить в студию</a>
-        <a class="po-action" href="https://vk.me/pmcodespb" target="_blank" rel="noopener noreferrer">Уточнить в чате студии</a>
-        <a class="po-action po-studio" target="_blank" rel="noopener noreferrer">Контакты в YCLIENTS</a>
-        <button id="po-retry" type="button" hidden>Попробовать снова</button>
-      </div>
-      <form method="dialog" novalidate hidden>
-        <p class="po-intro">Оставьте контакты, чтобы получить предложение. После отправки выберите удобный способ связи.</p>
-        <p id="po-context" hidden></p>
-        <label class="po-field">Имя
-          <input type="text" name="name" autocomplete="given-name" maxlength="80" required
-            aria-describedby="po-name-error" enterkeyhint="next">
-          <span class="po-error" id="po-name-error"></span>
-        </label>
-        <label class="po-field">Телефон
-          <input type="tel" name="phone" autocomplete="tel" maxlength="32" required
-            aria-describedby="po-phone-error" enterkeyhint="next" placeholder="+7 (___) ___-__-__">
-          <span class="po-error" id="po-phone-error"></span>
-        </label>
-        <label class="po-field">Электронная почта
-          <input type="email" name="email" autocomplete="email" maxlength="254" required
-            aria-describedby="po-email-error" enterkeyhint="done" autocapitalize="none" spellcheck="false">
-          <span class="po-error" id="po-email-error"></span>
-        </label>
-        <input name="website" type="text" autocomplete="off" tabindex="-1" hidden>
-        <label class="po-consent">
-          <input type="checkbox" name="consent" required aria-describedby="po-consent-error">
-          <span>Даю согласие студии PM CODE на обработку персональных данных для ответа на заявку</span>
-        </label>
-        <span class="po-error" id="po-consent-error"></span>
-        <details>
-          <summary>Условия обработки данных</summary>
-          <p>Я разрешаю студии PM CODE получить и использовать моё имя, телефон и электронную почту, чтобы связаться со мной по поводу депозита. Заявка поступит в закрытый Telegram-чат студии.</p>
-          <p>Вместе с заявкой передаются выбранные услуга и мастер, источник перехода и рекламные метки, если они есть. Для отчётов и защиты от повторных заявок сервер хранит технические данные и контекст заявки до 90 дней.</p>
-          <p>Чтобы отозвать согласие или попросить удалить данные, <a class="po-studio" target="_blank" rel="noopener noreferrer">свяжитесь со студией</a><span class="po-revoke" hidden> по телефону <a class="po-phone"></a></span>.</p>
-        </details>
-        <p class="po-notice" role="alert"></p>
-        <a class="po-studio po-support" target="_blank" rel="noopener noreferrer" hidden>Связаться со студией</a>
-        <button type="submit" class="po-action">Отправить заявку</button>
-      </form>
-      <div id="po-received" hidden>
-        <h3 tabindex="-1">Заявка доставлена</h3>
-        <p id="po-next">Чтобы получить предложение, выберите мессенджер и отправьте готовое сообщение в чат студии.</p>
-        <div class="po-channels">
-          <a class="po-action" id="po-telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
-          <a class="po-action" id="po-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a class="po-action po-studio" target="_blank" rel="noopener noreferrer" hidden>Контакты студии</a>
+      <div class="po-body">
+        <div class="po-visual">
+          <h2 id="pm-offer-title"><img src="beauty.svg?v=pm24" alt="BEAUTY депозит 5 000 ₽" width="840" height="500"></h2>
+          <p id="pm-offer-terms">Для новых клиентов. Депозитом можно оплатить до 50% стоимости услуги.</p>
+          <p id="po-context" hidden></p>
         </div>
-        <p id="po-help" hidden>Прямой чат студии в Telegram пока не подтверждён. Выберите его вручную в приложении.</p>
-        <p id="po-draft"></p>
-        <button type="button" id="po-copy">Скопировать текст</button>
-        <p id="po-copied" role="status"></p>
+        <div class="po-right">
+          <p role="status" id="po-check" hidden>Проверяем доступность формы…</p>
+          <div id="po-unavailable" hidden>
+            <h3>Впервые в&nbsp;<em>PM&nbsp;CODE?</em></h3>
+            <p>Запросите карту в&nbsp;чате студии. Текст для WhatsApp уже готов, останется нажать «Отправить».</p>
+            <a class="po-action" id="po-manual" target="_blank" rel="noopener noreferrer" hidden>Запросить в WhatsApp <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+            <div class="po-backup">
+              <a href="https://vk.me/pmcodespb" target="_blank" rel="noopener noreferrer">Написать ВКонтакте</a>
+              <button type="button" id="po-manual-copy">Скопировать текст</button>
+            </div>
+            <p id="po-saved" role="status"></p>
+            <a class="po-action po-phone" hidden>Позвонить в студию</a>
+            <a class="po-action po-studio" target="_blank" rel="noopener noreferrer" hidden>Контакты в YCLIENTS</a>
+            <button id="po-retry" type="button" hidden>Проверить подключение</button>
+          </div>
+          <form method="dialog" novalidate hidden>
+            <h3>Заявка <em>на&nbsp;карту</em></h3>
+            <p class="po-intro">Оставьте контакты. После отправки выберите мессенджер для получения предложения.</p>
+        <label class="po-field">Имя
+              <input type="text" name="name" autocomplete="given-name" maxlength="80" required
+                aria-describedby="po-name-error" enterkeyhint="next">
+              <span class="po-error" id="po-name-error"></span>
+            </label>
+            <label class="po-field">Телефон
+              <input type="tel" name="phone" autocomplete="tel" maxlength="32" required
+                aria-describedby="po-phone-error" enterkeyhint="next" placeholder="+7 (___) ___-__-__">
+              <span class="po-error" id="po-phone-error"></span>
+            </label>
+            <label class="po-field">Электронная почта
+              <input type="email" name="email" autocomplete="email" maxlength="254" required
+                aria-describedby="po-email-error" enterkeyhint="done" autocapitalize="none" spellcheck="false">
+              <span class="po-error" id="po-email-error"></span>
+            </label>
+            <input name="website" type="text" autocomplete="off" tabindex="-1" hidden>
+            <label class="po-consent">
+              <input type="checkbox" name="consent" required aria-describedby="po-consent-error">
+              <span>Даю согласие студии PM CODE на обработку персональных данных для ответа на заявку</span>
+            </label>
+            <span class="po-error" id="po-consent-error"></span>
+            <details>
+              <summary>Условия обработки данных</summary>
+              <p>Я разрешаю студии PM CODE получить и использовать моё имя, телефон и электронную почту, чтобы связаться со мной по поводу депозита. Заявка поступит в закрытый Telegram-чат студии.</p>
+              <p>Вместе с заявкой передаются выбранные услуга и мастер, источник перехода и рекламные метки, если они есть. Для отчётов и защиты от повторных заявок сервер хранит технические данные и контекст заявки до 90 дней.</p>
+              <p>Чтобы отозвать согласие или попросить удалить данные, <a class="po-studio" target="_blank" rel="noopener noreferrer">свяжитесь со студией</a><span class="po-revoke" hidden> по телефону <a class="po-phone"></a></span>.</p>
+            </details>
+            <p class="po-notice" role="alert"></p>
+            <a class="po-studio po-support" target="_blank" rel="noopener noreferrer" hidden>Связаться со студией</a>
+            <button type="submit" class="po-action">Отправить заявку</button>
+          </form>
+          <div id="po-received" hidden>
+            <h3 tabindex="-1">Заявка доставлена</h3>
+            <p id="po-next">Чтобы получить предложение, выберите мессенджер и отправьте готовое сообщение в чат студии.</p>
+            <div class="po-channels">
+              <a class="po-action" id="po-telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+              <a class="po-action" id="po-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="po-action po-studio" target="_blank" rel="noopener noreferrer" hidden>Контакты студии</a>
+            </div>
+            <p id="po-help" hidden>Прямой чат студии в Telegram пока не подтверждён. Выберите его вручную в приложении.</p>
+            <p id="po-draft"></p>
+            <button type="button" id="po-copy">Скопировать текст</button>
+            <p id="po-copied" role="status"></p>
+            <a id="po-book" target="_blank" rel="noopener noreferrer" hidden>Посмотреть свободное время</a>
+          </div>
+          <button class="po-later" type="button">Позже</button>
+        </div>
       </div>
     </div>`;
   document.body.append(dialog);
@@ -123,6 +138,32 @@
   }
 
   let readiness;
+
+  const manual = find('#po-manual');
+  let manualText = '';
+  function manualRequest(service, master) {
+    const topic = [service, master].filter(Boolean).join(' · ');
+    // Только публичные названия из прайса, без пользовательского ввода.
+    const catalog = window.PM_CATALOG;
+    const zones = ['Пудровые брови','Волосковая техника','Губы','Межресничка'];
+    const calc = service.split(', ');
+    const combinations = calc.length <= 3 && calc.every(part => zones.includes(part));
+    const approved = (catalog?.services.some(s => s.title === service) || combinations)
+      && (!master || catalog?.masters.some(m => m.name === master));
+    manualText = 'Здравствуйте! Я впервые в PM CODE. Хочу получить карту BEAUTY депозит 5 000 ₽.'
+      + (topic && approved ? ' Меня интересует ' + topic + '.' : '');
+    const target = window.PM_CONFIG?.whatsapp || '';
+    manual.removeAttribute('href');
+    manual.hidden = !/^https:\/\/wa\.me\/\d{10,15}\/?$/.test(target);
+    if (!manual.hidden) manual.href = target + '?text=' + encodeURIComponent(manualText);
+    find('#po-saved').textContent = '';
+  }
+  find('#po-manual-copy').addEventListener('click',async () => {
+    const status = find('#po-saved');
+    try { await navigator.clipboard.writeText(manualText); status.textContent = 'Текст скопирован'; }
+    catch { status.textContent = manualText; }
+  });
+  find('.po-later').addEventListener('click', () => dialog.close());
   async function checkAvailability() {
     readiness?.abort();
     const url = endpoint();
@@ -132,7 +173,7 @@
     checking.hidden = false;
     const timeout = setTimeout(() => controller.abort(), 6000);
     let ready = false;
-    let closed = !url;
+
     try {
       if (url && navigator.onLine && window.crypto?.randomUUID) {
         const response = await fetch(new URL('status', url), {
@@ -141,7 +182,7 @@
         });
         const data = response.status === 200 && await response.json();
         ready = data?.ready === true;
-        closed = data?.ready === false;
+
       }
     } catch {
       // No contacts are requested until the private recipient has been linked.
@@ -152,18 +193,37 @@
     checking.hidden = true;
     form.hidden = !ready;
     unavailable.hidden = ready;
-    retry.hidden = !url;
-    find('#po-unavailable p').textContent = closed || !url
-      ? 'Заявки на сайте пока закрыты. Уточнить условия депозита можно в студии.'
-      : !navigator.onLine
-      ? 'Нет интернета. Проверьте соединение и попробуйте снова.'
-      : 'Сейчас форма недоступна. Уточнить условия депозита можно у администратора студии.';
+    const offline = !navigator.onLine;
+    const back = find('.po-backup');
+    back.hidden = offline;
+    manual.hidden = offline || !manual.hasAttribute('href');
+    find('#po-unavailable .po-studio').hidden = offline || !manual.hidden;
+    retry.hidden = !url && !offline;
+    find('#po-unavailable p').textContent = offline
+      ? 'Нет интернета. Как только связь появится, попробуйте ещё раз.'
+      : !url
+      ? manual.hidden ? 'Скопируйте запрос и отправьте его в чат студии.'
+        : 'Запросите карту в чате студии. Текст для WhatsApp уже готов, останется нажать «Отправить».'
+      : 'Форма сейчас недоступна. Вы можете запросить карту напрямую в чате студии.';
   }
 
   retry.addEventListener('click', checkAvailability);
 
   function open(options = {}) {
     if (dialog.open) return;
+    const service = label(options.service, 120);
+    const master = label(options.master, 80);
+    const changed = service !== context.service || master !== context.master;
+    if (!sending && !received.hidden && changed && (service || master)) {
+      received.hidden = true;
+      find('#po-copied').textContent = '';
+      find('#po-help').hidden = true;
+      draft.textContent = '';
+      find('#po-telegram').textContent = 'Telegram';
+      find('#po-next').textContent = 'Выберите мессенджер и отправьте готовое сообщение в чат студии.';
+      for (const link of dialog.querySelectorAll('#po-telegram,#po-whatsapp'))link.removeAttribute('href');
+      form.reset();
+    }
     if (!sending && received.hidden) {
       const phone = String(window.PM_CONFIG?.phone || '').replace(/^tel:/, '').trim();
       if (/^\+?[\d\s()-]{10,24}$/.test(phone)) {
@@ -175,9 +235,9 @@
         find('.po-revoke').hidden = false;
         find('#po-unavailable .po-studio').hidden = true;
       }
+      if(changed && context.source)fields.consent.checked = false;
+      manualRequest(service, master);
       checkAvailability();
-      const service = label(options.service, 120);
-      const master = label(options.master, 80);
       // A retry after losing the response must keep its original source and id.
       if (!attempt || context.service !== service || context.master !== master) {
         attempt = null;
@@ -254,8 +314,8 @@
     if (code === 'offline') notice.textContent = 'Нет интернета. Проверьте соединение и повторите отправку.';
     else if (code === 'rate_limit') notice.textContent = 'Слишком много попыток. Попробуйте через 15 минут.';
     else if (code === 'uncertain' || code === 'pending') {
-      notice.textContent = 'Студия пока не подтвердила получение. Проверьте статус чуть позже или свяжитесь с администратором.';
-      submit.textContent = 'Проверить статус';
+      notice.textContent = 'Получение пока не подтверждено. При повторной отправке студия проверит, дошла ли заявка. Если доставка не удалась, контакты будут отправлены ещё раз.';
+      submit.textContent = 'Повторить отправку';
     }
     else if (code === 'unavailable' || code === 'delivery_failed') {
       notice.textContent = 'Сейчас не получается передать заявку студии. Попробуйте позже.';
@@ -272,6 +332,11 @@
     form.hidden = true;
     received.hidden = false;
     const heading = find('#po-received h3');
+    const service = window.PM_CATALOG?.services.find(s=>s.title===context.service);
+    const person = window.PM_CATALOG?.masters.find(m=>m.name===context.master);
+    const schedule = service?.online ? (service.links[person?.id] || service.booking) : (!context.service ? person?.booking || window.PM_CATALOG?.booking : '');
+    find('#po-book').hidden = !schedule;
+    if (schedule) find('#po-book').href = schedule;
     heading.textContent = duplicate ? 'Заявка уже у студии' : 'Заявка доставлена';
     draft.textContent = 'Здравствуйте! Хочу получить BEAUTY депозит 5 000 ₽. Заявка №' + id + '.';
     for (const medium of ['telegram', 'whatsapp']) {

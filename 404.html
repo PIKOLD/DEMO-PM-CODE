@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>PM CODE · Страница не найдена</title>
+<script>
+(() => {
+  const home = location.pathname.startsWith('/DEMO-PM-CODE/') ? '/DEMO-PM-CODE/' : '/';
+  const tail = location.pathname.slice(home.length);
+  if (/^(?:%C2%BB|%E2%80%9D|%22|»|”)[/]?$/i.test(tail)) location.replace(home);
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('home').href = home;
+    document.getElementById('prices').href = home + '#services';
+  });
+})();
+</script>
+<style>
+body{background:#f6f3f0;color:#1e1b1a;font:16px/1.6 system-ui,sans-serif;margin:0;display:grid;min-height:98vh;place-items:center}
+main{max-width:38rem;padding:24px}b{letter-spacing:.2em}h1{font:500 clamp(40px,7vw,66px)/1 Georgia,serif}em{color:#94594a}
+a{display:inline-block;text-decoration:none;color:#94594a;margin:8px 20px 8px 0;padding:12px 0}a:first-of-type{padding:12px 22px;background:#985847;color:white;border-radius:40px}
+</style>
+</head>
+<body><main><b>PM·CODE</b>
+<h1>Страница <em>не найдена</em></h1>
+<p>Проверьте ссылку или выберите нужную услугу на сайте студии.</p>
+<a id="home" href="./">На главную</a><a id="prices" href="./#services">Услуги и цены →</a>
+</main></body></html>

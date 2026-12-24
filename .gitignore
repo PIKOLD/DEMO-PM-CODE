@@ -3,3 +3,5 @@ output/
 .playwright-cli/
 .env*
 *.log
+
+/img/entrance.jpg

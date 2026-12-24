@@ -1,6 +1,7 @@
 // Публичные настройки. Секреты и ID получателей здесь не нужны.
 window.PM_CONFIG = {
   endpoint: '',
+  events: false,
   phone: '',
   telegram: '',
   whatsapp: 'https://wa.me/79119941205',
