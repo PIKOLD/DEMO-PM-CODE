@@ -26,17 +26,16 @@ for(const event of ['pointerdown','keydown','wheel','touchstart','click']){
   addEventListener(event,()=>document.documentElement.setAttribute('data-touched',''),{passive:true,capture:true,once:true});
 }
 </script>
-<link rel="preload" as="style" href="style.css?v=pm24">
+<link rel="preload" as="style" href="style.css?v=pm24b">
 <link rel="icon" type="image/svg+xml" href="pm.svg">
 <script src="studio.js?v=pm24" defer fetchpriority="high"></script>
 <script src="catalog.js?v=pm24" defer fetchpriority="high"></script>
 <script src="specials.js?v=pm24" defer fetchpriority="high"></script>
 <script src="offer.js?v=pm24" defer fetchpriority="high"></script>
-<script src="app.js?v=pm24" defer fetchpriority="high"></script>
-<link rel="preload" href="fonts/cormorant-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/cormorant-italic-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/local.css?v=pm24">
-<link rel="stylesheet" href="fonts/static.css?v=pm24">
+<script src="app.js?v=pm24b" defer fetchpriority="high"></script>
+<link rel="preload" href="fonts/pm-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pm-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/pm.css?v=pm24b">
 <style>
 :root{
   --milk:#F6F3F0; --paper:#FFFFFF; --stone:#ECE6E1; --nude:#E4CBC0; --rose:#B0705F; --rose-d:#94594A;
@@ -377,7 +376,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   .brow path{stroke-dashoffset:0}
 }
 </style>
-<link rel="stylesheet" href="style.css?v=pm24">
+<link rel="stylesheet" href="style.css?v=pm24b">
 <link rel="stylesheet" href="offer.css?v=pm24" media="print" onload="this.media='all'">
 </head>
 <body id="top">
@@ -593,7 +592,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <section id="fix" class="fix">
   <div class="wrap fx">
     <figure class="fx-photo rv">
-      <img src="img/fix.jpg" alt="Брови после перманентного макияжа в студии Pm Code" loading="lazy" width="1000" height="932">
+      <img src="img/fix.jpg" srcset="img/preview/fix.webp 680w, img/fix.jpg 1000w" sizes="(max-width:959px) 94vw, 520px" alt="Брови после перманентного макияжа в студии Pm Code" loading="lazy" width="1000" height="932">
       <figcaption>Работа студии</figcaption>
     </figure>
     <div>
@@ -630,7 +629,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
         <div class="price-tail"><a class="btn rose" id="master-book" href="https://n727890.yclients.com/" target="_blank" rel="noopener">Записаться онлайн</a><button class="link" data-go="repeat">Уже были у нас? <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button></div>
       </div>
       <div class="svc-photo rv">
-        <img src="img/portrait.jpg" alt="Естественный образ из портфолио PM CODE" data-k="portrait" class="on" loading="lazy">
+        <img src="img/preview/portrait.webp" srcset="img/preview/portrait.webp 744w, img/portrait.jpg 1024w" sizes="(min-width:960px) 422px, 1px" width="744" height="790" alt="Естественный образ из портфолио PM CODE" data-k="portrait" class="on" loading="lazy">
         <button class="photo-nav" data-works="all">Работы студии <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
       </div>
     </div>
@@ -746,11 +745,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
       <div><h2 class="rv d1" style="margin-top:0">Внутри <em>студии</em></h2></div>
     </div>
     <div class="studio">
-      <figure class="rv"><img src="img/room.jpg" srcset="img/preview/room.webp 540w, img/room.jpg 1024w" sizes="(min-width:760px) 930px, 100vw" alt="Кабинет перманентного макияжа" loading="lazy"></figure>
-      <figure class="rv d1"><img src="img/lounge.jpg" alt="Зона ожидания" loading="lazy"></figure>
-      <figure class="rv d2"><img src="img/preview/cabinet.webp" alt="Процедурный кабинет у окна" loading="lazy"></figure>
-      <figure class="rv d1"><img src="img/preview/hero.webp" alt="Интерьер студии" loading="lazy"></figure>
-      <figure class="rv d2"><img src="img/preview/brows-4.webp" alt="Работа студии" loading="lazy"></figure>
+      <figure class="rv"><img src="img/room.jpg" width="1024" height="768" srcset="img/preview/room.webp 540w, img/room.jpg 1024w" sizes="(min-width:760px) 930px, 100vw" alt="Кабинет перманентного макияжа" loading="lazy"></figure>
+      <figure class="rv d1"><img src="img/preview/lounge.webp" srcset="img/preview/lounge.webp 560w, img/lounge.jpg 1024w" sizes="(min-width:900px) 390px, 55vw" width="560" height="420" alt="Зона ожидания" loading="lazy"></figure>
+      <figure class="rv d2"><img src="img/preview/cabinet.webp" width="360" height="270" alt="Процедурный кабинет у окна" loading="lazy"></figure>
+      <figure class="rv d1"><img src="img/preview/hero.webp" width="360" height="640" alt="Интерьер студии" loading="lazy"></figure>
+      <figure class="rv d2"><img src="img/preview/brows-4.webp" width="360" height="270" alt="Работа студии" loading="lazy"></figure>
     </div>
     <div class="facts rv">
       <span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 21V3h10v18M10 7h4M10 11h4"/></svg>2 этаж · широкий лифт</span>
@@ -790,7 +789,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
         </div>
       </div>
       <div class="map rv d1">
-        <img src="img/preview/room.webp" alt="Кабинет PM CODE" loading="lazy">
+        <img src="img/preview/room.webp" width="540" height="406" alt="Кабинет PM CODE" loading="lazy">
         <button class="btn" data-map><svg class="ico" aria-hidden="true"><use href="#pin"/></svg>Открыть карту</button>
         <a class="map-external" href="https://yandex.ru/maps/org/143456674502/" target="_blank" rel="noopener">Яндекс Карты <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
       </div>

@@ -180,7 +180,7 @@
     let img=frame.querySelector('img[data-k="'+key+'"]');
     if(!img){
       img=new Image();
-      img.alt=''; img.dataset.k=key;
+      img.alt=''; img.dataset.k=key; img.decoding='async'; img.loading='lazy';
       frame.prepend(img);
     }
     const display=()=>{
@@ -441,7 +441,7 @@
     }
   }
   // Gallery categories follow the original studio materials. Each album links back to its own prices.
-  const thumbnail=src=>['lips-9','brows-10','minitattoo-2'].includes(src)?'img/'+src+'.jpg':'img/preview/'+src+'.webp';
+  const thumbnail=src=>'img/preview/'+src+'.webp';
   const albums=[
     ['brows','Брови','brows',[5,8,1,7,10,3,6,2,4,9],'pm'],
     ['lips','Губы','lips',[6,2,5,8,4,9,7,3],'pm'],

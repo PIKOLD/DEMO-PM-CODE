@@ -415,7 +415,10 @@ dialog[open]::backdrop{animation:veil .3s ease}
 .chip.c2 .chip-face{animation-delay:-3s}
 .chip:is(:hover,:focus-visible){background:none}
 .chip:is(:hover,:focus-visible) .chip-face{animation-play-state:paused;background:#fff}
-@media(min-width:960px){.chip.c1{top:58%}}
+@media(min-width:960px){
+  .chip.c1{right:clamp(-4%,calc((var(--wrap) - 100vw) / 2 + 16px),0px);top:58%}
+  .hero .lead{text-wrap:balance}
+}
 @media(max-width:559px){.chip-face{padding:10px 13px}}
 
 @media(max-width:759px){
