@@ -750,7 +750,17 @@ dialog[open]::backdrop{animation:veil .3s ease}
 @media(max-width:390px){.map-links .link,.last .map-links a{font-size:13px}.map-links .ico{width:14px;height:14px}}
 
 /* Прайс. Мастер меняет доступные разделы, цены и прямые ссылки в расписание. */
-#services .head{margin-bottom:clamp(18px,2.4vw,38px)}
+/* Единый переход от исправления к прайсу. */
+#fix{padding-bottom:0}
+#services{--price-space:clamp(56px,6.6vw,92px);padding-top:var(--price-space);scroll-margin-top:calc(92px - var(--price-space))}
+#services .head{margin-bottom:clamp(16px,2vw,26px)}
+@media(min-width:960px){
+  #fix .fx-photo{position:sticky;align-self:start;top:clamp(94px,calc(50vh - 204px),180px)}
+  #services .head{align-items:center}
+}
+@media(min-width:960px) and (max-height:620px){
+  #fix .fx-photo{position:relative;top:auto;align-self:center}
+}
 #services .price-masters{margin-bottom:0;border-color:var(--line)}
 #services .svc{margin-top:0}
 .price-column,.price-book,.chapter{min-width:0}
