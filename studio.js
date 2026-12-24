@@ -1,12 +1,11 @@
 // Публичные настройки. Секреты и ID получателей здесь не нужны.
 window.PM_CONFIG = {
   endpoint: '',
-  eventEndpoint: 'https://bba7pgopg335sp3ou38i.containers.yandexcloud.net/api/events',
-  // Только для показа макета. Настроенный адрес приёма всегда имеет приоритет.
+  // До подтверждения рабочего чата контакты посетителей не принимаются.
   previewOffer: true,
   events: true,
   phone: '+79124262066',
-  telegram: '',
+  telegram: 'https://t.me/+79124262066',
   whatsapp: 'https://wa.me/79119941205',
   vk: 'https://vk.me/pmcodespb',
   about: 'https://n727890.yclients.com/company/686324/about',
@@ -16,8 +15,12 @@ window.PM_CONFIG = {
 };
 
 // Отдельная проверка получателя. Только фиксированный пример, код выдаётся в личном чате.
-if (!window.PM_CONFIG.endpoint && new URLSearchParams(location.search).get('check') === 'telegram') {
+const pmApi = 'https://bba7pgopg335sp3ou38i.containers.yandexcloud.net/';
+if (new URLSearchParams(location.search).get('check') === 'telegram') {
   window.PM_CONFIG.testDelivery = true;
   window.PM_CONFIG.events = false;
-  window.PM_CONFIG.endpoint = 'https://bba7pgopg335sp3ou38i.containers.yandexcloud.net/trial/leads';
+  window.PM_CONFIG.endpoint = pmApi + 'trial/leads';
+} else if (location.origin === 'https://pikold.github.io' && location.pathname.startsWith('/DEMO-PM-CODE/')) {
+  window.PM_CONFIG.endpoint = pmApi + 'api/leads';
+  window.PM_CONFIG.checkRecipient = true;
 }

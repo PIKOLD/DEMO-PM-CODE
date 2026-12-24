@@ -28,6 +28,7 @@
           <div id="po-unavailable" hidden>
             <h3>Впервые в&nbsp;<em>PM&nbsp;CODE?</em></h3>
             <p>Чтобы получить карту, отправьте готовое сообщение в&nbsp;чат студии.</p>
+            <a class="po-action" id="po-manual-tg" target="_blank" rel="noopener noreferrer" hidden>Запросить карту в Telegram <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
             <a class="po-action" id="po-manual" target="_blank" rel="noopener noreferrer" hidden>Запросить карту в WhatsApp <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
             <div class="po-backup">
               <a href="https://vk.me/pmcodespb" target="_blank" rel="noopener noreferrer">Написать ВКонтакте</a>
@@ -40,7 +41,7 @@
           </div>
           <form method="dialog" novalidate hidden>
             <h3>Получите <em>карту</em></h3>
-            <p class="po-intro">Оставьте контакты и выберите, где получить карту.</p>
+            <p class="po-intro">Сначала отправьте заявку в студию. Затем выберите Telegram или WhatsApp, чтобы забрать карту.</p>
             <div class="po-demo-note" hidden><span>Демо без отправки</span><button type="button" id="po-example">Заполнить пример</button></div>
             <label class="po-field"><span>Ваше имя</span>
               <input type="text" name="name" placeholder="Ваше имя" autocomplete="given-name" maxlength="80" required
@@ -66,7 +67,7 @@
             <div id="po-privacy" hidden>
               <p id="po-demo-terms" hidden>Это демонстрация. Используйте пример. Сайт проверит поля в браузере, не отправит контакты и очистит их при закрытии окна. Сообщение в чат вы отправляете самостоятельно.</p>
               <div class="po-live-terms">
-              <p>Я разрешаю студии PM CODE получить и использовать моё имя, телефон и электронную почту, чтобы связаться со мной по поводу депозита. Заявка поступит в закрытый Telegram-чат студии.</p>
+              <p>Я разрешаю Яне Николаевне Тихомировой, студия PM CODE, получить и использовать моё имя, телефон и электронную почту для ответа на заявку о депозите. Заявка поступит в закрытый чат студии через Telegram. Сообщение в мессенджере я отправляю самостоятельно.</p>
               <p>Вместе с заявкой передаются выбранные услуга и мастер, источник перехода и рекламные метки, если они есть. Для отчётов и защиты от повторных заявок сервер хранит технические данные и контекст заявки до 90 дней.</p>
               <p>Чтобы отозвать согласие или попросить удалить данные, <a class="po-studio" target="_blank" rel="noopener noreferrer">свяжитесь со студией</a><span class="po-revoke" hidden> по телефону <a class="po-phone"></a></span>.</p>
               </div>
@@ -84,7 +85,7 @@
               <h3 tabindex="-1">Куда прислать <em>карту?</em></h3>
               <p>Демо · заявка не отправлена. Чтобы получить карту, отправьте сообщение в&nbsp;чат студии.</p>
             </div>
-            <div class="po-channels">
+            <div class="po-channels" aria-label="Где получить карту">
               <a class="po-action" id="po-whatsapp" target="_blank" rel="noopener noreferrer"><svg class="po-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4.5 17a9 9 0 1 1 3.3 3L3 21z"/><path fill="currentColor" stroke="none" d="M8 7c-.8.3-1.2 1.5-1 2.5.5 3 4.3 7.2 8 7.2 1.3 0 2.1-1.3 2.1-2.1 0-.4-2.2-1.6-2.7-1.5-.4 0-.9 1.1-1.3 1.1-.8 0-3.5-2.1-3.6-3.3 0-.6 1.2-1.1 1-1.6L9.4 7z"/></svg>WhatsApp</a>
               <a class="po-action" id="po-telegram" target="_blank" rel="noopener noreferrer"><svg class="po-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 11.1 20.4 4c1-.4 1.9 0 1.5 1.7L19 19.1c-.2 1.1-.9 1.4-1.8.8l-6-4.5c-.6-.4-.5-1 .1-1.5l6.2-5.6c.4-.5 0-.7-.6-.3l-8.3 5.3c-.7.5-1.2.5-1.9.3L2 12.2c-.6-.2-.6-.8 0-1.1Z"/></svg>Telegram</a>
               <a class="po-action po-studio" target="_blank" rel="noopener noreferrer" hidden>Контакты студии</a>
@@ -120,8 +121,9 @@
   const handoff = find('#po-handoff');
   const demoNext = find('#po-demo-next');
   const testDelivery = window.PM_CONFIG?.testDelivery === true;
-  const preview = window.PM_CONFIG?.previewOffer === true && !window.PM_CONFIG?.endpoint;
-  const originalButtonText = testDelivery ? 'Отправить пример' : preview ? 'Выбрать мессенджер' : 'Получить карту';
+  const checkRecipient = window.PM_CONFIG?.checkRecipient === true && !testDelivery;
+  let preview = window.PM_CONFIG?.previewOffer === true && (!window.PM_CONFIG?.endpoint || checkRecipient);
+  let originalButtonText = testDelivery ? 'Отправить пример' : preview ? 'Выбрать мессенджер' : 'Получить карту';
   const terms = find('#po-privacy');
   const termsToggle = find('#po-show-terms');
   function explain(show) {
@@ -152,6 +154,29 @@
     submit.textContent=originalButtonText;
     dialog.addEventListener('close',()=>{if(!sending)fields.testCode.value='';});
   }
+  function switchPreview(next) {
+    if (preview === next) return;
+    preview=next;
+    // Никогда не отправляем сведения, набранные в режиме предварительного просмотра.
+    form.reset();
+    attempt=null;
+    notice.textContent='';
+    support.hidden=true;
+    fields.consent.checked=false;
+    explain(false);
+    for (const [key,autofill] of Object.entries({name:'given-name',phone:'tel',email:'email'})) {
+      fields[key].autocomplete=preview?'off':autofill;
+      fieldError(key,'');
+    }
+    fieldError('consent','');
+    form.autocomplete=preview?'off':'on';
+    find('.po-intro').hidden=preview;
+    find('.po-demo-note').hidden=!preview;
+    find('#po-demo-terms').hidden=!preview;
+    find('.po-live-terms').hidden=preview;
+    originalButtonText=preview?'Выбрать мессенджер':'Отправить заявку';
+    submit.textContent=originalButtonText;
+  }
   if (preview) {
     form.autocomplete='off';
     for (const key of ['name','phone','email'])fields[key].autocomplete='off';
@@ -169,6 +194,7 @@
       notice.textContent = '';
     };
     function clearPreview() {
+      if (!preview) return;
       form.reset();
       notice.textContent = '';
       for(const key of ['name','phone','email','consent']) fieldError(key,'');
@@ -224,6 +250,7 @@
   let readiness;
 
   const manual = find('#po-manual');
+  const directTelegram = find('#po-manual-tg');
   let manualText = '';
   function manualRequest(service, master) {
     const topic = [service, master].filter(Boolean).join(' · ');
@@ -234,8 +261,12 @@
     const combinations = calc.length <= 3 && calc.every(part => zones.includes(part));
     const approved = (catalog?.services.some(s => s.title === service) || combinations)
       && (!master || catalog?.masters.some(m => m.name === master));
-    manualText = 'Здравствуйте! Я впервые в PM CODE. Хочу получить карту BEAUTY депозит 5 000 ₽.'
+    manualText = 'Здравствуйте! Я впервые в PM CODE. Хочу получить карту «BEAUTY депозит 5 000 ₽».'
       + (topic && approved ? ' Меня интересует ' + topic + '.' : '');
+    const address = window.PM_CONFIG?.telegram || '';
+    directTelegram.removeAttribute('href');
+    if (/^https:\/\/t\.me\/(?:\+\d{10,15}|[a-z][\w]{3,31})\/?$/i.test(address))
+      directTelegram.href = address + '?text=' + encodeURIComponent(manualText);
     const target = window.PM_CONFIG?.whatsapp || '';
     manual.removeAttribute('href');
     manual.hidden = !/^https:\/\/wa\.me\/\d{10,15}\/?$/.test(target);
@@ -250,7 +281,7 @@
   find('.po-later').addEventListener('click', () => dialog.close());
   async function checkAvailability() {
     readiness?.abort();
-    if (preview) {
+    if (preview && !checkRecipient) {
       checking.hidden = unavailable.hidden = handoff.hidden = true;
       form.hidden = false;
       return;
@@ -261,7 +292,7 @@
     unavailable.hidden = true;
     checking.hidden = false;
     const timeout = setTimeout(() => controller.abort(), testDelivery ? 14000 : 7000);
-    let ready = false;
+    let ready = false, demo = false;
 
     try {
       if (url && navigator.onLine && window.crypto?.randomUUID) {
@@ -271,6 +302,7 @@
         });
         const data = response.status === 200 && await response.json();
         ready = data?.ready === true;
+        demo = checkRecipient && data?.ready === false && data?.preview === true;
 
       }
     } catch {
@@ -279,13 +311,15 @@
       clearTimeout(timeout);
     }
     if (controller !== readiness) return;
+    if (checkRecipient && (ready || demo)) switchPreview(demo);
     checking.hidden = true;
-    form.hidden = !ready;
-    unavailable.hidden = ready;
+    form.hidden = !(ready || demo);
+    unavailable.hidden = ready || demo;
     const offline = !navigator.onLine;
     const back = find('.po-backup');
     back.hidden = offline;
     manual.hidden = offline || !manual.hasAttribute('href');
+    directTelegram.hidden=offline || !directTelegram.hasAttribute('href');
     find('#po-unavailable .po-studio').hidden = offline || !manual.hidden;
     retry.hidden = !url && !offline;
     find('#po-unavailable p').textContent = offline
@@ -442,7 +476,10 @@
     const schedule = service?.online ? (service.links[person?.id] || service.booking) : (!context.service ? person?.booking || window.PM_CATALOG?.booking : '');
     find('#po-book').hidden = !schedule;
     if (schedule) find('#po-book').href = schedule;
-    if (!preview) heading.textContent = duplicate ? 'Заявка уже у студии' : 'Заявка доставлена';
+    if (!preview) {
+      heading.textContent = duplicate ? 'Заявка уже у студии' : 'Заявка у студии';
+      find('#po-next').textContent='Как удобнее получить карту? Откройте чат и нажмите «Отправить». Мы уже подготовили сообщение.';
+    }
     draft.textContent = manualText + (preview ? '' : ' Заявка №' + id + '.');
     for (const medium of ['telegram', 'whatsapp']) {
       const link = find('#po-' + medium);
@@ -465,6 +502,7 @@
       } catch { /* The draft can still be copied if the app is unavailable. */ }
     }
     const telegram = find('#po-telegram');
+    telegram.parentElement.prepend(telegram);
     if (telegram.hidden || find('#po-whatsapp').hidden) {
       find('#po-next').textContent = 'Чтобы получить предложение, свяжитесь со студией и отправьте готовое сообщение.';
     }
@@ -478,7 +516,7 @@
     find('#po-handoff .po-studio').hidden = !find('#po-whatsapp').hidden;
     if (testDelivery) {
       heading.textContent=duplicate?'Пример уже в Telegram':'Пример доставлен в Telegram';
-      find('#po-next').textContent='Проверьте чат PM CODE и команду /report 7. Ниже показан следующий шаг клиента. Писать в студию не нужно.';
+      find('#po-next').textContent='Пример уже в боте PM CODE. Клиент увидит эти кнопки и отправит готовый текст сам. Для проверки писать студии не нужно.';
     }
     if (dialog.open) {
       dialog.scrollTop = 0;

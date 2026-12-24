@@ -893,9 +893,8 @@
   // Только счётчики, когда их включила студия. Сайт не передаёт в них URL,
   // произвольные метки, контакты, фото или идентификаторы посетителя.
   function track(event){
-    const target=cfg.endpoint || cfg.eventEndpoint;
+    const target=cfg.endpoint;
     if(cfg.events!==true || !target || !navigator.onLine || cfg.testDelivery)return;
-    if(!cfg.endpoint && location.origin!=='https://pikold.github.io')return;
     try {
       const url=new URL('events',new URL(target,location.href));
       if(url.protocol!=='https:' && !(url.hostname==='127.0.0.1'&&location.hostname===url.hostname))return;
