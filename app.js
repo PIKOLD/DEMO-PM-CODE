@@ -50,6 +50,7 @@
     top.classList.toggle('scrolled',y>8);
     mbar.classList.toggle('show',y>240);
     mbar.inert=y<=240;
+    top.classList.toggle('has-bar',y>240);
     hero.style.transform=motionOff||reduce.matches?'none':'translateY('+(-.06*Math.min(y,700))+'px)';
     tick=false;
   }
@@ -161,7 +162,8 @@
   };
   let selected=null, group='', master='', previousGroup='pm';
   function remember(s,m,source) {
-    selected = { service:s?.title || '', master:m && m!=='studio' ? person(m).name : '', source };
+    selected = { service:s?.title || '', master:m && m!=='studio' ? person(m).name : '', source,
+      example:s&&['pm','brow','other'].includes(s.group)?s.prices[m]:null };
   }
   function masterOptions(ids) {
     return ids.map(id=>`<option value="${id}">${html(person(id).name)}</option>`).join('');
@@ -237,7 +239,7 @@
     const examples=examplePhotos(key);
     const labels={combo:'Работы по зонам',correction:'Результаты перманента',other:'Примеры мини-тату',removal:'Примеры удаления'};
     const photos=examples.length?'<button type="button" class="chapter-gallery" data-examples="'+key+'"><span class="chapter-samples" aria-hidden="true">'+
-      examples.slice(0,3).map(o=>'<img src="'+thumbnail(o.src)+'" width="44" height="44" alt="" loading="lazy">').join('')+
+      examples.slice(0,3).map(o=>'<img src="'+miniature(o.src)+'" width="44" height="44" alt="" loading="lazy">').join('')+
       '</span><span>'+html(labels[key]||'Смотреть работы')+'</span>'+icon()+'</button>':'';
     let action='';
     if(key==='correction'||key==='removal')action=link('data-go="photo"','Оценка по фото');
@@ -245,7 +247,71 @@
     else if(key==='other'&&!photos)action=link('data-go="ask"','Спросить о пилинге');
     return photos||action?'<div class="chapter-links">'+photos+action+'</div>':'';
   }
+  const findBlock=$('#price-finder'), term=$('#search-term'), searchButton=$('#search-prices');
+  const searchAliases={
+    powder:'пудра растушевка напыление пм перманентный макияж татуаж бровей',
+    hair:'волоски волосковый техника пм перманентный макияж татуаж бровей',
+    lips:'контур помада акварель губы пм татуаж перманентный макияж',
+    eyes:'перманентный макияж глаз век веки межресничный контур пм татуаж ресницы',
+    'fix-brows':'пм брови повторный визит', 'fix-lips':'пм губы повторный визит',
+    'fix-eyes':'пм веки межресничка повторный визит',
+    refresh:'рефреш обновить цвет повторный визит брови губы веки',
+    repair:'чужая работа исправить старый татуаж пм перекрытие',
+    laser:'лазер вывести татуаж старый пм',remover:'ремувер вывести татуаж старый пм',
+    'brow-tint':'брови хна краска покрасить оформление форма',
+    'brow-lift':'брови укладка лами', 'lash-lift':'ресницы лами изгиб', 'lash-tint':'ресницы покрасить',
+    combo3:'комплекс три зоны межресничка перманент пудровые брови губы',
+    'combo-lash':'комплекс оформление окрашивание ресницы',tattoo:'татуировка мини тату',
+    peel:'пилинг карбоновый лицо','peel-course':'пилинг карбоновый лицо абонемент курс',consult:'консультация подбор мастер'
+  };
+  const cleanSearch=value=>value.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9]+/g,' ').trim();
+  function priceMatch(){
+    const text=cleanSearch(term.value).replace(/(\d)\s+(?=\d{3}\b)/g,'$1');
+    const amount=text.match(/(?:^|\s)(?:до\s*)?(\d{3,6})(?=\s|$)/);
+    const words=text.replace(amount?.[0]||'', ' ').split(' ').filter(w=>w&&!['до','за','руб','рублей','рубля','и','на','у'].includes(w));
+    const stem=w=>w.match(/^(бров|ресниц|межреснич|волоск|рефреш|ламин|пудр|удален|напылени|губ|коррекц)/)?.[0]||w;
+    return ({s,id})=>{
+      const cost=s.prices[id];
+      if(amount&&(cost==null||cost>Number(amount[1])))return false;
+      const tags=cleanSearch([s.title,searchAliases[s.id],id==='studio'?'':person(id).name].join(' ')).split(' ');
+      return words.every(w=>tags.some(t=>t.startsWith(stem(w))||w.length>=5&&t.startsWith(w.slice(0,-1))));
+    };
+  }
+  function updateSearch(value,focus=false) {
+    term.value=value;
+    renderPrices();
+    if(focus)term.focus({preventScroll:true});
+  }
+  function setSearch(open,focus=true){
+    searchButton.setAttribute('aria-expanded',String(open));
+    findBlock.hidden=!open;
+    if(open){
+      skipWelcome();
+      track('search');
+      term.focus({preventScroll:true});
+      findBlock.scrollIntoView({block:'nearest',behavior:'instant'});
+    }else{
+      term.value='';
+      if(focus){renderPrices();searchButton.focus({preventScroll:true});}
+    }
+  }
+  searchButton.hidden=false;
+  searchButton.onclick=()=>setSearch(findBlock.hidden);
+  $('#search-leave').onclick=()=>term.value?updateSearch('',true):setSearch(false);
+  term.addEventListener('input',()=>renderPrices());
+  term.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      e.preventDefault();
+      if(term.value)updateSearch('',true);else setSearch(false);
+    }
+    if(e.key==='Enter'){
+      e.preventDefault();term.blur();
+      ($('#price-found .row .n')||$('#search-count')).scrollIntoView({block:'nearest'});
+    }
+  });
+  $$('#search-examples button').forEach(b=>b.onclick=()=>updateSearch(b.dataset.suggest));
   function renderPrices(){
+    const searching=!findBlock.hidden&&!!term.value.trim();
     const relevant=services.filter(s=>onFile(s,master));
     const options=groups.filter(g=>relevant.some(s=>s.group===g.id));
     if(group&&!options.some(g=>g.id===group)&&group!=='all')group=master?'all':'';
@@ -265,13 +331,27 @@
         (cost?'<span class="chapter-range">'+cost+'</span>':'')+'</span><i aria-hidden="true"></i></button></h3>'+
         '<div id="chapter-body-'+g.id+'" aria-labelledby="chapter-'+g.id+'" role="region"'+(active?'':' hidden')+'></div></div>';
     }).join('');
-    const slot=$('#chapter-body-'+(group||filters[0].id));
+    const results=$('#price-found');
+    book.hidden=searching;
+    results.hidden=!searching;
+    $('#search-examples').hidden=searching;
+    $('#search-count').hidden=!searching;
+    const slot=searching?results:$('#chapter-body-'+(group||filters[0].id));
     slot.append(list);
-    const rows=relevant.filter(s=>group==='all'||s.group===group).flatMap(s=>
-      Object.keys(s.prices).filter(id=>!master||master===id).map(id=>({s,id})));
+    const match=searching?priceMatch():null;
+    const allRows=services.flatMap(s=>Object.keys(s.prices).map(id=>({s,id})));
+    const rows=allRows.filter(item=>(!master||master===item.id)&&
+      (searching?match(item):group==='all'||item.s.group===group));
+    const other=searching&&!rows.length&&master&&allRows.some(match);
+    $('#search-leave').setAttribute('aria-label',searching?'Очистить запрос':'Закрыть поиск');
+    $('.price-tail').hidden=searching&&!rows.length;
+    $('#search-count').textContent=searching?(rows.length?'Вариантов в прайсе — '+rows.length:other?
+      'У выбранного мастера нет этой услуги. У других есть подходящие варианты.':
+      'Совпадений нет. Попробуйте указать зону или спросите у мастера.'):'';
+    const empty=searching&&!rows.length?(other?link('data-specialist=""','Показать у всех мастеров'):link('data-go="ask"','Спросить в студии')):'';
     let prev,prevService;
-    list.innerHTML=(group&&group!=='all'?chapterActions(group):'')+rows.map(({s,id})=>{
-      const head=group==='all' && prev!==s.group?'<h4 class="chapter-sub">'+html(chapterTitle(s.group,groups.find(g=>g.id===s.group).title))+'</h4>'+chapterActions(s.group):'';
+    list.innerHTML=empty+(!searching&&group&&group!=='all'?chapterActions(group):'')+rows.map(({s,id})=>{
+      const head=!searching && group==='all' && prev!==s.group?'<h4 class="chapter-sub">'+html(chapterTitle(s.group,groups.find(g=>g.id===s.group).title))+'</h4>'+chapterActions(s.group):'';
       prev=s.group;
       const shared=!master&&Object.keys(s.prices).length>1;
       const title=shared?availableName(id):s.title;
@@ -285,21 +365,23 @@
       return head+stem+'<div class="row'+(shared?' shared':'')+'"><button class="n" '+data+' aria-label="'+html(s.title)+' · '+html(availableName(id))+'"><b>'+html(title)+'</b><small>'+html(label)+'</small></button>'+
         '<div class="row-end"><button class="p" '+data+' aria-label="'+html(s.title)+' · '+price+' · '+html(availableName(id))+'">'+price+'</button>'+action+'</div></div>';
     }).join('');
-    if(group&&!motionOff&&!reduce.matches)list.animate?.(
+    if(!searching&&group&&!motionOff&&!reduce.matches)list.animate?.(
       [{opacity:.4,transform:'translateY(-6px)'},{opacity:1,transform:'translateY(0)'}],
       {duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});
     const bookingLink=$('#master-book');
     bookingLink.href=master?person(master).booking:booking;
     bookingLink.textContent=master?'Записаться к мастеру':'Записаться онлайн';
-    const visual=group&&group!=='all'?group:master==='anna'?'brow':'pm';
+    const section=searching?rows[0]?.s.group:group;
+    const visual=section&&section!=='all'?section:master==='anna'?'brow':'pm';
     const key=visual==='other'&&master?(master==='anna'?'lam-2':'portrait'):pricePhotos[visual][0];
     const cat=visual==='other'&&master?(master==='anna'?'lam':'all'):pricePhotos[visual][1];
     swapPhoto(key,cat);
     const action=$('.svc-photo button');
-    if(group&&group!=='all'&&examplePhotos(group).length)action.dataset.examples=group;
+    if(section&&section!=='all'&&examplePhotos(section).length)action.dataset.examples=section;
     else delete action.dataset.examples;
   }
-  function prices(g,m='',scroll=true){
+  function prices(g,m='',scroll=true,keepSearch=false){
+    if(!keepSearch&&!findBlock.hidden)setSearch(false,false);
     master=m;
     group=g==='all'&&!m?previousGroup:g;
     if(group)track('price');
@@ -358,10 +440,11 @@
       `<p class="hint">Дату и время согласуем в переписке.</p><button class="btn rose book" data-go="enquire">Связаться со студией ${icon()}</button>`;
     if(old)content+=link('data-go="photo"','Показать старый перманент');
     if(works.length)content+=`<button class="related-works" data-works="${cat}" data-origin="${id}" data-who="${m}">
-      <span>${works.map(x=>`<img src="${thumbnail(x.src)}" width="50" height="50" alt="">`).join('')}</span>
+      <span>${works.map(x=>`<img src="${miniature(x.src)}" width="50" height="50" alt="">`).join('')}</span>
       ${cat==='liner'?'Работы на веках':'Примеры работ'} ${icon()}</button>`;
     if(['pm','brow','other'].includes(s.group))content+=`<button class="deposit-link" data-offer="${html(source)}"><img src="img/preview/beauty-mini.webp" alt="" width="54" height="32">
       <span>BEAUTY депозит 5&nbsp;000&nbsp;₽<span class="sub">Для новых клиентов · до 50% стоимости</span></span>${icon()}</button>`;
+    if(next||id==='combo3')content+=link('data-estimate="'+id+'"',id==='combo3'?'Сравнить с ценами по зонам':'Рассчитать вместе с другими зонами');
     if(s.online) content+=link('data-go="enquire"','Задать вопрос об услуге');
     show(s.title,content,replace);
     if(ids.length>1){
@@ -386,6 +469,24 @@
   }
   const separate=()=>['powder','lips','eyes'].reduce((sum,id)=>sum+unit(id),0);
   const saving=()=>separate()-unit('combo3');
+  // Предел по условиям карты. Пример не означает, что студия подтвердила списание.
+  function depositMath(el,amount) {
+    const actual=Number.isFinite(amount)&&amount>0;
+    const sample=actual?[amount]:[unit('lash-lift'),unit('powder')].filter(v=>Number.isFinite(v)&&v>0);
+    el.open=false;
+    el.hidden=!sample.length;
+    el.innerHTML='<summary>'+(actual?'Расчёт для '+money(amount):'Сколько можно оплатить картой?')+'</summary>'+
+      '<div class="math-inside"><table aria-label="Пример расчёта при максимальном списании"><thead><tr><th>Цена</th><th>С карты</th><th>К оплате</th></tr></thead><tbody>'+
+      sample.map(price=>{
+        const max=Math.min(5000,Math.floor(price/2));
+        return '<tr><th scope="row">'+money(price)+'</th><td>до&nbsp;'+money(max)+'</td><td>от&nbsp;'+money(price-max)+'</td></tr>';
+      }).join('')+
+      '</tbody></table><p>Пример при полном остатке карты. Студия подтвердит, можно ли применить депозит к вашей услуге и какую сумму списать.</p></div>';
+  }
+  $$('.deposit-math').forEach(el=>{
+    depositMath(el,null);
+    el.addEventListener('toggle',()=>{if(el.open)track('deposit_example');});
+  });
   function specials(){
     const list=services.filter(s=>s.group==='combo');
     $('#bundles').hidden=!list.length;
@@ -414,6 +515,28 @@
 
   // Расчёт использует ту же цену, что и строка мастера. Акции не складываются.
   let technique='powder', calcChoice;
+  function estimateFrom(id){
+    const all=id==='combo3';
+    const brows=['hair','powder'].includes(id);
+    technique=id==='hair'?'hair':'powder';
+    for(const input of $$('.zone input'))input.checked=all||input.value===(brows?'brows':id);
+    for(const button of $$('[data-tech]'))button.setAttribute('aria-pressed',String(technique===button.dataset.tech));
+    calculator();
+    track('estimate');
+    jump('calc');
+  }
+  function visitLength(ids,bundle){
+    if(!ids.length)return '';
+    if(bundle)return 'Длительность · '+duration(byId('combo3'));
+    if(ids.length===1)return 'Длительность · '+duration(byId(ids[0]));
+    const values=ids.map(id=>{
+      const t=byId(id).duration;
+      return 60*Number(t.match(/(\d+)\s*ч/)?.[1]||0)+Number(t.match(/(\d+)\s*мин/)?.[1]||0);
+    });
+    if(values.some(n=>!n))return '';
+    const mins=values.reduce((a,b)=>a+b,0);
+    return 'По отдельности · '+[mins>=60?Math.floor(mins/60)+' ч':'',mins%60?mins%60+' мин':''].filter(Boolean).join(' ');
+  }
   function calculator(){
     const ids=$$('.zone input:checked').map(b=>b.value==='brows'?technique:b.value);
     const sum=ids.reduce((total,id)=>total+unit(id),0);
@@ -423,6 +546,9 @@
     $('#browTech').textContent=technique==='hair'?'Волосковая техника':'Пудровое напыление';
     $('.zone .pr').textContent=money(unit(technique));
     $('.sum .lbl').textContent=allThree?'Комплекс у Яны':ids.length?'Первый визит':'Выберите зоны';
+    const length=visitLength(ids,allThree);
+    $('#calc-duration').textContent=length;
+    $('#calc-duration').hidden=!length;
     const total=$('#total');
     const was=total.textContent;
     total.textContent=money(allThree?unit('combo3'):sum);
@@ -435,11 +561,11 @@
     $('#combo').innerHTML=allThree?`Брови, веки и губы<b>Экономия ${money(saving())}</b><span class="save">По отдельности — ${money(sum)}</span>`:'';
     const corrections=ids.map(id=>unit(areaFix[id]));
     $('#extra').innerHTML=ids.includes('hair')?'Волосковая техника рассчитывается отдельно. Возможность объединить процедуры уточним у мастера.':
-      ids.length?`<span>Коррекция при необходимости — ${money(corrections.reduce((a,b)=>a+b,0))}${ids.length>1?' за '+ids.length+' зоны':''}.</span><span>Обновление через 12–16 мес. — ${money(unit('refresh'))}.</span>`:'Укажите, какие процедуры вас интересуют.';
+      ids.length?`<span>Коррекция при необходимости — ${money(corrections.reduce((a,b)=>a+b,0))}${ids.length>1?' за '+ids.length+' зоны':''}.</span><span>${ids.length===1?'Обновление через 12–16 мес. — '+money(unit('refresh'))+'.':'Стоимость обновления нескольких зон уточните у мастера.'}</span>`:'Укажите, какие процедуры вас интересуют.';
     const action=$('#calc-book');
     if(!ids.length){action.innerHTML='';calcChoice=null;return;}
     const s=byId(target);
-    calcChoice={service:allThree?s.title:ids.map(id=>title[id]).join(', '),master:ids.includes('hair')?'':person('yana').name,source:'calculator'};
+    calcChoice={service:allThree?s.title:ids.length===1?s.title:ids.map(id=>title[id]).join(', '),master:ids.includes('hair')?'':person('yana').name,source:'calculator',example:ids.length===1?sum:null};
     action.innerHTML=ids.length===1&&s.online?ext(s.booking,'Выбрать время','btn rose'):
       `<button class="btn rose" data-go="calcAsk">${allThree?'Запросить комплекс':'Обсудить со студией'} ${icon()}</button>`;
     if(!allThree) action.innerHTML+=link('data-offer="calculator"','Условия BEAUTY депозита');
@@ -452,44 +578,80 @@
     calculator();
   });
 
-  const pick=(id,label,note)=>option(`data-choice="${id}"`,label,note);
+  const areas={brows:['Брови','бровей','brows-5'],lips:['Губы','губ','lips-9'],eyes:['Веки и ресницы','век','lam-2']};
   let area='';
+  function progress(n){
+    const names=['Зона','Задача','Выбор'];
+    const stages=names.map((name,i)=>'<span'+(n===i?' aria-current="step"':'')+'>'+html(name)+'</span>').join('<i aria-hidden="true"></i>');
+    panelBody.insertAdjacentHTML('afterbegin','<div class="pick-road">'+stages+'</div>');
+  }
+  function pickResult(id,title,note,source='quiz'){
+    const s=byId(id),m=firstMaster(s);
+    return '<button class="option pick-result" data-service="'+id+'" data-source="'+source+'"><span><b>'+html(title)+'</b><small class="sub">'+
+      html(note)+'</small></span><span class="pick-cost">'+money(s.prices[m])+'<small class="sub">'+html(duration(s))+'</small></span>'+icon('arr','row-arrow')+'</button>';
+  }
   function quiz(step='start'){
     const start=link('data-go="quiz"','Начать заново');
-    const result=(id,label,note)=>option(`data-service="${id}" data-source="quiz"`,label,note||money(Object.values(byId(id).prices)[0]));
-    if(step==='start') {
+    if(step==='start'){
+      area='';
       track('quiz');
-      show('Что хотите подчеркнуть?',pick('brows','Брови','Форма, объём или цвет')+pick('lips','Губы','Оттенок и контур')+pick('eyes','Взгляд','Межресничка или ресницы')+
-        option('data-go="calc"','Сразу несколько зон','Сравнить стоимость процедур'));
-    } else if(['brows','lips','eyes'].includes(step)) {
+      const pick=(id,note)=>'<button class="option pick-area" data-choice="'+id+'">'+
+        '<img src="'+miniature(areas[id][2])+'" width="70" height="56" alt=""><span>'+areas[id][0]+'<span class="sub">'+note+'</span></span>'+icon('arr','row-arrow')+'</button>';
+      show('Что хотите подчеркнуть?',pick('brows','Форма, объём или цвет')+pick('lips','Оттенок и контур')+pick('eyes','Линия ресниц, изгиб или цвет')+
+        option('data-go="calc"','Сразу несколько зон','Сравнить цены по отдельности и вместе')+
+        link('data-go="firstVisit"','Как проходит первый визит'));
+      progress(0);
+    }else if(Object.hasOwn(areas,step)){
       area=step;
-      show('Уже делали перманент?',pick('new','Нет, выбираю впервые')+
-        option('data-go="repeat"','Да, хочу обновить или сделать коррекцию')+
-        option('data-go="photo"','Да, хочу изменить форму или цвет','Начнём с оценки мастера по фото')+start);
-    } else if(step==='new') {
-      if(area==='lips') service('lips','','quiz');
-      else if(area==='brows') show('Какой эффект вам ближе?',
-        result('powder','Мягкая растушёвка')+result('hair','Отдельные волоски')+
-        result('brow-tint','Форма и цвет без перманента')+result('brow-lift','Уложенные брови')+start);
-      else show('Что хотите изменить?',result('eyes','Подчеркнуть линию ресниц')+
-        result('lash-lift','Добавить ресницам изгиб')+result('lash-tint','Сделать ресницы темнее')+start);
+      const without=area==='lips'?'':option('data-choice="styling"',area==='brows'?'Только оформление бровей':'Только ресницы','Без перманента');
+      show('Что вас интересует?',option('data-choice="new"','Первый перманент '+areas[area][1],area==='eyes'?'Межресничка или стрелка':'Подобрать естественный эффект')+
+        without+option('data-go="repeat" data-zone="'+area+'"','Коррекция или обновление','Уже делали перманент в PM CODE')+
+        option('data-go="photo" data-zone="'+area+'"','Исправить старый перманент','Показать работу мастеру по фото')+start);
+      progress(1);
+    }else if(step==='new'||step==='styling'){
+      if(area==='lips'){service('lips','','quiz');return;}
+      const styling=step==='styling';
+      const brow=area==='brows';
+      const browStyling=pickResult('brow-tint','Окрашивание','Форма и цвет, хна или краска')+
+        pickResult('brow-lift','Ламинирование','Уложить свои волоски');
+      const lashes=pickResult('lash-lift','Ламинирование','Придать ресницам изгиб')+
+        pickResult('lash-tint','Окрашивание','Сделать ресницы темнее');
+      const choices=brow?(styling?browStyling:pickResult('powder','Пудровые брови','Мягкая растушёвка')+
+        pickResult('hair','Волосковая техника','Отдельные тонкие штрихи')+
+        '<h3 class="pick-alt">Без перманента</h3>'+browStyling):
+        styling?lashes:pickResult('eyes','Межресничка','Подчеркнуть линию ресниц')+
+        option('data-go="arrow"','Стрелка','Форму и цену уточнит мастер')+'<h3 class="pick-alt">Без перманента</h3>'+lashes;
+      show(styling?(brow?'Оформление бровей':'Уход за ресницами'):'Какой эффект ближе?',choices+start);
+      progress(2);
     }
   }
-  function repeat(){
+  function repeat(zone){
     track('repeat');
-    show('Повторный визит',option('data-group="correction"','Коррекция перманента','Выбрать зону и время')+
+    const fix=areas[zone]?'fix-'+zone:'';
+    const prompt=fix?pickResult(fix,byId(fix).title,'У Яны Тихомировой','repeat'):
+      option('data-group="correction"','Коррекция перманента','Выбрать зону и время');
+    show('Повторный визит',prompt+
       option('data-service="refresh" data-source="repeat"','Обновление цвета','Через 12–16 месяцев после визита в PM CODE')+
       option('data-group="brow"','Брови и ресницы')+
       `<a class="option" href="./care/">Уход после процедуры ${icon('arr','row-arrow')}</a>`+
       ext(booking,'Записаться онлайн','btn book rose'));
   }
-  function contact(photo=false,context=false) {
+  function firstVisit(){
+    track('visit');
+    show('Первый визит в PM CODE',
+      '<ol class="visit-steps"><li><b>До записи</b><p>Выберите зону и посмотрите работы. Если остался старый перманент, сначала покажите его мастеру.</p>'+link('data-go="photo"','Получить оценку по фото')+'</li>'+
+      '<li><b>В студии</b><p>Обсудите форму и оттенок. Покажите понравившийся пример и уточните, что можно повторить в вашем случае.</p>'+link('data-go="route"','Как добраться')+'</li>'+
+      '<li><b>После процедуры</b><p>Выберите зону и дату визита, чтобы открыть свою памятку по уходу. Если понадобится коррекция, её стоимость указана отдельно.</p><a class="link" href="./care/">Открыть памятку '+icon()+'</a></li></ol>'+
+      '<button class="btn rose" data-go="quiz">Подобрать услугу '+icon()+'</button>'+link('data-service="consult" data-source="quiz"','Обсудить с мастером'));
+  }
+  function contact(photo=false,context=false,zone='') {
+    const areaName=areas[zone]?.[1]||'';
     if(photo) track('photo');
     const topic=context ? [selected?.service,selected?.master].filter(Boolean).join(' · ') : '';
-    const msg=context&&selected?.source==='specials'?'Здравствуйте! Подскажите, пожалуйста, действует ли предложение «'+selected.service+'» и какие у него условия?':photo?'Здравствуйте! Хочу показать старый перманент и узнать, как его можно исправить. Прикреплю фото.':
+    const msg=context&&selected?.source==='specials'?'Здравствуйте! Подскажите, пожалуйста, действует ли предложение «'+selected.service+'» и какие у него условия?':photo?'Здравствуйте! Хочу показать старый перманент'+(areaName?' '+areaName:'')+' и узнать, как его можно исправить. Прикреплю фото.':
       topic?'Здравствуйте! Интересует услуга в PM CODE. '+topic+'. Подскажите, пожалуйста, детали и свободное время.':'Здравствуйте! У меня вопрос о процедурах в PM CODE.';
     const draft=url=>url+'?text='+encodeURIComponent(msg);
-    const note=photo?'Сфотографируйте зону прямо, при дневном свете, без макияжа и фильтров. Прикрепите фото в чате со студией и напишите, что хотите изменить.':
+    const note=photo?'Сфотографируйте '+({brows:'брови',eyes:'веки',lips:'губы'}[zone]||'зону')+' прямо, при дневном свете, без макияжа и фильтров. Прикрепите фото в чате со студией и напишите, что хотите изменить.':
       topic||'Выберите, как вам удобнее связаться со студией.';
     show(photo?'Оценка по фото':'Связаться со студией',`<p>${html(note)}</p>`+
       (cfg.whatsapp?ext(draft(cfg.whatsapp),'Написать в WhatsApp'):'')+
@@ -528,7 +690,10 @@
     }
   }
   // Gallery categories follow the original studio materials. Each album links back to its own prices.
+  const miniature=src=>'img/thumb/'+src+'.webp';
   const thumbnail=src=>'img/preview/'+src+'.webp';
+  // У сетки две колонки на телефоне и четыре на компьютере.
+  const tileSizes='(min-width:1212px) 285px, (min-width:760px) calc(25vw - 18.5px), calc(50vw - 21px)';
   const albums=[
     ['brows','Брови','brows',[5,8,1,7,10,3,6,2,4,9],'pm'],
     ['lips','Губы','lips',[6,2,5,8,4,9,7,3],'pm'],
@@ -573,7 +738,7 @@
     show('Брови',entries.map(id=>{
       const s=byId(id);
       return option('data-service="'+id+'" data-source="works"',s.title,money(unit(id))+' · '+availableName(firstMaster(s)));
-    }).join('')+link('data-go="photo"','Исправить старый перманент'));
+    }).join('')+link('data-go="photo" data-zone="brows"','Исправить старый перманент'));
   }
   const first=['brows-7','lips-9','lam-2','rm-5','brows-10','lips-8','lam-6','liner-4','brows-8','minitattoo-2'];
   const allShots=[...first.map(src=>shots.find(s=>s.src===src)),...shots.filter(s=>!first.includes(s.src))];
@@ -600,8 +765,12 @@
     grid.insertAdjacentHTML('beforeend',album.slice(from,limit).map((s,n)=>{
       const i=from+n;
       const large=all&&wide.includes(s.src);
+      const pixels=s.src==='rm-5'?480:360;
+      const sources=large?
+        thumbnail(s.src)+' '+pixels+'w, img/'+s.src+'.jpg '+(/^(brows|liner)-[1-3]$/.test(s.src)?1024:s.src==='lips-6'?1000:800)+'w':
+        miniature(s.src)+' 192w, '+thumbnail(s.src)+' '+pixels+'w';
       return `<button class="gi rv d${i%3}${large?' wide':''}" data-frame="${i}" data-key="${s.src}" aria-label="Увеличить фото · ${s.alt}">
-        <img src="${thumbnail(s.src)}" ${large?`srcset="img/preview/${s.src}.webp 360w, img/${s.src}.jpg ${/^(brows|liner)-[1-4]$/.test(s.src)?1024:800}w" sizes="(max-width:759px) 94vw, 590px"`:''} width="360" height="360" alt="${s.alt}" decoding="async" loading="lazy">
+        <img src="${thumbnail(s.src)}" srcset="${sources}" sizes="${large?'(max-width:759px) 94vw, (max-width:1211px) 48vw, 590px':tileSizes}" width="360" height="360" alt="${s.alt}" decoding="async" loading="lazy">
         <span>${labels[s.cat]||s.title}</span></button>`;
     }).join(''));
     $$('#grid .rv:not(.in)').forEach(el=>reveal?.observe(el));
@@ -622,9 +791,51 @@
     if(!motionOff&&!reduce.matches)img.animate?.([{opacity:.5},{opacity:1}],{duration:410});
     $('#case-index').textContent='0'+(caseNo+1)+' / 0'+removalShots.length;
   }
+  let copyTimeout;
+  const exampleLink=shot=>{
+    const base=location.protocol==='https:'?new URL('./',location.href).href:'https://pikold.github.io/DEMO-PM-CODE/';
+    return base+'#work-'+shot.src;
+  };
+  function clearCopy(){
+    clearTimeout(copyTimeout);
+    $('#work-notice').hidden=true;
+    $('#work-link').hidden=true;
+  }
+  $('#work-copy').onclick=async()=>{
+    const shot=light[index];
+    if(!shot)return;
+    const value=exampleLink(shot);
+    clearCopy();
+    let ok=false;
+    try{await navigator.clipboard.writeText(value);ok=true;}catch{}
+    if(!viewer.open||shot!==light[index])return;
+    const notice=$('#work-notice');
+    notice.textContent=ok?'Ссылка на работу скопирована':'Скопируйте ссылку на работу';
+    notice.hidden=false;
+    if(ok){
+      track('work_copy');
+      copyTimeout=setTimeout(clearCopy,2450);
+    }else{
+      const input=$('#work-link');
+      input.value=value;input.hidden=false;
+      input.focus({preventScroll:true});input.select();
+    }
+  };
+  $('#work-link').onclick=e=>e.currentTarget.select();
+  viewer.addEventListener('close',clearCopy);
+  function linkWork(s){
+    clearCopy();
+    const chat=$('#work-ask');
+    if(!cfg.whatsapp)return;
+    const start=s.cat==='rm'?'Хочу уточнить, подойдёт ли мне удаление. Вот пример из вашей галереи':
+      'Мне понравилась эта работа PM CODE. Можно обсудить похожий результат?';
+    chat.href=cfg.whatsapp+'?text='+encodeURIComponent('Здравствуйте! '+start+'\n'+exampleLink(s));
+    chat.hidden=false;
+  }
   function showPhoto(n) {
     index=(n+light.length)%light.length;
     const s=light[index];
+    linkWork(s);
     $('#large').src='img/'+s.src+'.jpg';
     $('#large').dataset.key=s.src;
     $('#large').alt=s.alt;
@@ -650,6 +861,7 @@
     openScreen(viewer);
   }
   viewer.onkeydown=e=>{
+    if(e.target.id==='work-link')return;
     if(e.key==='ArrowLeft'||e.key==='ArrowRight') showPhoto(index+(e.key==='ArrowLeft'?-1:1));
   };
   function swipe(node,step) {
@@ -691,6 +903,10 @@
         keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({event,source})}).catch(()=>{});
     }catch{}
   }
+  offer?.addEventListener('close',()=>{
+    if(offer.querySelector('#po-received')?.hidden)top.classList.add('seen-card');
+    else top.classList.remove('seen-card');
+  });
   function deposit(source){
     if(!window.pmOffer)return jump('offers');
     skipWelcome();
@@ -714,12 +930,13 @@
     }:null;
     openScreen(offer);
     const ctx=source==='calculator'?calcChoice:selected?.source==='specials'?null:selected;
-    window.pmOffer.open({...ctx,source});
+    depositMath($('#po-math'),ctx?.example);
+    window.pmOffer.open({service:ctx?.service,master:ctx?.master,source});
   }
   const actions={
-    route,taxi,quiz,repeat,browPrices,lidPrices,
+    route,taxi,quiz,repeat,browPrices,lidPrices,firstVisit,
     arrow:()=>{selected={service:'Перманент век · стрелка',master:'',source:'works'};contact(false,true);},
-    photo:()=>contact(true),ask:()=>contact(),enquire:()=>contact(false,true),
+    photo:zone=>contact(true,false,zone),ask:()=>contact(),enquire:()=>contact(false,true),
     calc:()=>jump('calc'),calcAsk:()=>{selected=calcChoice;contact(false,true);}
   };
   function map(){
@@ -751,6 +968,7 @@
     if(b.tagName==='A'){
       const host=b.hostname;
       if(/\.yclients\.com$/.test(host) && b.href!==cfg.about)track('booking');
+      if(b.id==='work-ask')track('work_ask');
       if(host==='wa.me'||host==='vk.me'||host==='t.me'){
         if(b.id==='po-telegram'||b.id==='po-whatsapp')track(b.id.slice(3));
         else if(host!=='t.me'||cfg.telegram)track('message');
@@ -761,12 +979,12 @@
     if(d.close!==undefined)return dismiss();
     if(d.copy!==undefined)return copyAddress(b);
     if(d.map!==undefined||d.mapToggle!==undefined)return map();
-    if(d.go){event.preventDefault();return actions[d.go]?.();}
+    if(d.go){event.preventDefault();return actions[d.go]?.(d.zone);}
     if(d.offer){event.preventDefault();return deposit(d.offer);}
     if(d.specialist!==undefined){
       const m=d.specialist;
       const g=m?(group&&group!=='all'&&services.some(s=>s.group===group&&onFile(s,m))?group:'all'):group==='all'?'':group;
-      prices(g,m,false);
+      prices(g,m,false,true);
       $('#by-master [aria-pressed="true"]').focus({preventScroll:true});
       return;
     }
@@ -782,6 +1000,7 @@
         return showPhoto(0);
       }
     }
+    if(d.estimate)return estimateFrom(d.estimate);
     if(d.service)return service(d.service,d.person,d.source);
     if(d.choice)return quiz(d.choice);
     if(d.masterList)return prices('all',d.masterList);
@@ -809,6 +1028,22 @@
   const campaignHash={'p-pm':'pm','p-rm':'removal','p-ot':'other','p-bl':'brow',correction:'correction',complex:'combo'};
   function incoming(){
     const hash=location.hash.slice(1);
+    if(hash.startsWith('work-')){
+      const shot=shots.find(s=>s.src===hash.slice(5));
+      if(shot){
+        skipWelcome();
+        displayWorks(shot.cat);
+        jump('works',true);
+        light=album;
+        return showPhoto(album.indexOf(shot));
+      }
+    }
+    if(hash==='visit')return firstVisit();
+    if(hash==='find'){
+      prices('','',false);
+      jump('services',true);
+      return setSearch(true);
+    }
     if(['repeat','route','quiz','photo'].includes(hash))return actions[hash]();
     if(hash.startsWith('chapter-')&&groups.some(g=>g.id===hash.slice(8))){
       prices(hash.slice(8),'',false);
