@@ -1,0 +1,382 @@
+(() => {
+  'use strict';
+
+  const studio = window.PM_CONFIG?.about || 'https://n727890.yclients.com/company/686324/about';
+  const dialog = document.createElement('dialog');
+  dialog.id = 'pm-offer';
+  dialog.setAttribute('aria-labelledby', 'pm-offer-title');
+  dialog.setAttribute('aria-describedby', 'pm-offer-terms');
+  dialog.innerHTML = `
+    <div class="po-panel">
+      <div class="po-bar">
+        <span>PM CODE</span>
+        <button class="po-close" type="button" aria-label="Закрыть" autofocus>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+            <path d="M5 5 19 19 M19 5 5 19" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+      <h2 id="pm-offer-title">BEAUTY депозит <span>5&nbsp;000&nbsp;₽</span></h2>
+      <p id="pm-offer-terms">Для новых клиентов. Депозитом можно оплатить до 50% стоимости услуги.</p>
+      <p role="status" id="po-check" hidden>Проверяем доступность формы…</p>
+      <div id="po-unavailable" hidden>
+        <p>Заявки на сайте пока закрыты. Условия депозита можно уточнить в студии.</p>
+        <a class="po-action po-phone" hidden>Позвонить в студию</a>
+        <a class="po-action" href="https://vk.me/pmcodespb" target="_blank" rel="noopener noreferrer">Уточнить в чате студии</a>
+        <a class="po-action po-studio" target="_blank" rel="noopener noreferrer">Контакты в YCLIENTS</a>
+        <button id="po-retry" type="button" hidden>Попробовать снова</button>
+      </div>
+      <form method="dialog" novalidate hidden>
+        <p class="po-intro">Оставьте контакты, чтобы получить предложение. После отправки выберите удобный способ связи.</p>
+        <p id="po-context" hidden></p>
+        <label class="po-field">Имя
+          <input type="text" name="name" autocomplete="given-name" maxlength="80" required
+            aria-describedby="po-name-error" enterkeyhint="next">
+          <span class="po-error" id="po-name-error"></span>
+        </label>
+        <label class="po-field">Телефон
+          <input type="tel" name="phone" autocomplete="tel" maxlength="32" required
+            aria-describedby="po-phone-error" enterkeyhint="next" placeholder="+7 (___) ___-__-__">
+          <span class="po-error" id="po-phone-error"></span>
+        </label>
+        <label class="po-field">Электронная почта
+          <input type="email" name="email" autocomplete="email" maxlength="254" required
+            aria-describedby="po-email-error" enterkeyhint="done" autocapitalize="none" spellcheck="false">
+          <span class="po-error" id="po-email-error"></span>
+        </label>
+        <input name="website" type="text" autocomplete="off" tabindex="-1" hidden>
+        <label class="po-consent">
+          <input type="checkbox" name="consent" required aria-describedby="po-consent-error">
+          <span>Даю согласие студии PM CODE на обработку персональных данных для ответа на заявку</span>
+        </label>
+        <span class="po-error" id="po-consent-error"></span>
+        <details>
+          <summary>Условия обработки данных</summary>
+          <p>Я разрешаю студии PM CODE получить и использовать моё имя, телефон и электронную почту, чтобы связаться со мной по поводу депозита. Заявка поступит в закрытый Telegram-чат студии.</p>
+          <p>Вместе с заявкой передаются выбранные услуга и мастер, источник перехода и рекламные метки, если они есть. Для отчётов и защиты от повторных заявок сервер хранит технические данные и контекст заявки до 90 дней.</p>
+          <p>Чтобы отозвать согласие или попросить удалить данные, <a class="po-studio" target="_blank" rel="noopener noreferrer">свяжитесь со студией</a><span class="po-revoke" hidden> по телефону <a class="po-phone"></a></span>.</p>
+        </details>
+        <p class="po-notice" role="alert"></p>
+        <a class="po-studio po-support" target="_blank" rel="noopener noreferrer" hidden>Связаться со студией</a>
+        <button type="submit" class="po-action">Отправить заявку</button>
+      </form>
+      <div id="po-received" hidden>
+        <h3 tabindex="-1">Заявка доставлена</h3>
+        <p id="po-next">Чтобы получить предложение, выберите мессенджер и отправьте готовое сообщение в чат студии.</p>
+        <div class="po-channels">
+          <a class="po-action" id="po-telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a class="po-action" id="po-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="po-action po-studio" target="_blank" rel="noopener noreferrer" hidden>Контакты студии</a>
+        </div>
+        <p id="po-help" hidden>Прямой чат студии в Telegram пока не подтверждён. Выберите его вручную в приложении.</p>
+        <p id="po-draft"></p>
+        <button type="button" id="po-copy">Скопировать текст</button>
+        <p id="po-copied" role="status"></p>
+      </div>
+    </div>`;
+  document.body.append(dialog);
+  for (const link of dialog.querySelectorAll('.po-studio')) link.href = studio;
+
+  const find = selector => dialog.querySelector(selector);
+  const form = find('form');
+  const fields = form.elements;
+  const submit = find('[type=submit]');
+  const notice = find('.po-notice');
+  const support = find('.po-support');
+  const received = find('#po-received');
+  const unavailable = find('#po-unavailable');
+  const checking = find('#po-check');
+  const retry = find('#po-retry');
+  const draft = find('#po-draft');
+  const originalButtonText = submit.textContent;
+  let context = {};
+  let sending = false;
+  let attempt = null;
+
+  // Accept only campaign labels, never a full query string, referral URL or contact.
+  function label(value, limit) {
+    if (typeof value !== 'string') return '';
+    const text = value.trim();
+    if (text.length > limit || /[\p{C}\u2028\u2029@<>%?&=]|:\/\/|www\.|(?:\d[\s()+.-]*){9}/iu.test(text)) return '';
+    return text;
+  }
+
+  const params = new URLSearchParams(location.search);
+  const utm = {};
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) {
+    const value = label(params.get(key), 120);
+    if (value) utm[key] = value;
+  }
+
+  function endpoint() {
+    const value = window.PM_CONFIG?.endpoint;
+    if (!value) return '';
+    try {
+      const url = new URL(value, location.href);
+      const local = host => ['localhost', '127.0.0.1', '[::1]'].includes(host);
+      const dev = url.protocol === 'http:' && local(url.hostname) && local(location.hostname);
+      if (url.username || url.password || url.search || url.hash) return '';
+      return dev || url.protocol === 'https:' ? url.href : '';
+    } catch {
+      return '';
+    }
+  }
+
+  let readiness;
+  async function checkAvailability() {
+    readiness?.abort();
+    const url = endpoint();
+    const controller = readiness = new AbortController();
+    form.hidden = true;
+    unavailable.hidden = true;
+    checking.hidden = false;
+    const timeout = setTimeout(() => controller.abort(), 6000);
+    let ready = false;
+    let closed = !url;
+    try {
+      if (url && navigator.onLine && window.crypto?.randomUUID) {
+        const response = await fetch(new URL('status', url), {
+          signal: controller.signal, cache: 'no-store', redirect: 'error',
+          credentials: 'omit', referrerPolicy: 'no-referrer'
+        });
+        const data = response.status === 200 && await response.json();
+        ready = data?.ready === true;
+        closed = data?.ready === false;
+      }
+    } catch {
+      // No contacts are requested until the private recipient has been linked.
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (controller !== readiness) return;
+    checking.hidden = true;
+    form.hidden = !ready;
+    unavailable.hidden = ready;
+    retry.hidden = !url;
+    find('#po-unavailable p').textContent = closed || !url
+      ? 'Заявки на сайте пока закрыты. Уточнить условия депозита можно в студии.'
+      : !navigator.onLine
+      ? 'Нет интернета. Проверьте соединение и попробуйте снова.'
+      : 'Сейчас форма недоступна. Уточнить условия депозита можно у администратора студии.';
+  }
+
+  retry.addEventListener('click', checkAvailability);
+
+  function open(options = {}) {
+    if (dialog.open) return;
+    if (!sending && received.hidden) {
+      const phone = String(window.PM_CONFIG?.phone || '').replace(/^tel:/, '').trim();
+      if (/^\+?[\d\s()-]{10,24}$/.test(phone)) {
+        for (const link of dialog.querySelectorAll('.po-phone')) {
+          link.href = 'tel:' + phone.replace(/[^\d+]/g, '');
+          if (!link.textContent) link.textContent = phone;
+          link.hidden = false;
+        }
+        find('.po-revoke').hidden = false;
+        find('#po-unavailable .po-studio').hidden = true;
+      }
+      checkAvailability();
+      const service = label(options.service, 120);
+      const master = label(options.master, 80);
+      // A retry after losing the response must keep its original source and id.
+      if (!attempt || context.service !== service || context.master !== master) {
+        attempt = null;
+        notice.textContent = '';
+        support.hidden = true;
+        submit.textContent = originalButtonText;
+        context = { service, master, source: label(options.source, 80) || 'site', utm };
+      }
+      const summary = find('#po-context');
+      summary.textContent = [service, master].filter(Boolean).join(' · ');
+      summary.hidden = !summary.textContent;
+    }
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  find('.po-close').addEventListener('click', () => dialog.close());
+  let backdrop = false;
+  dialog.addEventListener('pointerdown', event => { backdrop = event.target === dialog; });
+  dialog.addEventListener('click', event => {
+    if (backdrop && event.target === dialog) dialog.close();
+    backdrop = false;
+  });
+
+  const messages = {
+    name: 'Укажите имя, используя не менее двух букв.',
+    phone: 'Проверьте номер. Нужно от 10 до 15 цифр.',
+    email: 'Укажите адрес почты с символом @ и доменом.',
+    consent: 'Чтобы отправить заявку, подтвердите согласие.'
+  };
+
+  function fieldError(key, message) {
+    find('#po-' + key + '-error').textContent = message;
+    if (message) fields[key].setAttribute('aria-invalid', 'true');
+    else fields[key].removeAttribute('aria-invalid');
+  }
+
+  function validate(data) {
+    const invalid = {
+      name: !/^[\p{L} .’'‑–-]+$/u.test(data.name) || (data.name.match(/\p{L}/gu) || []).length < 2,
+      phone: !/^\+?[\d ()-]+$/.test(data.phone) || !/^\d{10,15}$/.test(data.phone.replace(/\D/g, '')),
+      email: !fields.email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email),
+      consent: !data.consent
+    };
+    for (const key of Object.keys(invalid)) fieldError(key, invalid[key] ? messages[key] : '');
+    const first = Object.keys(invalid).find(key => invalid[key]);
+    if (first) fields[first].focus();
+    return !first;
+  }
+
+  form.addEventListener('input', event => {
+    if (event.target.name in messages) fieldError(event.target.name, '');
+    notice.textContent = '';
+    support.hidden = true;
+    submit.textContent = originalButtonText;
+  });
+
+  function busy(state) {
+    sending = state;
+    form.setAttribute('aria-busy', String(state));
+    for (const field of fields) field.disabled = state;
+    submit.textContent = state ? 'Отправляем…' : originalButtonText;
+  }
+
+  function failure(code) {
+    submit.textContent = 'Попробовать снова';
+    const key = /^invalid_(name|phone|email|consent)$/.exec(code)?.[1];
+    if (key) {
+      fieldError(key, messages[key]);
+      fields[key].focus();
+      return;
+    }
+    if (code === 'conflict') attempt = null;
+    if (code === 'offline') notice.textContent = 'Нет интернета. Проверьте соединение и повторите отправку.';
+    else if (code === 'rate_limit') notice.textContent = 'Слишком много попыток. Попробуйте через 15 минут.';
+    else if (code === 'uncertain' || code === 'pending') {
+      notice.textContent = 'Студия пока не подтвердила получение. Проверьте статус чуть позже или свяжитесь с администратором.';
+      submit.textContent = 'Проверить статус';
+    }
+    else if (code === 'unavailable' || code === 'delivery_failed') {
+      notice.textContent = 'Сейчас не получается передать заявку студии. Попробуйте позже.';
+    } else {
+      notice.textContent = 'Доставка пока не подтверждена. Повторите отправку с теми же данными.';
+    }
+    support.hidden = code === 'offline';
+    if (dialog.open) submit.scrollIntoView({ block: 'nearest' });
+  }
+
+  function success(id, duplicate) {
+    attempt = null;
+    form.reset();
+    form.hidden = true;
+    received.hidden = false;
+    const heading = find('#po-received h3');
+    heading.textContent = duplicate ? 'Заявка уже у студии' : 'Заявка доставлена';
+    draft.textContent = 'Здравствуйте! Хочу получить BEAUTY депозит 5 000 ₽. Заявка №' + id + '.';
+    for (const medium of ['telegram', 'whatsapp']) {
+      const link = find('#po-' + medium);
+      const target = window.PM_CONFIG?.[medium];
+      link.hidden = true;
+      if (!target) continue;
+      try {
+        const url = new URL(target);
+        if (url.protocol !== 'https:' || url.username || url.password) continue;
+        const valid = medium === 'telegram'
+          ? url.hostname === 't.me' && /^\/(?:[a-z][\w]{3,31}|\+\d{10,15})\/?$/i.test(url.pathname)
+          : url.hostname === 'wa.me' && /^\/\d{10,15}\/?$/.test(url.pathname);
+        if (!valid) continue;
+        url.hash = '';
+        url.search = '?text=' + encodeURIComponent(draft.textContent);
+        link.href = url.href;
+        link.hidden = false;
+      } catch { /* The draft can still be copied if the app is unavailable. */ }
+    }
+    const telegram = find('#po-telegram');
+    if (telegram.hidden || find('#po-whatsapp').hidden) {
+      find('#po-next').textContent = 'Чтобы получить предложение, свяжитесь со студией и отправьте готовое сообщение.';
+    }
+    if (telegram.hidden) {
+      telegram.href = 'https://t.me/share/url?url=' + encodeURIComponent(studio) +
+        '&text=' + encodeURIComponent(draft.textContent);
+      telegram.textContent = 'Поделиться в Telegram';
+      telegram.hidden = false;
+      find('#po-help').hidden = false;
+    }
+    find('#po-received .po-studio').hidden = !find('#po-whatsapp').hidden;
+    if (dialog.open) {
+      dialog.scrollTop = 0;
+      heading.focus({ preventScroll: true });
+    }
+  }
+
+  find('#po-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(draft.textContent);
+      find('#po-copied').textContent = 'Текст скопирован';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(draft);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      find('#po-copied').textContent = 'Скопируйте выделенный текст вручную.';
+    }
+  });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (sending || form.hidden) return;
+    notice.textContent = '';
+    support.hidden = true;
+    const data = {
+      name: fields.name.value.trim(),
+      phone: fields.phone.value.trim().replace(/\s+/g, ' '),
+      email: fields.email.value.trim(),
+      consent: fields.consent.checked,
+      consentVersion: 'deposit-v1',
+      website: fields.website.value,
+      ...context
+    };
+    if (!validate(data)) return;
+    if (!navigator.onLine) return failure('offline');
+    const url = endpoint();
+    if (!url || !window.crypto?.randomUUID) return failure('unavailable');
+
+    // Keep the exact request in memory only. No contact data in storage or links.
+    const serialized = JSON.stringify(data);
+    if (attempt?.serialized !== serialized) {
+      attempt = { serialized, requestId: crypto.randomUUID() };
+    }
+    busy(true);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    let status, result;
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        credentials: 'omit',
+        redirect: 'error',
+        referrerPolicy: 'origin',
+        cache: 'no-store',
+        signal: controller.signal,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, requestId: attempt.requestId })
+      });
+      status = response.status;
+      result = await response.json();
+    } catch {
+      // A timeout or malformed response does not tell us whether Telegram received it.
+    } finally {
+      clearTimeout(timeout);
+      busy(false);
+    }
+    if ((status === 200 || status === 201) && result?.ok === true && result.delivered === true &&
+        typeof result.id === 'string' && /^[0-9A-F]{10}$/.test(result.id)) {
+      success(result.id, result.duplicate === true);
+    } else {
+      failure(status === 429 ? 'rate_limit' : result?.error);
+    }
+  });
+
+  window.pmOffer = { open, close: () => dialog.close() };
+})();

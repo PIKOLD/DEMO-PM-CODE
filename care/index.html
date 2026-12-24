@@ -7,10 +7,8 @@
 <title>Pm Code — памятка после перманента</title>
 <meta name="description" content="Уход после перманентного макияжа, коррекция и запись в студию Pm Code.">
 <meta name="theme-color" content="#F6F3F0">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="../fonts/local.css">
+<meta name="referrer" content="no-referrer">
 <style>
 :root{
   --milk:#F6F3F0; --paper:#FFFFFF; --stone:#ECE6E1; --nude:#E4CBC0; --rose:#B0705F; --rose-d:#94594A;
@@ -199,20 +197,20 @@ footer a{color:var(--ink-2)}
     <h2>Связь <em>с мастером</em></h2>
     <div class="contact">
       <a id="waLink" href="https://wa.me/79119941205" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a>
-      <a href="https://t.me/pm_code" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l8-6"/></svg>Telegram</a>
-      <a href="tel:+79124262066"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Позвонить</a>
+      <a href="https://t.me/pm_code" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l8-6"/></svg>Канал студии</a>
+      <a href="https://n727890.yclients.com/company/686324/about" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Телефон студии</a>
     </div>
     <p class="sub" style="margin-top:18px">Понравился результат? Отзыв очень поможет студии.</p>
     <div class="review">
       <a href="https://2gis.ru/spb/firm/70000001060292491" target="_blank" rel="noopener">Отзыв в 2ГИС</a>
-      <a href="https://yandex.ru/maps/?text=Pm%20Code%20%D0%9F%D0%B0%D1%80%D1%84%D1%91%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2014" target="_blank" rel="noopener">Отзыв в Яндексе</a>
+      <a href="https://yandex.ru/maps/org/143456674502/reviews/" target="_blank" rel="noopener">Отзыв в Яндексе</a>
     </div>
   </section>
 
   <div class="draft">Черновик для обсуждения: сроки заживления и правила ухода — типовые, мастер поправит под методику студии.</div>
 
   <footer>
-    <span>Pm Code · Парфёновская ул., 14 к1, 2 этаж · ежедневно 09:00–22:00</span>
+    <span>Pm Code · Парфёновская ул., 14 к1, 2 этаж · ежедневно 10:00–20:00</span>
     <span><a href="../">Основной сайт</a> · <a href="https://n727890.yclients.com" target="_blank" rel="noopener">Онлайн-запись</a></span>
   </footer>
 </div>
@@ -243,7 +241,7 @@ footer a{color:var(--ink-2)}
         [4, 10, 'Шелушение', 'Появляется тонкая корочка. Не снимайте её — так пигмент ляжет ровно.'],
         [11, 28, 'Проявление цвета', 'После шелушения цвет может казаться бледным или неровным. Он проявится в течение нескольких недель.'],
         [CORR[0], CORR[1], 'Время коррекции', 'Кожа восстановилась. Запишитесь на коррекцию, чтобы закрепить цвет и форму.'],
-        [CORR[1] + 1, null, 'Готовый результат', 'Ухаживайте за кожей как обычно и защищайте брови от солнца. Через год они мягко светлеют и сохраняют чистый оттенок.'],
+        [CORR[1] + 1, null, 'Готовый результат', 'Ухаживайте за кожей как обычно и защищайте брови от солнца. Со временем оттенок может стать светлее.'],
       ],
       no: [], yes: [],
       faq: [
@@ -295,10 +293,15 @@ footer a{color:var(--ink-2)}
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem('pmcare') || '{}'); } catch (e) {}
   // комплекс: ?z=brows,lips,liner — на брелоке несколько зон, переключатель показывает только их
-  const zq = (qs.get('z') || '').split(',').filter(k => Z[k]);
-  let zl = zq.length >= 2 ? zq : (!zq.length && Array.isArray(saved.zl) && saved.zl.length >= 2 ? saved.zl.filter(k => Z[k]) : null);
-  let z = zq.length ? (zl && saved.z && zl.includes(saved.z) ? saved.z : zq[0]) : (Z[saved.z] && (!zl || zl.includes(saved.z)) ? saved.z : (zl ? zl[0] : 'brows'));
-  let d = /^\d{4}-\d{2}-\d{2}$/.test(qs.get('d') || '') ? qs.get('d') : (saved.d || '');
+  if (!saved || typeof saved !== 'object') saved = {};
+  const allowedZone = k => typeof k === 'string' && Object.hasOwn(Z,k);
+  const zq = [...new Set((qs.get('z') || '').split(',').filter(allowedZone))];
+  const prev = Array.isArray(saved.zl) ? [...new Set(saved.zl.filter(allowedZone))] : [];
+  let zl = zq.length >= 2 ? zq : (!zq.length && prev.length >= 2 ? prev : null);
+  let z = zq.length ? (zl && saved.z && zl.includes(saved.z) ? saved.z : zq[0]) : (allowedZone(saved.z) && (!zl || zl.includes(saved.z)) ? saved.z : (zl ? zl[0] : 'brows'));
+  const proposed = qs.has('d') ? qs.get('d') : (!zq.length || zq.includes(saved.z) ? saved.d : '');
+  const parsed = typeof proposed === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(proposed) ? new Date(proposed+'T00:00:00Z') : null;
+  let d = parsed && Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0,10) === proposed ? proposed : '';
 
   const $ = id => document.getElementById(id);
   const toDate = s => { const [y, m, dd] = s.split('-').map(Number); return new Date(y, m - 1, dd); };
@@ -389,7 +392,7 @@ footer a{color:var(--ink-2)}
     $('quote').hidden = z !== 'brows';
     $('icsBtn').hidden = $('calAlt').hidden = !D || day > CORR[1];
 
-    const msg = encodeURIComponent(`Здравствуйте! Вопрос по уходу после перманента: ${Zd.name}${D ? ', процедура ' + fmt(D) : ''}.`);
+    const msg = encodeURIComponent('Здравствуйте! У меня вопрос по уходу после процедуры в PM CODE.');
     $('waLink').href = $('waBar').href = `https://wa.me/${WA}?text=${msg}`;
   }
 

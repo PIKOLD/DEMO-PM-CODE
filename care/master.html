@@ -89,6 +89,7 @@ ol b{font-weight:700}
     if (on && chips.filter(x => x.getAttribute('aria-pressed') === 'true').length === 1) return; // хотя бы одна зона
     c.setAttribute('aria-pressed', !on); make();
   }));
+  d.addEventListener('input', make);
   d.addEventListener('change', make); nodate.addEventListener('change', make);
   document.getElementById('copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(out.textContent); ok.textContent = 'Скопировано — вставьте в NFC Tools'; }

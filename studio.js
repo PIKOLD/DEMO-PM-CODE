@@ -1,0 +1,12 @@
+// Публичные настройки. Секреты и ID получателей здесь не нужны.
+window.PM_CONFIG = {
+  endpoint: '',
+  phone: '',
+  telegram: '',
+  whatsapp: 'https://wa.me/79119941205',
+  vk: 'https://vk.me/pmcodespb',
+  about: 'https://n727890.yclients.com/company/686324/about',
+  address: 'Санкт-Петербург, Парфёновская ул., 14 к1, 2 этаж',
+  route: 'https://yandex.ru/maps/?rtext=~59.9006364%2C30.31271819&rtt=auto',
+  walk: 'https://yandex.ru/maps/?rtext=~59.9006364%2C30.31271819&rtt=pd'
+};

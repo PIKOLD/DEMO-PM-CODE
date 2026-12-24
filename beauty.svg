@@ -1,0 +1,12 @@
+<svg viewBox="0 0 840 500" xmlns="http://www.w3.org/2000/svg" width="840" height="500" role="img" aria-labelledby="title">
+<title id="title">PM CODE · BEAUTY депозит 5 000 ₽</title>
+<rect width="840" height="500" rx="32" fill="#964c37"/>
+<g fill="#fff4df">
+ <g font-family="Arial,sans-serif" font-size="23">
+  <text x="52" y="71" font-weight="bold" letter-spacing="4">PM · CODE</text>
+  <text x="786" y="71" text-anchor="end" font-size="18" letter-spacing="2">САНКТ-ПЕТЕРБУРГ</text>
+ </g>
+ <path d="M52 104H788" stroke="#f9dac5" opacity=".65" stroke-width="1.5"/>
+ <text x="49" y="267" font-family="Georgia,serif" font-size="65" letter-spacing="-2">BEAUTY <tspan font-style="italic">депозит</tspan></text>
+ <text x="42" y="427" font-size="163" letter-spacing="-5" font-family="Arial,sans-serif">5 000 <tspan font-size="128">₽</tspan></text>
+</g></svg>
