@@ -119,37 +119,6 @@ html:has(#pm-offer[open]) {
   margin-top: 1px;
   cursor: pointer;
 }
-#pm-offer details {
-  border: 0;
-  padding: 0;
-  margin: 0 0 6px;
-  background: none;
-  font-size: 14px;
-  color: var(--po-muted);
-}
-#pm-offer summary {
-  list-style: none;
-  display: flex;
-  gap: 9px;
-  min-height: 44px;
-  align-items: center;
-  color: var(--po-accent);
-  font: inherit;
-  font-weight: 500;
-  padding: 0 0 0 30px;
-}
-#pm-offer summary::-webkit-details-marker { display: none; }
-#pm-offer summary::after {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
-}
-#pm-offer details[open] summary::after { transform: translateY(2px) rotate(225deg); }
-#pm-offer details p { margin-bottom: 12px; }
-#pm-offer details a { white-space: nowrap; color: var(--po-accent); text-decoration: underline; }
 #pm-offer .po-action {
   display: flex;
   align-items: center;
@@ -190,7 +159,7 @@ html:has(#pm-offer[open]) {
   letter-spacing: -.015em;
   margin-bottom: 8px;
 }
-#pm-offer h3:focus { outline: 2px solid var(--po-accent); outline-offset: 4px; }
+#pm-offer h3:focus:not(:focus-visible) { outline: none; }
 #pm-offer .po-channels { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
 #pm-offer .po-channels .po-action { flex: 1 1 120px; }
 #pm-offer #po-unavailable .po-action { margin-top: 18px; }
@@ -239,15 +208,14 @@ html:has(#pm-offer[open]) {
 #pm-offer .po-backup a,#pm-offer .po-backup button{color:var(--terra);font:600 14px/1.3 var(--sans);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 #pm-offer .po-backup :is(a,button):hover{text-decoration:underline;text-underline-offset:4px}
 #pm-offer #po-saved:not(:empty){font-size:14px;user-select:all;white-space:normal}
-#pm-offer:has(#po-received:not([hidden])) .po-next-step{display:none}
+#pm-offer:has(#po-handoff:not([hidden])) .po-next-step{display:none}
 #pm-offer .po-bar{letter-spacing:.14em;text-transform:uppercase}
 #pm-offer .po-close{background:var(--paper);border:1px solid var(--line)}
 #pm-offer[open] #pm-offer-title{animation:card-in .65s var(--ease) both}
 @keyframes card-in{from{opacity:0;transform:translateY(10px) rotate(-2deg)}to{opacity:1;transform:none}}
 @media(min-width:800px){
   #pm-offer .po-right{min-height:260px;align-content:center}
-  #pm-offer:has(form:not([hidden])) .po-visual{position:sticky;top:110px;align-self:start;margin-top:45px}
-  #pm-offer:has(form:not([hidden])) .po-body{align-items:start}
+  #pm-offer .po-visual{position:sticky;top:80px;align-self:start;margin-top:28px}
 }
 @media(max-width:799px){
   #pm-offer{width:min(510px,100% - 30px)}
@@ -259,7 +227,7 @@ html:has(#pm-offer[open]) {
   #pm-offer h3{font-size:34px;margin-bottom:10px}
   #pm-offer #po-unavailable .po-action{margin-top:16px}
   #pm-offer form h3{font-size:30px}
-  #pm-offer:has(form:not([hidden])) #pm-offer-title{width:min(100%,230px)}
+  #pm-offer #pm-offer-title{width:min(100%, 43dvh, 370px)}
   #pm-offer form .po-intro{font-size:14px}
 }
 @media(max-width:599px){
@@ -277,3 +245,57 @@ html:has(#pm-offer[open]) {
 
 #pm-offer #po-book{display:flex;align-items:center;justify-content:center;color:var(--terra);min-height:48px;text-decoration:underline;text-underline-offset:4px;font-size:14px;font-weight:600}
 #pm-offer .po-close:focus-visible{outline:2px solid var(--po-accent);outline-offset:2px}
+
+/* Форма первого визита. Одно окно для карточки, заявки и выбора чата. */
+#pm-offer .po-demo-note{display:flex;align-items:center;justify-content:space-between;color:var(--po-muted);font-size:13px;margin:-4px 0 2px;gap:8px;line-height:1.35}
+#pm-offer #po-example,#pm-offer #po-edit,#pm-offer #po-show-terms{color:var(--terra);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#pm-offer #po-example{min-height:40px;white-space:nowrap}
+#pm-offer form h3{margin:0 0 6px}
+#pm-offer .po-field{display:block;position:relative;margin:0 0 9px}
+#pm-offer .po-field>span:first-child{position:absolute;left:17px;top:4px;font-size:11px;color:var(--po-muted);font-weight:600;pointer-events:none}
+#pm-offer .po-field:has(input:placeholder-shown:not(:focus))>span:first-child{opacity:0}
+#pm-offer .po-field input{background:#fffdfb;padding:19px 16px 5px;border-color:#cfbfb6;box-sizing:border-box;height:49px;margin:0;border-radius:12px;font:500 16px/1.3 var(--sans);color:var(--ink)}
+#pm-offer .po-field input:placeholder-shown:not(:focus){padding:9px 16px}
+#pm-offer .po-field input::placeholder{color:#70635d;font-size:15px}
+#pm-offer .po-field input:focus::placeholder{opacity:0}
+#pm-offer .po-field input[type=tel]:focus::placeholder{opacity:.74}
+#pm-offer .po-consent{gap:10px;min-height:42px;margin:12px 0 10px;font-size:13px;line-height:1.5}
+#pm-offer .po-consent label{cursor:pointer}
+#pm-offer #po-show-terms{line-height:1.4}
+#pm-offer #po-privacy{font-size:13px;color:var(--po-muted);padding:2px 0 10px 29px}
+#pm-offer #po-privacy p{margin:0 0 10px}
+#pm-offer #po-privacy a{color:var(--terra);text-decoration:underline}
+#pm-offer #po-consent-error:not(:empty){margin:-4px 0 12px 29px}
+#pm-offer #po-handoff .po-mark{display:block;width:22px;height:22px;flex:none}
+#pm-offer .po-channels .po-action{gap:7px;font-size:15px;padding-inline:10px}
+#pm-offer #po-edit{display:block;width:100%;min-height:44px;text-align:center;font-weight:500;font-size:14px}
+#pm-offer #po-draft{font-size:14px;line-height:1.44}
+#pm-offer #po-help{font-size:13.5px}
+#pm-offer #po-copy{font-weight:600}
+#pm-offer #po-demo-next h3,#pm-offer #po-received h3{outline:none}
+#pm-offer .po-intro{margin-bottom:16px}
+@media(max-width:799px){
+  #pm-offer .po-panel{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+  #pm-offer .po-body{gap:16px}
+  #pm-offer:has(form:not([hidden])) .po-bar{padding:6px 0 9px}
+  #pm-offer #pm-offer-terms{margin-top:12px;font-size:13px;text-wrap:balance}
+  #pm-offer .po-bar{z-index:5}
+  #pm-offer .po-next-step{margin-top:7px;padding-top:3px;border-top:none;margin-bottom:-3px}
+  #pm-offer form h3{font-size:32px;margin:0;text-align:center}
+  #pm-offer .po-demo-note{margin:0}
+  #pm-offer .po-consent{margin:10px 0 8px}
+  #pm-offer .po-field input{height:47px}
+  #pm-offer .po-intro{margin:6px 0 14px;text-align:center}
+}
+@media(max-width:364px),(max-width:799px) and (max-height:719px){
+  #pm-offer .po-panel{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  #pm-offer #pm-offer-title{width:min(100%,max(180px,36dvh))}
+  #pm-offer .po-body{gap:11px}
+  #pm-offer #pm-offer-terms{margin-top:8px;font-size:12.5px}
+  #pm-offer form h3{font-size:29px}
+  #pm-offer .po-field{margin-bottom:7px}
+  #pm-offer .po-consent{margin:8px 0 4px;font-size:12.5px}
+  #pm-offer .po-next-step{margin-top:2px}
+  #pm-offer .po-demo-note{font-size:12px}
+  #pm-offer .po-channels .po-action{font-size:14px}
+}

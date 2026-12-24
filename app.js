@@ -760,7 +760,7 @@
       welcomeTimer=setTimeout(schedule,Math.ceil(Math.max(left,grace)));
       return;
     }
-    if(touching||openDialog()||pendingBack||document.activeElement?.matches('input,textarea,select,[contenteditable="true"],iframe'))return;
+    if(touching||$('dialog[open]')||pendingBack||document.activeElement?.matches('input,textarea,select,[contenteditable="true"],iframe'))return;
     deposit('welcome');
   }
   for(const ev of ['visibilitychange','focusout'])document.addEventListener(ev,()=>schedule(),{passive:true});

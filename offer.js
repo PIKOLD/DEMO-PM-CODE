@@ -9,7 +9,7 @@
   dialog.innerHTML = `
     <div class="po-panel">
       <div class="po-bar">
-        <span>Для новых клиентов</span>
+        <span>Первый визит в PM CODE</span>
         <button class="po-close" type="button" aria-label="Закрыть" autofocus>
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
             <path d="M5 5 19 19 M19 5 5 19" stroke="currentColor" stroke-width="1.5"/>
@@ -38,52 +38,62 @@
             <button id="po-retry" type="button" hidden>Проверить подключение</button>
           </div>
           <form method="dialog" novalidate hidden>
-            <h3>Заявка <em>на&nbsp;карту</em></h3>
-            <p class="po-intro">Оставьте контакты. После отправки выберите мессенджер для получения предложения.</p>
-        <label class="po-field">Имя
-              <input type="text" name="name" autocomplete="given-name" maxlength="80" required
+            <h3>Получите <em>карту</em></h3>
+            <p class="po-intro">Оставьте контакты и выберите, где получить карту.</p>
+            <div class="po-demo-note" hidden><span>Демо без отправки</span><button type="button" id="po-example">Заполнить пример</button></div>
+            <label class="po-field"><span>Ваше имя</span>
+              <input type="text" name="name" placeholder="Ваше имя" autocomplete="given-name" maxlength="80" required
                 aria-describedby="po-name-error" enterkeyhint="next">
               <span class="po-error" id="po-name-error"></span>
             </label>
-            <label class="po-field">Телефон
+            <label class="po-field"><span>Телефон</span>
               <input type="tel" name="phone" autocomplete="tel" maxlength="32" required
                 aria-describedby="po-phone-error" enterkeyhint="next" placeholder="+7 (___) ___-__-__">
               <span class="po-error" id="po-phone-error"></span>
             </label>
-            <label class="po-field">Электронная почта
-              <input type="email" name="email" autocomplete="email" maxlength="254" required
+            <label class="po-field"><span>Электронная почта</span>
+              <input type="email" name="email" placeholder="Электронная почта" autocomplete="email" maxlength="254" required
                 aria-describedby="po-email-error" enterkeyhint="done" autocapitalize="none" spellcheck="false">
               <span class="po-error" id="po-email-error"></span>
             </label>
             <input name="website" type="text" autocomplete="off" tabindex="-1" hidden>
-            <label class="po-consent">
-              <input type="checkbox" name="consent" required aria-describedby="po-consent-error">
-              <span>Даю согласие студии PM CODE на обработку персональных данных для ответа на заявку</span>
-            </label>
+            <div class="po-consent">
+              <input type="checkbox" id="po-agree" name="consent" required aria-describedby="po-consent-error">
+              <div><label for="po-agree">Даю согласие на обработку персональных данных.</label> <button id="po-show-terms" type="button" aria-controls="po-privacy" aria-expanded="false">Условия</button></div>
+            </div>
             <span class="po-error" id="po-consent-error"></span>
-            <details>
-              <summary>Условия обработки данных</summary>
+            <div id="po-privacy" hidden>
+              <p id="po-demo-terms" hidden>Это демонстрация. Используйте пример. Сайт проверит поля в браузере, не отправит контакты и очистит их при закрытии окна. Сообщение в чат вы отправляете самостоятельно.</p>
+              <div class="po-live-terms">
               <p>Я разрешаю студии PM CODE получить и использовать моё имя, телефон и электронную почту, чтобы связаться со мной по поводу депозита. Заявка поступит в закрытый Telegram-чат студии.</p>
               <p>Вместе с заявкой передаются выбранные услуга и мастер, источник перехода и рекламные метки, если они есть. Для отчётов и защиты от повторных заявок сервер хранит технические данные и контекст заявки до 90 дней.</p>
               <p>Чтобы отозвать согласие или попросить удалить данные, <a class="po-studio" target="_blank" rel="noopener noreferrer">свяжитесь со студией</a><span class="po-revoke" hidden> по телефону <a class="po-phone"></a></span>.</p>
-            </details>
+              </div>
+            </div>
             <p class="po-notice" role="alert"></p>
             <a class="po-studio po-support" target="_blank" rel="noopener noreferrer" hidden>Связаться со студией</a>
-            <button type="submit" class="po-action">Отправить заявку</button>
+            <button type="submit" class="po-action">Получить карту <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
           </form>
-          <div id="po-received" hidden>
-            <h3 tabindex="-1">Заявка доставлена</h3>
-            <p id="po-next">Чтобы получить предложение, выберите мессенджер и отправьте готовое сообщение в чат студии.</p>
+          <div id="po-handoff" hidden>
+            <div id="po-received" hidden>
+              <h3 tabindex="-1">Заявка доставлена</h3>
+              <p id="po-next">Выберите мессенджер и отправьте готовое сообщение в чат студии.</p>
+            </div>
+            <div id="po-demo-next" hidden>
+              <h3 tabindex="-1">Куда прислать <em>карту?</em></h3>
+              <p>Демо · заявка не отправлена. Чтобы получить карту, отправьте сообщение в&nbsp;чат студии.</p>
+            </div>
             <div class="po-channels">
-              <a class="po-action" id="po-telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
-              <a class="po-action" id="po-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="po-action" id="po-whatsapp" target="_blank" rel="noopener noreferrer"><svg class="po-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4.5 17a9 9 0 1 1 3.3 3L3 21z"/><path fill="currentColor" stroke="none" d="M8 7c-.8.3-1.2 1.5-1 2.5.5 3 4.3 7.2 8 7.2 1.3 0 2.1-1.3 2.1-2.1 0-.4-2.2-1.6-2.7-1.5-.4 0-.9 1.1-1.3 1.1-.8 0-3.5-2.1-3.6-3.3 0-.6 1.2-1.1 1-1.6L9.4 7z"/></svg>WhatsApp</a>
+              <a class="po-action" id="po-telegram" target="_blank" rel="noopener noreferrer"><svg class="po-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 11.1 20.4 4c1-.4 1.9 0 1.5 1.7L19 19.1c-.2 1.1-.9 1.4-1.8.8l-6-4.5c-.6-.4-.5-1 .1-1.5l6.2-5.6c.4-.5 0-.7-.6-.3l-8.3 5.3c-.7.5-1.2.5-1.9.3L2 12.2c-.6-.2-.6-.8 0-1.1Z"/></svg>Telegram</a>
               <a class="po-action po-studio" target="_blank" rel="noopener noreferrer" hidden>Контакты студии</a>
             </div>
-            <p id="po-help" hidden>Прямой чат студии в Telegram пока не подтверждён. Выберите его вручную в приложении.</p>
+            <p id="po-help" hidden>В Telegram выберите чат студии вручную. В WhatsApp откроется диалог с PM CODE.</p>
             <p id="po-draft"></p>
             <button type="button" id="po-copy">Скопировать текст</button>
             <p id="po-copied" role="status"></p>
             <a id="po-book" target="_blank" rel="noopener noreferrer" hidden>Посмотреть свободное время</a>
+            <button type="button" id="po-edit" hidden>Вернуться к форме</button>
           </div>
           <div class="po-next-step">
             <button class="po-later" type="button">Позже</button>
@@ -106,7 +116,54 @@
   const checking = find('#po-check');
   const retry = find('#po-retry');
   const draft = find('#po-draft');
-  const originalButtonText = submit.textContent;
+  const handoff = find('#po-handoff');
+  const demoNext = find('#po-demo-next');
+  const preview = window.PM_CONFIG?.previewOffer === true && !window.PM_CONFIG?.endpoint;
+  const originalButtonText = preview ? 'Выбрать мессенджер' : 'Получить карту';
+  const terms = find('#po-privacy');
+  const termsToggle = find('#po-show-terms');
+  function explain(show) {
+    terms.hidden = !show;
+    termsToggle.setAttribute('aria-expanded', String(show));
+    termsToggle.textContent = show ? 'Скрыть' : 'Условия';
+  }
+  termsToggle.onclick = () => explain(terms.hidden);
+  if (preview) {
+    form.autocomplete='off';
+    for (const key of ['name','phone','email'])fields[key].autocomplete='off';
+    find('.po-intro').hidden = true;
+    find('.po-demo-note').hidden = false;
+    find('#po-demo-terms').hidden = false;
+    find('.po-live-terms').hidden = true;
+    find('#po-example').onclick = () => {
+      fields.name.value = 'Анна';
+      fields.phone.value = '+7 (000) 000-00-00';
+      fields.email.value = 'anna@example.com';
+      for (const key of ['name','phone','email'])fieldError(key,'');
+      fields.consent.checked = false;
+      fields.consent.focus({preventScroll:true});
+      notice.textContent = '';
+    };
+    function clearPreview() {
+      form.reset();
+      notice.textContent = '';
+      for(const key of ['name','phone','email','consent']) fieldError(key,'');
+      explain(false);
+      handoff.hidden = true;
+      demoNext.hidden = true;
+      form.hidden = false;
+      submit.textContent = originalButtonText;
+    }
+    dialog.addEventListener('close', () => { if (!dialog.open) clearPreview(); });
+    addEventListener('pagehide', clearPreview);
+    find('#po-edit').onclick = () => {
+      handoff.hidden = true;
+      demoNext.hidden = true;
+      form.hidden = false;
+      dialog.scrollTop = 0;
+      fields.name.focus({preventScroll:true});
+    };
+  }
   let context = {};
   let sending = false;
   let attempt = null;
@@ -169,6 +226,11 @@
   find('.po-later').addEventListener('click', () => dialog.close());
   async function checkAvailability() {
     readiness?.abort();
+    if (preview) {
+      checking.hidden = unavailable.hidden = handoff.hidden = true;
+      form.hidden = false;
+      return;
+    }
     const url = endpoint();
     const controller = readiness = new AbortController();
     form.hidden = true;
@@ -222,7 +284,7 @@
       find('#po-copied').textContent = '';
       find('#po-help').hidden = true;
       draft.textContent = '';
-      find('#po-telegram').textContent = 'Telegram';
+      handoff.hidden = true;
       find('#po-next').textContent = 'Выберите мессенджер и отправьте готовое сообщение в чат студии.';
       for (const link of dialog.querySelectorAll('#po-telegram,#po-whatsapp'))link.removeAttribute('href');
       form.reset();
@@ -269,7 +331,7 @@
     name: 'Укажите имя, используя не менее двух букв.',
     phone: 'Проверьте номер. Нужно от 10 до 15 цифр.',
     email: 'Укажите адрес почты с символом @ и доменом.',
-    consent: 'Чтобы отправить заявку, подтвердите согласие.'
+    consent: 'Подтвердите согласие, чтобы продолжить.'
   };
 
   function fieldError(key, message) {
@@ -332,20 +394,33 @@
   function success(id, duplicate) {
     attempt = null;
     form.reset();
+    showChannels(id, duplicate);
+  }
+
+  // В демо здесь нет отправки, номера заявки или сообщения о получении.
+  // На рабочем сайте этот шаг открывается только после подтверждения сервера.
+  function showChannels(id, duplicate) {
     form.hidden = true;
-    received.hidden = false;
-    const heading = find('#po-received h3');
+    handoff.hidden = false;
+    received.hidden = preview;
+    demoNext.hidden = !preview;
+    find('#po-edit').hidden = !preview;
+    find('#po-help').hidden = true;
+    find('#po-copied').textContent='';
+    const heading = find(preview?'#po-demo-next h3':'#po-received h3');
     const service = window.PM_CATALOG?.services.find(s=>s.title===context.service);
     const person = window.PM_CATALOG?.masters.find(m=>m.name===context.master);
     const schedule = service?.online ? (service.links[person?.id] || service.booking) : (!context.service ? person?.booking || window.PM_CATALOG?.booking : '');
     find('#po-book').hidden = !schedule;
     if (schedule) find('#po-book').href = schedule;
-    heading.textContent = duplicate ? 'Заявка уже у студии' : 'Заявка доставлена';
-    draft.textContent = 'Здравствуйте! Хочу получить BEAUTY депозит 5 000 ₽. Заявка №' + id + '.';
+    if (!preview) heading.textContent = duplicate ? 'Заявка уже у студии' : 'Заявка доставлена';
+    draft.textContent = manualText + (preview ? '' : ' Заявка №' + id + '.');
     for (const medium of ['telegram', 'whatsapp']) {
       const link = find('#po-' + medium);
       const target = window.PM_CONFIG?.[medium];
       link.hidden = true;
+      link.removeAttribute('href');
+      link.removeAttribute('aria-label');
       if (!target) continue;
       try {
         const url = new URL(target);
@@ -367,11 +442,11 @@
     if (telegram.hidden) {
       telegram.href = 'https://t.me/share/url?url=' + encodeURIComponent(studio) +
         '&text=' + encodeURIComponent(draft.textContent);
-      telegram.textContent = 'Поделиться в Telegram';
+      telegram.setAttribute('aria-label','Выбрать чат в Telegram');
       telegram.hidden = false;
       find('#po-help').hidden = false;
     }
-    find('#po-received .po-studio').hidden = !find('#po-whatsapp').hidden;
+    find('#po-handoff .po-studio').hidden = !find('#po-whatsapp').hidden;
     if (dialog.open) {
       dialog.scrollTop = 0;
       heading.focus({ preventScroll: true });
@@ -407,6 +482,11 @@
     };
     if (!validate(data)) return;
     if (!navigator.onLine) return failure('offline');
+    if (preview) {
+      // Даже технически тестовые данные не доходят до запроса к серверу.
+      if (!data.website) showChannels();
+      return;
+    }
     const url = endpoint();
     if (!url || !window.crypto?.randomUUID) return failure('unavailable');
 
