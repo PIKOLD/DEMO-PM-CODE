@@ -33,13 +33,13 @@ window.pmViewTime=(()=>{
   return ()=>elapsed+(visibleFrom===null?0:performance.now()-visibleFrom);
 })();
 </script>
-<link rel="preload" as="style" href="style.css?v=pm24f">
+<link rel="preload" as="style" href="style.css?v=pm24g">
 <link rel="icon" type="image/svg+xml" href="pm.svg">
-<script src="studio.js?v=pm24f" defer fetchpriority="high"></script>
+<script src="studio.js?v=pm24g" defer fetchpriority="high"></script>
 <script src="catalog.js?v=pm24" defer fetchpriority="high"></script>
 <script src="specials.js?v=pm24" defer fetchpriority="high"></script>
-<script src="offer.js?v=pm24f" defer fetchpriority="high"></script>
-<script src="app.js?v=pm24f" defer fetchpriority="high"></script>
+<script src="offer.js?v=pm24g" defer fetchpriority="high"></script>
+<script src="app.js?v=pm24g" defer fetchpriority="high"></script>
 <link rel="preload" href="fonts/pm-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pm-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/pm.css?v=pm24b">
@@ -366,8 +366,8 @@ section{padding:clamp(72px,10vw,128px) 0}
   .brow path{stroke-dashoffset:0}
 }
 </style>
-<link rel="stylesheet" href="style.css?v=pm24f">
-<link rel="stylesheet" href="offer.css?v=pm24f" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=pm24g">
+<link rel="stylesheet" href="offer.css?v=pm24g" media="print" onload="this.media='all'">
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="sprites">
@@ -405,6 +405,10 @@ section{padding:clamp(72px,10vw,128px) 0}
 <dialog class="mnav" id="menu" aria-label="Меню PM CODE">
   <div class="menu-head"><a class="logo" href="#top"><b>PM<span>·</span>CODE</b><small>studio</small></a>
     <button class="icon" data-close aria-label="Закрыть меню"><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button>
+  </div>
+  <div class="menu-actions">
+    <button type="button" data-go="ask">Написать в студию <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
+    <button type="button" data-service="consult" data-source="menu">Консультация <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
   </div>
   <nav aria-label="Мобильное меню">
     <a href="#services">Услуги и цены</a>
@@ -495,7 +499,7 @@ section{padding:clamp(72px,10vw,128px) 0}
     <div>
       <div class="availability"><span class="status rv" id="status"><i></i><span>Ежедневно 10:00–20:00</span></span><button class="return-mobile link rv" data-go="repeat">Уже были у нас? <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button></div>
       <h1 class="rv d1">Перманент с&nbsp;<em>натуральным эффектом</em></h1>
-      <p class="lead rv d2">Брови, губы и&nbsp;межресничка, которые выглядят как свои. <a href="#fix">Исправляем старый перманент</a> по&nbsp;авторской методике PM&nbsp;CODE.</p>
+      <p class="lead rv d2"><button class="area-name" type="button" data-go="browPrices">Брови</button>, <button class="area-name" type="button" data-service="lips" data-source="hero">губы</button> и&nbsp;<button class="area-name" type="button" data-service="eyes" data-source="hero">межресничка</button>, которые выглядят как свои. <a href="#fix">Исправляем старый перманент</a> по&nbsp;авторской методике PM&nbsp;CODE.</p>
       <a class="proof rv d2" href="#natural"><i aria-hidden="true">1&nbsp;год</i><span>Посмотреть, как изменились брови</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       <a class="place rv d2" data-go="route" href="#contacts"><svg class="ico" aria-hidden="true"><use href="#pin"/></svg><span><span class="city-long">Санкт-Петербург</span><span class="city-short">СПб</span> · Парфёновская, 14&nbsp;к1<span class="floor"> · 2&nbsp;этаж</span></span><span class="place-route">Маршрут</span></a>
       <div class="ctas rv d3">
@@ -608,13 +612,13 @@ section{padding:clamp(72px,10vw,128px) 0}
 <section id="services">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow rv">Прайс</span><h2 class="rv d1" style="margin-top:14px">Услуги <em>и цены</em></h2></div>
+      <h2 class="rv d1">Услуги <em>и цены</em></h2>
       <div class="rv d2 price-tools"><button class="link" data-go="quiz">Помочь с выбором <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button><a class="link" href="#calc">Посчитать несколько зон <svg class="ico" aria-hidden="true"><use href="#down"/></svg></a></div>
     </div>
     <div class="price-masters rv" role="group" aria-label="Выбор мастера" id="by-master"></div>
-    <div class="tabs rv" role="group" aria-label="Категории услуг" id="groups"></div>
     <div class="svc">
-      <div>
+      <div class="price-column">
+        <div class="price-book" role="group" aria-label="Направления и цены" id="groups"></div>
         <div id="price-list" class="panel on">
           <p>Все услуги, цены и свободное время есть и в <a href="https://n727890.yclients.com/" target="_blank" rel="noopener">онлайн-записи</a>.</p>
         </div>

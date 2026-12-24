@@ -135,7 +135,7 @@
     dismiss();
     if(location.hash!=='#'+id || modal)history[replace||modal?'replaceState':'pushState'](null,'','#'+id);
     if(target!==document.body){
-      target.tabIndex=-1;
+      if(!target.matches('button,a[href],input,select,textarea'))target.tabIndex=-1;
       target.focus({preventScroll:true});
       target.scrollIntoView({block:'start'});
     }else scrollTo(0,0);
@@ -159,7 +159,7 @@
     $('[data-back]').hidden=!stack.length;
     panel.scrollTop=last.scroll;last.focus?.focus({preventScroll:true});
   };
-  let selected=null, group='pm', master='', previousGroup='pm';
+  let selected=null, group='', master='', previousGroup='pm';
   function remember(s,m,source) {
     selected = { service:s?.title || '', master:m && m!=='studio' ? person(m).name : '', source };
   }
@@ -195,24 +195,83 @@
     else {img.onload=display;img.src='img/'+key+'.jpg';}
   }
   const btnFilter=(type,id,active,label)=>'<button class="tab" data-'+type+'="'+id+'" aria-pressed="'+(id===active)+'">'+html(label)+'</button>';
+  const chapterPhotos={
+    pm:['brows','lips','liner'], correction:['brows','lips','liner'],
+    removal:['rm'], brow:['tint','lam'], combo:['brows','liner','lips','tint','lam'], other:['tattoo']
+  };
+  const descriptionsByGroup={
+    pm:'Брови, губы и межресничка',
+    correction:'Форма и цвет',
+    removal:'Лазер и ремувер',
+    brow:'Окрашивание, ламинирование',
+    combo:'Брови, веки и губы у Яны',
+    other:'Пилинг за визит или курс'
+  };
+  const chapterTitle=(id,title)=>({
+    pm:'Перманентный макияж',removal:'Удаление перманента',
+    other:master?'Карбоновый пилинг':'Пилинг и мини-тату'
+  }[id]||title);
+  function priceRange(items){
+    const sums=items.flatMap(s=>Object.keys(s.prices).filter(id=>!master||id===master)
+      .map(id=>s.prices[id])).filter(n=>Number.isFinite(n));
+    if(!sums.length)return 'По запросу';
+    if(items[0].group==='combo')return money(unit('combo3'));
+    return (new Set(sums).size>1?'от ':'')+money(Math.min(...sums));
+  }
+
+  function chapterCaption(id,items){
+    if(id==='all')return new Intl.NumberFormat('ru-RU').format(items.length)+' '+({one:'услуга',few:'услуги',many:'услуг'}[new Intl.PluralRules('ru').select(items.length)]||'услуг');
+    return descriptionsByGroup[id];
+  }
+  function examplePhotos(key){
+    if(key==='other'&&master)return [];
+    const cats=key==='combo'&&master?chapterPhotos.pm:chapterPhotos[key]||[];
+    const ordered=[];
+    for(const cat of cats) {
+      const first=allShots.find(s=>s.cat===cat);
+      if(first)ordered.push(first);
+    }
+    return ordered.concat(allShots.filter(s=>cats.includes(s.cat)&&!ordered.includes(s)));
+  }
+  function chapterActions(key) {
+    const examples=examplePhotos(key);
+    const labels={combo:'Работы по зонам',correction:'Результаты перманента',other:'Примеры мини-тату',removal:'Примеры удаления'};
+    const photos=examples.length?'<button type="button" class="chapter-gallery" data-examples="'+key+'"><span class="chapter-samples" aria-hidden="true">'+
+      examples.slice(0,3).map(o=>'<img src="'+thumbnail(o.src)+'" width="44" height="44" alt="" loading="lazy">').join('')+
+      '</span><span>'+html(labels[key]||'Смотреть работы')+'</span>'+icon()+'</button>':'';
+    let action='';
+    if(key==='correction'||key==='removal')action=link('data-go="photo"','Оценка по фото');
+    else if(key==='combo')action=link('data-go="calc"','Посчитать зоны');
+    else if(key==='other'&&!photos)action=link('data-go="ask"','Спросить о пилинге');
+    return photos||action?'<div class="chapter-links">'+photos+action+'</div>':'';
+  }
   function renderPrices(){
     const relevant=services.filter(s=>onFile(s,master));
     const options=groups.filter(g=>relevant.some(s=>s.group===g.id));
-    if(!options.some(g=>g.id===group) && group!=='all')group=master?'all':options[0].id;
-    const filters=master?[{id:'all',title:'Все услуги'},...options]:options;
+    if(group&&!options.some(g=>g.id===group)&&group!=='all')group=master?'all':'';
+    const filters=master?[{id:'all',title:'Все услуги мастера'},...options]:options;
     $('#by-master').innerHTML=btnFilter('specialist','',''+master,'Все мастера')+named.map(m=>
       '<button class="tab" data-specialist="'+m.id+'" aria-pressed="'+(master===m.id)+'">'+html(m.name)+'<small>'+html(roles[m.id]||m.role)+'</small></button>').join('');
-    const shortTitles={all:'Все',other:master?'Пилинг':'Пилинг и тату'};
-    $('#groups').innerHTML=filters.map(g=>{
-      if(!shortTitles[g.id])return btnFilter('group',g.id,group,g.title);
-      return '<button class="tab" data-group="'+g.id+'" aria-pressed="'+(g.id===group)+'" aria-label="'+html(g.title)+'"><span class="regular-title">'+html(g.title)+'</span><span class="short-title">'+shortTitles[g.id]+'</span></button>';
+    const list=$('#price-list');
+    const book=$('#groups');
+    book.innerHTML=filters.map(g=>{
+      const items=g.id==='all'?relevant:relevant.filter(s=>s.group===g.id);
+      const active=g.id===group;
+      const caption=chapterCaption(g.id,items);
+      const cost=g.id==='all'?'':priceRange(items);
+      const title=chapterTitle(g.id,g.title);
+      return '<div class="chapter"><h3><button type="button" class="chapter-title" id="chapter-'+g.id+'" data-group="'+g.id+'" aria-expanded="'+active+'" aria-controls="chapter-body-'+g.id+'">'+
+        '<span class="chapter-name">'+html(title)+'</span><span class="chapter-info"><span>'+html(caption)+'</span>'+
+        (cost?'<span class="chapter-range">'+cost+'</span>':'')+'</span><i aria-hidden="true"></i></button></h3>'+
+        '<div id="chapter-body-'+g.id+'" aria-labelledby="chapter-'+g.id+'" role="region"'+(active?'':' hidden')+'></div></div>';
     }).join('');
+    const slot=$('#chapter-body-'+(group||filters[0].id));
+    slot.append(list);
     const rows=relevant.filter(s=>group==='all'||s.group===group).flatMap(s=>
       Object.keys(s.prices).filter(id=>!master||master===id).map(id=>({s,id})));
-    const list=$('#price-list');
     let prev,prevService;
-    list.innerHTML=rows.map(({s,id})=>{
-      const head=group==='all' && prev!==s.group?'<h3>'+html(groups.find(g=>g.id===s.group).title)+'</h3>':'';
+    list.innerHTML=(group&&group!=='all'?chapterActions(group):'')+rows.map(({s,id})=>{
+      const head=group==='all' && prev!==s.group?'<h4 class="chapter-sub">'+html(chapterTitle(s.group,groups.find(g=>g.id===s.group).title))+'</h4>'+chapterActions(s.group):'';
       prev=s.group;
       const shared=!master&&Object.keys(s.prices).length>1;
       const title=shared?availableName(id):s.title;
@@ -226,25 +285,41 @@
       return head+stem+'<div class="row'+(shared?' shared':'')+'"><button class="n" '+data+' aria-label="'+html(s.title)+' · '+html(availableName(id))+'"><b>'+html(title)+'</b><small>'+html(label)+'</small></button>'+
         '<div class="row-end"><button class="p" '+data+' aria-label="'+html(s.title)+' · '+price+' · '+html(availableName(id))+'">'+price+'</button>'+action+'</div></div>';
     }).join('');
-    // Оставляем контейнер в потоке. Возврат из display:none сдвигает прокрутку на высоту прайса.
-    if(!motionOff&&!reduce.matches)list.animate?.(
-      [{opacity:.45,transform:'translateY(7px)'},{opacity:1,transform:'none'}],
-      {duration:350,easing:'cubic-bezier(.2,.7,.2,1)'});
-
+    if(group&&!motionOff&&!reduce.matches)list.animate?.(
+      [{opacity:.4,transform:'translateY(-6px)'},{opacity:1,transform:'translateY(0)'}],
+      {duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});
     const bookingLink=$('#master-book');
     bookingLink.href=master?person(master).booking:booking;
     bookingLink.textContent=master?'Записаться к мастеру':'Записаться онлайн';
-    swapPhoto(...pricePhotos[group==='all'?rows[0].s.group:group]);
+    const visual=group&&group!=='all'?group:master==='anna'?'brow':'pm';
+    const key=visual==='other'&&master?(master==='anna'?'lam-2':'portrait'):pricePhotos[visual][0];
+    const cat=visual==='other'&&master?(master==='anna'?'lam':'all'):pricePhotos[visual][1];
+    swapPhoto(key,cat);
+    const action=$('.svc-photo button');
+    if(group&&group!=='all'&&examplePhotos(group).length)action.dataset.examples=group;
+    else delete action.dataset.examples;
   }
   function prices(g,m='',scroll=true){
     master=m;
     group=g==='all'&&!m?previousGroup:g;
-    if(group!=='all')previousGroup=group;
+    if(group)track('price');
+    if(group&&group!=='all')previousGroup=group;
     remember(null,m,'price');
     renderPrices();
-    if(scroll)jump('services');
+    if(scroll){
+      jump(group&&group!=='all'?'chapter-'+group:'services');
+    }
   }
-
+  function toggleChapter(id){
+    skipWelcome();
+    const expanded=group!==id;
+    prices(expanded?id:'',master,false);
+    const button=$('#chapter-'+id);
+    button.focus({preventScroll:true});
+    const pos=button.getBoundingClientRect();
+    if(pos.top<top.offsetHeight||pos.top>innerHeight*.34)
+      button.scrollIntoView({block:'start',behavior:motionOff||reduce.matches?'instant':'smooth'});
+  }
   const forWorks={
     powder:'brows',hair:'brows',lips:'lips',eyes:'liner',laser:'rm',remover:'rm',repair:'rm',
     'fix-brows':'brows','fix-eyes':'liner','fix-lips':'lips','brow-tint':'tint',
@@ -355,6 +430,7 @@
       [{transform:'translateY(6px)',opacity:.65},{transform:'none',opacity:1}],
       {duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});
     $('#lines').innerHTML=ids.map(id=>`<li><span>${title[id]}</span><span>${money(unit(id))}</span></li>`).join('');
+    if(allThree&&!$('#combo').classList.contains('on'))track('bundle');
     $('#combo').classList.toggle('on',allThree);
     $('#combo').innerHTML=allThree?`Брови, веки и губы<b>Экономия ${money(saving())}</b><span class="save">По отдельности — ${money(sum)}</span>`:'';
     const corrections=ids.map(id=>unit(areaFix[id]));
@@ -554,7 +630,18 @@
     $('#large').alt=s.alt;
     $('.viewer-nav span').textContent=s.title+(light.length>1?' · '+(index+1)+' / '+light.length:'');
     $$('[data-step]').forEach(b=>b.hidden=light.length<2);
-    priceAction($('#viewer-price'),s.cat,s.price);
+    const priceButton=$('#viewer-price');
+    if(light!==album&&light!==removalShots){
+      const previous=galleryOrigin;
+      galleryOrigin=null;
+      if(group==='correction'&&['brows','lips','liner'].includes(s.cat)){
+        galleryOrigin={album:s.cat,id:s.cat==='liner'?'fix-eyes':'fix-'+s.cat,master:'yana'};
+      }else if(group==='combo'){
+        galleryOrigin={album:s.cat,id:['lam','tint'].includes(s.cat)?'combo-lash':'combo3',master:['lam','tint'].includes(s.cat)?'studio':'yana'};
+      }
+      priceAction(priceButton,s.cat,s.price);
+      galleryOrigin=previous;
+    }else priceAction(priceButton,s.cat,s.price);
     if(light===removalShots){
       const button=$('#viewer-price');
       delete button.dataset.service;delete button.dataset.person;
@@ -615,7 +702,7 @@
     const pickFirst=offer.querySelector('.po-pick');
     if(pickFirst){
       pickFirst.hidden=!!previous||source==='calculator';
-      pickFirst.onclick=()=>quiz();
+      pickFirst.onclick=()=>{track('card_quiz');quiz();};
     }
     later.textContent=previous?'Вернуться к услуге':'Позже';
     later.onclick=previous ? ()=>{
@@ -678,16 +765,22 @@
     if(d.offer){event.preventDefault();return deposit(d.offer);}
     if(d.specialist!==undefined){
       const m=d.specialist;
-      const g=m?(group!=='all'&&services.some(s=>s.group===group&&onFile(s,m))?group:'all'):group==='all'?previousGroup:group;
+      const g=m?(group&&group!=='all'&&services.some(s=>s.group===group&&onFile(s,m))?group:'all'):group==='all'?'':group;
       prices(g,m,false);
       $('#by-master [aria-pressed="true"]').focus({preventScroll:true});
       return;
     }
     if(d.group){
-      const local=b.closest('#groups');
-      prices(d.group,local?master:'',!local);
-      if(local)$('#groups [aria-pressed="true"]').focus({preventScroll:true});
-      return;
+      if(b.closest('#groups'))return toggleChapter(d.group);
+      return prices(d.group);
+    }
+    if(d.examples){
+      const examples=examplePhotos(d.examples);
+      if(examples.length){
+        track('examples');
+        light=examples;
+        return showPhoto(0);
+      }
     }
     if(d.service)return service(d.service,d.person,d.source);
     if(d.choice)return quiz(d.choice);
@@ -717,10 +810,16 @@
   function incoming(){
     const hash=location.hash.slice(1);
     if(['repeat','route','quiz','photo'].includes(hash))return actions[hash]();
+    if(hash.startsWith('chapter-')&&groups.some(g=>g.id===hash.slice(8))){
+      prices(hash.slice(8),'',false);
+      return jump(hash,true);
+    }
     if(['offer','beauty','deposit','first','privilege'].includes(hash))return deposit('direct');
     if(hash==='price'||hash==='prices')return jump('services',true);
     if(Object.hasOwn(campaignHash,hash)){
-      prices(campaignHash[hash],'',false);return jump('services',true);
+      const id=campaignHash[hash];
+      prices(id,'',false);
+      return jump('chapter-'+id,true);
     }
     if(hash.startsWith('service-') && byId(hash.slice(8)))return service(hash.slice(8),'','direct');
     if(hash.startsWith('master-') && named.some(m=>m.id===hash.slice(7))){
@@ -735,6 +834,7 @@
   $$('[data-walk]').forEach(a=>a.href=cfg.walk);
   $$('[data-amount]').forEach(el=>el.textContent=money(unit(el.dataset.amount)));
   $('#consult-book').href=byId('consult').booking;
+  track('view');
   renderPrices();specials();team();calculator();displayWorks('all');
   window.addEventListener('hashchange',incoming);
   root.setAttribute('data-ready','');
@@ -745,7 +845,7 @@
   // Один автоматический показ за открытие страницы. Прокрутка, чтение и
   // обычные якоря не отменяют его. Начатое действие никогда не перекрываем.
   const campaign=new URLSearchParams(location.search).get('utm_campaign');
-  const inTask=()=>/^#(route|repeat|correction|calc|quiz|photo|service-.+)$/.test(location.hash)
+  const inTask=()=>/^#(route|repeat|correction|chapter-correction|calc|quiz|photo|service-.+)$/.test(location.hash)
     || ['route','repeat','correction'].includes(campaign);
   if(inTask()||panel.open)skipWelcome();
   const viewTime=window.pmViewTime||(()=>performance.now());
