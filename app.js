@@ -24,11 +24,12 @@
   const dialogs = [menu,panel,viewer,offer].filter(Boolean);
   const openDialog = () => dialogs.find(d => d.open);
   const top = $('#header');
-  const visitor = 'pmcode:firstVisit:2';
-  let motionOff=false, seen=false;
-  const interacted=()=>root.hasAttribute('data-touched');
+  let motionOff=false, welcomeDone=false, welcomeTimer;
+  function skipWelcome(){
+    welcomeDone=true;
+    clearTimeout(welcomeTimer);
+  }
   try {
-    seen = Number(localStorage.getItem(visitor)) > Date.now() - 7*86400000;
     motionOff = localStorage.getItem('pmcode:motion')==='off';
   } catch {}
 
@@ -84,6 +85,7 @@
   let switching=false, pendingBack=false;
   const inOverlay=()=>history.state?.pmDialog===true;
   function openScreen(dialog){
+    if(dialog===panel||dialog===offer)skipWelcome();
     switching=true;
     for (const other of dialogs) if(other!==dialog && other.open) other.close();
     if(!dialog.open){
@@ -604,12 +606,17 @@
   }
   function deposit(source){
     if(!window.pmOffer)return jump('offers');
-    try{localStorage.setItem(visitor,String(Date.now()));}catch{}
+    skipWelcome();
     track(source==='welcome'?'offer_show':'offer_open');
     // С карты можно вернуться в ту же услугу, включая предыдущие ответы подбора.
     const previous=panel.open&&panel.querySelector('.mini-price') ?
       {stack:stack.slice(),focused:document.activeElement,scroll:panel.scrollTop}:null;
     const later=offer.querySelector('.po-later');
+    const pickFirst=offer.querySelector('.po-pick');
+    if(pickFirst){
+      pickFirst.hidden=!!previous||source==='calculator';
+      pickFirst.onclick=()=>quiz();
+    }
     later.textContent=previous?'Вернуться к услуге':'Позже';
     later.onclick=previous ? ()=>{
       openScreen(panel);
@@ -629,6 +636,7 @@
     calc:()=>jump('calc'),calcAsk:()=>{selected=calcChoice;contact(false,true);}
   };
   function map(){
+    skipWelcome();
     const holder=$('.studio-map'),toggle=$('[data-map-toggle]');
     const live=holder.classList.toggle('is-live');
     toggle.setAttribute('aria-pressed',String(live));
@@ -651,6 +659,8 @@
     const b=event.target.closest('a,button');
     if(!b)return;
     const d=b.dataset;
+    if(b.matches('[data-copy],[data-map],[data-map-toggle],[data-tech],[data-specialist],[data-master-list],[data-group="correction"],[data-go="calc"]') ||
+       (b.tagName==='A' && (!b.getAttribute('href')?.startsWith('#') || b.hash==='#calc')))skipWelcome();
     if(b.tagName==='A'){
       const host=b.hostname;
       if(/\.yclients\.com$/.test(host) && b.href!==cfg.about)track('booking');
@@ -732,18 +742,37 @@
   if(panel.open&&panel.querySelector('[data-copy]'))track('route');
   else incoming();
 
-  // Показываем только на нетронутой, видимой главной. Ссылки на визит, карту
-  // проезда, прайс или конкретную услугу никогда не перехватываем.
-  let timer;
-  function schedule(){
-    clearTimeout(timer);
-    if(interacted()||seen||document.hidden||location.hash||!offer)return;
-    timer=setTimeout(()=>{
-      if(interacted()||scrollY>60||document.hidden||openDialog()||location.hash||!navigator.onLine)return;
-      seen=true;
-      deposit('welcome');
-    },5000);
+  // Один автоматический показ за открытие страницы. Прокрутка, чтение и
+  // обычные якоря не отменяют его. Начатое действие никогда не перекрываем.
+  const campaign=new URLSearchParams(location.search).get('utm_campaign');
+  const inTask=()=>/^#(route|repeat|correction|calc|quiz|photo|service-.+)$/.test(location.hash)
+    || ['route','repeat','correction'].includes(campaign);
+  if(inTask()||panel.open)skipWelcome();
+  const viewTime=window.pmViewTime||(()=>performance.now());
+  let touching=false;
+  function schedule(grace=0){
+    clearTimeout(welcomeTimer);
+    if(welcomeDone||!offer||document.hidden||!navigator.onLine)return;
+    if(inTask())return skipWelcome();
+    // Кнопку или ссылку, на которую уже нажимают, нельзя заменить окном.
+    const left=5000-viewTime();
+    if(left>0||grace>0){
+      welcomeTimer=setTimeout(schedule,Math.ceil(Math.max(left,grace)));
+      return;
+    }
+    if(touching||openDialog()||pendingBack||document.activeElement?.matches('input,textarea,select,[contenteditable="true"],iframe'))return;
+    deposit('welcome');
   }
-  document.addEventListener('visibilitychange',schedule);
+  for(const ev of ['visibilitychange','focusout'])document.addEventListener(ev,()=>schedule(),{passive:true});
+  for(const ev of ['pageshow','online','popstate'])window.addEventListener(ev,()=>schedule());
+  for(const el of [menu,viewer])el.addEventListener('close',()=>schedule(900));
+  for(const ev of ['touchstart','pointerdown'])document.addEventListener(ev,()=>{touching=true;},{capture:true,passive:true});
+  function release(e){
+    touching=!!e.touches?.length;
+    if(!touching&&!welcomeDone)schedule(130);
+  }
+  for(const ev of ['touchend','touchcancel','pointercancel','pointerup'])window.addEventListener(ev,release,{capture:true,passive:true});
+  window.addEventListener('blur',()=>{touching=false;});
+  $('.zones').addEventListener('change',skipWelcome);
   schedule();
 })();

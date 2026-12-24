@@ -26,8 +26,8 @@
           <p role="status" id="po-check" hidden>Проверяем доступность формы…</p>
           <div id="po-unavailable" hidden>
             <h3>Впервые в&nbsp;<em>PM&nbsp;CODE?</em></h3>
-            <p>Запросите карту в&nbsp;чате студии. Текст для WhatsApp уже готов, останется нажать «Отправить».</p>
-            <a class="po-action" id="po-manual" target="_blank" rel="noopener noreferrer" hidden>Запросить в WhatsApp <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+            <p>Чтобы получить карту, отправьте готовое сообщение в&nbsp;чат студии.</p>
+            <a class="po-action" id="po-manual" target="_blank" rel="noopener noreferrer" hidden>Запросить карту в WhatsApp <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
             <div class="po-backup">
               <a href="https://vk.me/pmcodespb" target="_blank" rel="noopener noreferrer">Написать ВКонтакте</a>
               <button type="button" id="po-manual-copy">Скопировать текст</button>
@@ -85,7 +85,10 @@
             <p id="po-copied" role="status"></p>
             <a id="po-book" target="_blank" rel="noopener noreferrer" hidden>Посмотреть свободное время</a>
           </div>
-          <button class="po-later" type="button">Позже</button>
+          <div class="po-next-step">
+            <button class="po-later" type="button">Позже</button>
+            <button type="button" class="po-pick" hidden>Сначала выбрать услугу <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></button>
+          </div>
         </div>
       </div>
     </div>`;
@@ -203,7 +206,7 @@
       ? 'Нет интернета. Как только связь появится, попробуйте ещё раз.'
       : !url
       ? manual.hidden ? 'Скопируйте запрос и отправьте его в чат студии.'
-        : 'Запросите карту в чате студии. Текст для WhatsApp уже готов, останется нажать «Отправить».'
+        : 'Чтобы получить карту, отправьте готовое сообщение в чат студии.'
       : 'Форма сейчас недоступна. Вы можете запросить карту напрямую в чате студии.';
   }
 

@@ -22,17 +22,24 @@
 if('serviceWorker' in navigator && (location.pathname.startsWith('/DEMO-PM-CODE/') || (location.hostname==='127.0.0.1' && location.port!=='8875'))){
   navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
 }
-for(const event of ['pointerdown','keydown','wheel','touchstart','click']){
-  addEventListener(event,()=>document.documentElement.setAttribute('data-touched',''),{passive:true,capture:true,once:true});
-}
+// Считаем только время в открытой вкладке, в том числе пока загружаются скрипты.
+window.pmViewTime=(()=>{
+  let visibleFrom=document.hidden?null:performance.now(),elapsed=0;
+  document.addEventListener('visibilitychange',()=>{
+    const now=performance.now();
+    if(visibleFrom!==null)elapsed+=now-visibleFrom;
+    visibleFrom=document.hidden?null:now;
+  });
+  return ()=>elapsed+(visibleFrom===null?0:performance.now()-visibleFrom);
+})();
 </script>
 <link rel="preload" as="style" href="style.css?v=pm24d">
 <link rel="icon" type="image/svg+xml" href="pm.svg">
 <script src="studio.js?v=pm24" defer fetchpriority="high"></script>
 <script src="catalog.js?v=pm24" defer fetchpriority="high"></script>
 <script src="specials.js?v=pm24" defer fetchpriority="high"></script>
-<script src="offer.js?v=pm24d" defer fetchpriority="high"></script>
-<script src="app.js?v=pm24d" defer fetchpriority="high"></script>
+<script src="offer.js?v=pm24e" defer fetchpriority="high"></script>
+<script src="app.js?v=pm24e" defer fetchpriority="high"></script>
 <link rel="preload" href="fonts/pm-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pm-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/pm.css?v=pm24b">
@@ -360,7 +367,7 @@ section{padding:clamp(72px,10vw,128px) 0}
 }
 </style>
 <link rel="stylesheet" href="style.css?v=pm24d">
-<link rel="stylesheet" href="offer.css?v=pm24d" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="offer.css?v=pm24e" media="print" onload="this.media='all'">
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="sprites">
