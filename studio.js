@@ -4,7 +4,7 @@ window.PM_CONFIG = {
   // Только для показа макета. Настроенный адрес приёма всегда имеет приоритет.
   previewOffer: true,
   events: false,
-  phone: '',
+  phone: '+79124262066',
   telegram: '',
   whatsapp: 'https://wa.me/79119941205',
   vk: 'https://vk.me/pmcodespb',

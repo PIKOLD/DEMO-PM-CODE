@@ -977,3 +977,36 @@ dialog[open]::backdrop{animation:veil .3s ease}
 #pm-offer #po-math[open]{margin-bottom:11px}
 #viewer [data-close]:focus-visible{outline-offset:2px}
 @media(max-width:364px) and (max-height:680px){#pm-offer #po-math:not([open]){margin-block:-6px -5px}}
+
+/* Звонок доступен на первом экране и при прокрутке. */
+.hdr .call-studio{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:44px;gap:7px;font:600 14px/1.2 var(--sans);color:var(--terra);text-decoration:none}
+.call-studio .ico{width:19px;height:19px;stroke-width:1.8}
+.hdr .call-studio:hover{color:var(--ink)}
+.hdr .burger,.hdr .logo,.hdr .btn{flex:none}
+@media(min-width:960px){
+  .hdr .wrap{gap:12px}
+  .hdr .nav{margin-inline:auto;gap:clamp(14px,1.72vw,23px)}
+  .hdr .call-studio{margin-right:5px}
+}
+@media(min-width:960px) and (max-width:1189px){
+  .hdr .logo small{display:none}
+  .hdr .nav{gap:14px}
+  .hdr .nav a{font-size:13px}
+}
+@media(max-width:559px),(min-width:960px) and (max-width:1050px){
+  .hdr .call-studio{height:44px;width:44px;border-radius:50%;color:var(--terra);border:1px solid #d9bbb0;background:#f7ece6;margin:0}
+  .hdr .call-studio span{display:none}
+}
+@media(max-width:559px){
+  .hdr .wrap{gap:7px}
+  .hdr .book-online{display:none}
+  .hdr .btn{padding-inline:14px}
+}
+@media(max-width:389px){
+  .hdr .logo b{letter-spacing:.12em;font-size:16px}
+  .hdr .btn{padding-inline:10px}
+}
+@media(max-width:354px){
+  .hdr .wrap{gap:5px}
+  .hdr .return-offer img{display:none}
+}

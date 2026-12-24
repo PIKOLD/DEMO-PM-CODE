@@ -33,9 +33,9 @@ window.pmViewTime=(()=>{
   return ()=>elapsed+(visibleFrom===null?0:performance.now()-visibleFrom);
 })();
 </script>
-<link rel="preload" as="style" href="style.css?v=pm24i">
+<link rel="preload" as="style" href="style.css?v=pm24j">
 <link rel="icon" type="image/svg+xml" href="pm.svg">
-<script src="studio.js?v=pm24h" defer fetchpriority="high"></script>
+<script src="studio.js?v=pm24j" defer fetchpriority="high"></script>
 <script src="catalog.js?v=pm24" defer fetchpriority="high"></script>
 <script src="specials.js?v=pm24" defer fetchpriority="high"></script>
 <script src="offer.js?v=pm24h" defer fetchpriority="high"></script>
@@ -366,7 +366,7 @@ section{padding:clamp(72px,10vw,128px) 0}
   .brow path{stroke-dashoffset:0}
 }
 </style>
-<link rel="stylesheet" href="style.css?v=pm24i">
+<link rel="stylesheet" href="style.css?v=pm24j">
 <link rel="stylesheet" href="offer.css?v=pm24h" media="print" onload="this.media='all'">
 </head>
 <body id="top">
@@ -397,7 +397,8 @@ section{padding:clamp(72px,10vw,128px) 0}
       <a href="#team">Команда</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="btn sm rose" href="https://n727890.yclients.com" target="_blank" rel="noopener">Записаться онлайн</a>
+    <a class="call-studio" href="tel:+79124262066" title="Позвонить в студию" aria-label="Позвонить в студию"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h2.3l2.1 5.1-2.6 2a15.4 15.4 0 0 0 6.1 6.1l2-2.6 5.1 2.1V18a3 3 0 0 1-3.3 3A17 17 0 0 1 3 6.3 3 3 0 0 1 6 3Z"/></svg><span>Позвонить</span></a>
+    <a class="btn sm rose" href="https://n727890.yclients.com" target="_blank" rel="noopener"><span>Записаться<span class="book-online"> онлайн</span></span></a>
     <button type="button" class="return-offer" data-offer="card" aria-label="Открыть снова BEAUTY депозит 5 000 ₽">
       <img src="img/preview/beauty-mini.webp" width="39" height="23" alt="" loading="lazy">
       <span>Карта 5&nbsp;000&nbsp;₽</span>
@@ -442,7 +443,7 @@ section{padding:clamp(72px,10vw,128px) 0}
   <a class="btn rose" data-route href="https://yandex.ru/maps/?rtext=~59.9006364%2C30.31271819&amp;rtt=auto" target="_blank" rel="noopener noreferrer">На машине в Яндекс Картах <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
   <a class="link" data-walk href="https://yandex.ru/maps/?rtext=~59.9006364%2C30.31271819&amp;rtt=pd" target="_blank" rel="noopener noreferrer">Пешком в Яндекс Картах <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
   <a class="link" href="https://taxi.yandex.ru/order/" data-go="taxi" target="_blank" rel="noopener noreferrer">Доехать на такси <svg class="ico" aria-hidden="true"><use href="#arr"/></svg></a>
-  <a class="link" data-phone href="https://n727890.yclients.com/company/686324/about" target="_blank" rel="noopener noreferrer">Телефон студии в YCLIENTS <svg class="ico" aria-hidden="true"><use href="#up"/></svg></a>
+  <a class="link" data-phone href="tel:+79124262066">Позвонить в студию</a>
 </template>
 <script>
 // Сначала открываем меню и маршрут, даже если каталог и фото ещё загружаются.
